@@ -29,10 +29,10 @@ if(GC&&/github\.io$/.test(location.hostname)){const g=document.createElement('sc
 --bg:#f6f7fb;--bg2:#eef0f7;--card:#ffffff;--ink:#1d1b3a;--mute:#5f5e7a;--line:#e3e4ee;--line2:#cfd1e0;
 --blue:#4f7cff;--green:#0e9f8f;--amber:#f2603f;--red:#d63a4a;--gray:#8a8aa3;--violet:#8b5cf6;
 --blue-bg:#eef3ff;--green-bg:#e8f7f4;--amber-bg:#fff1ec;--red-bg:#fdeef0;
---inv:#1d1b3a;--inv-ink:#ffffff;--fx1:#4f7cff;--fx2:#14b8a6;--fx3:#ff6b4a;--fx4:#8b5cf6;--fxo:.12;
+--inv:#1d1b3a;--inv-ink:#ffffff;--fx1:#4f7cff;--fx2:#14b8a6;--fx3:#ff6b4a;--fx4:#8b5cf6;--fxo:.16;--dot:rgba(29,27,58,.10);
 --co:var(--inv);--co2:var(--blue);--pale:var(--bg2);--ok:var(--green);--warn:var(--amber);--no:var(--red)}
 [data-theme=dark]{color-scheme:dark;--bg:#0f0e1f;--bg2:#211f3a;--card:#18172d;--ink:#ecebf7;--mute:#a3a2bd;--line:#2c2a48;--line2:#3d3b5e;
---blue:#7096ff;--green:#2cc7b3;--amber:#ff7c5c;--red:#ff6b78;--gray:#6f6e8c;--blue-bg:#1b2246;--green-bg:#102a2a;--amber-bg:#2e1a1a;--red-bg:#2e1520;--inv:#ecebf7;--inv-ink:#0f0e1f;--fxo:.22}
+--blue:#7096ff;--green:#2cc7b3;--amber:#ff7c5c;--red:#ff6b78;--gray:#6f6e8c;--blue-bg:#1b2246;--green-bg:#102a2a;--amber-bg:#2e1a1a;--red-bg:#2e1520;--inv:#ecebf7;--inv-ink:#0f0e1f;--fxo:.24;--dot:rgba(236,235,247,.08)}
 [data-theme=dark] .tl .seg{color:#0f0e1f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}html{scroll-padding-top:72px}
@@ -173,31 +173,47 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 .pale{background:var(--card)}
 .verdict{border-radius:20px}
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bgfx i{position:absolute;top:var(--y);left:var(--x);width:var(--w);height:clamp(44px,6vw,90px);border-radius:999px;background:var(--c);opacity:var(--fxo);filter:blur(clamp(18px,3vw,40px));transform:translate3d(calc(var(--s,0) * var(--k) * 1px),calc(var(--s,0) * var(--k) * -0.15px),0);will-change:transform}
-@media(prefers-reduced-motion:reduce){.bgfx i{transform:none}}
+.bgfx .dots{position:absolute;inset:0;background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.6px);background-size:26px 26px;background-position:0 calc(var(--s,0) * -0.25px);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 80%)}
+.bgfx .orbs{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;transform:rotate(calc(var(--s,0) * 0.045deg))}
+.bgfx .orbs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;opacity:var(--fxo)}
+.bgfx .o1{left:18%;top:20%;background:radial-gradient(closest-side,var(--fx1),transparent)}
+.bgfx .o2{right:16%;top:34%;background:radial-gradient(closest-side,var(--fx2),transparent)}
+.bgfx .o3{left:36%;bottom:14%;background:radial-gradient(closest-side,var(--fx4),transparent)}
+@media(prefers-reduced-motion:reduce){.bgfx .orbs{transform:none}.bgfx .dots{background-position:0 0}}
 .thm{display:inline-grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
 .thm:hover{border-color:var(--mute)}.thm .sun{display:none}
 [data-theme=dark] .thm .sun{display:block}[data-theme=dark] .thm .moon{display:none}
+[data-tab][hidden]{display:none!important}
+nav .links a.on{color:var(--ink);background:var(--bg2)}
+details.fold{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+details.fold>summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>:not(summary){margin:0 14px 14px}
+details.fold ul.check,details.fold .lot,details.fold .scroll{border-radius:12px}
+details.fold .note{margin-top:8px}
+main-tab-gap{}
+[data-tab]:not([hidden])+[data-tab]{}
+.band[data-tab]:not(.first){border-top:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><i style="--y:8%;--x:-6%;--w:34vw;--k:.35;--c:var(--fx1)"></i><i style="--y:22%;--x:58%;--w:42vw;--k:-.25;--c:var(--fx2)"></i><i style="--y:44%;--x:10%;--w:26vw;--k:.5;--c:var(--fx3)"></i><i style="--y:60%;--x:64%;--w:30vw;--k:-.4;--c:var(--fx4)"></i><i style="--y:78%;--x:-4%;--w:38vw;--k:.22;--c:var(--fx2)"></i><i style="--y:92%;--x:52%;--w:28vw;--k:-.3;--c:var(--fx1)"></i></div>
+<div class="bgfx" aria-hidden="true"><div class="dots"></div><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div></div>
 <nav><div class="wrap">
 <a class="brand" href="./"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1b3a"/><rect x="6" y="9" width="12" height="4" rx="2" fill="#4f7cff"/><rect x="12" y="15" width="14" height="4" rx="2" fill="#14b8a6"/><rect x="16" y="21" width="10" height="4" rx="2" fill="#ff6b4a"/></svg>visa decoder</a>
-<div class="links"><a href="#decode">Decoder</a><a href="#wait">Wait times</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a></div>
-<a class="gh" href="https://github.com/IseetPanja212/visa-decoder">GitHub</a><button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+<div class="links"><a href="#decode">Decoder</a><a href="#wait">Wait times</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a><a href="#rules">Fees and rules</a></div>
+<button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
 </div></nav>
-<header class="apphd" id="top"><div class="wrap">
+<header class="apphd" id="top" data-tab="decode"><div class="wrap">
 <h1>Decode a <strong>candidate</strong></h1>
-<p>Pick an example or enter their visa and card dates. Everything runs in your browser and nothing is uploaded. <span class="chip"><i></i>Rules checked December 15, 2026</span></p>
+<p>Enter their visa and card dates. Everything runs in your browser and nothing is uploaded. <span class="chip"><i></i>Rules checked December 15, 2026</span></p>
 </div></header>
 
-<section class="band first" id="decode"><div class="wrap"><div class="tool">
+<section class="band first" id="decode" data-tab="decode"><div class="wrap"><div class="tool">
 <form id="f" autocomplete="off">
 <div>
-<div class="note" style="margin-bottom:8px">Try an example</div>
-<div class="presets" id="presets"></div>
 </div>
 <label for="st">Candidate's current status
 <select id="st"></select></label>
@@ -222,13 +238,13 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 </div></div></section>
 
 
-<section class="band pale" id="wait"><div class="wrap">
+<section class="band pale" id="wait" data-tab="wait"><div class="wrap">
 <h2>How long filings take right now</h2>
 <p style="max-width:72ch">USCIS is slow in 2026. Its backlog grew to about 12 million cases, and pending STEM OPT applications more than doubled in one quarter. Below is how long USCIS took to finish 80% of cases, as of November 1, 2026. Premium processing is an extra fee for a decision within a set number of business days. It speeds up the decision, not the answer: it doesn't make approval more likely.</p>
 <div class="scroll"><table class="stack" id="waitt"><thead><tr><th>Filing</th><th>Normal wait</th><th>Premium processing</th><th>Can they work while it waits?</th></tr></thead><tbody></tbody></table></div>
 <p class="note" style="margin-top:12px">USCIS clocks stop if it sends a request for evidence and restart when it gets the answer. Add 1 to 3 weeks after an EAD approval for the card to be printed and mailed. Times move every month, so check the USCIS processing times page before you promise a start date.</p>
 </div></section>
-<section class="band" id="wage"><div class="wrap">
+<section class="band" id="wage" data-tab="wage"><div class="wrap">
 <h2>How many lottery entries does your offer get?</h2>
 <p style="max-width:70ch">Since February 27, 2026 the H-1B lottery is weighted by wage level: Level IV gets four entries, Level III three, Level II two and Level I one. The level depends on the job, the work location and the salary you offer, measured against the Department of Labor's official prevailing wages.</p>
 <div class="tool w360">
@@ -245,14 +261,14 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 </div></section>
 
 
-<section class="band" id="emp"><div class="wrap">
+<section class="band" id="emp" data-tab="emp"><div class="wrap">
 <h2>Has this employer sponsored H-1Bs before?</h2>
 <p style="max-width:70ch">Search any company's certified H-1B Labor Condition Applications for the federal fiscal year 2026 (October 2025 to September 2026): how many, for which roles, at what pay and wage levels. Useful for recruiters benchmarking, and for candidates choosing where to apply.</p>
 <label for="eq" style="max-width:520px">Company name<input id="eq" placeholder="e.g. Deloitte, JPMorgan, Prudential" autocomplete="off"></label>
 <div id="er" style="margin-top:14px"></div>
 <p class="note">An LCA is the first step of an H-1B filing, so counts show intent to sponsor, not approvals. No result doesn't prove a company never sponsors: names vary and smaller filers may use a law firm's or parent company's name.</p>
 </div></section>
-<section class="band pale" id="bulk"><div class="wrap">
+<section class="band pale" id="bulk" data-tab="bulk"><div class="wrap">
 <h2>Check a whole pipeline at once</h2>
 <p style="max-width:70ch">Export candidates from your ATS (Greenhouse, Lever, Workday, iCIMS, Bullhorn) and add their card dates. Everything is processed in your browser: no candidate data is uploaded anywhere. Your company settings above (E-Verify, size, cap-exempt) apply to every row.</p>
 <p class="note">Columns: name, status (e.g. opt, stem, opt pending, stem pending, cpt, h1b, h4, l2, tn, tps, daca, green card, citizen), card_start, card_end, start_date, stem_degree (yes/no). Dates as YYYY-MM-DD or MM/DD/YYYY.</p>
@@ -268,7 +284,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 <div class="scroll"><table id="btab" class="stack"></table></div>
 <p class="note">Sample rows are made up for illustration.</p>
 </div></section>
-<section class="band" id="jd"><div class="wrap">
+<section class="band" id="jd" data-tab="jd"><div class="wrap">
 <h2>Check a job posting for risky wording</h2>
 <p style="max-width:70ch">Paste a job description. The checker flags citizenship and visa wording that the Justice Department has penalized employers for, and suggests safer phrasing. Saying you won't sponsor is generally fine; limiting a job to citizens or green card holders usually isn't, unless a law, regulation, executive order or government contract requires it.</p>
 <label for="jdx">Job description<textarea id="jdx" rows="7"></textarea></label>
@@ -276,7 +292,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 <div id="jdr" aria-live="polite"></div>
 </div></section>
 
-<section class="band pale" id="opts"><div class="wrap">
+<section class="band pale" id="opts" data-tab="opts"><div class="wrap">
 <h2>Lost the lottery? Compare every route</h2>
 <p style="max-width:70ch">For one candidate, see which visa routes could work, how long each takes and what it costs in government fees. Attorney fees are extra.</p>
 <div class="two" style="max-width:760px">
@@ -288,7 +304,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 <div class="scroll" style="margin-top:14px"><table id="otab" class="stack"></table></div>
 </div></section>
 
-<section class="band" id="cost"><div class="wrap">
+<section class="band" id="cost" data-tab="cost"><div class="wrap">
 <h2>Sponsoring vs replacing: the business case</h2>
 <p style="max-width:70ch">What it costs to sponsor this person's H-1B, compared with losing them and hiring again. Change any number to match your company.</p>
 <div class="tool">
@@ -303,7 +319,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 </div>
 </div></section>
 
-<section class="band pale" id="gc"><div class="wrap">
+<section class="band pale" id="gc" data-tab="gc"><div class="wrap">
 <h2>How long would a green card take?</h2>
 <p style="max-width:70ch">A rough estimate from the State Department Visa Bulletin and DOL processing times. It assumes the queue keeps moving at last year's pace, which it often doesn't.</p>
 <div class="two" style="max-width:760px">
@@ -314,7 +330,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 <div id="gres" style="margin-top:14px"></div>
 </div></section>
 
-<section class="band" id="me"><div class="wrap">
+<section class="band" id="me" data-tab="me"><div class="wrap">
 <h2>For candidates: your work authorization one-pager</h2>
 <p style="max-width:70ch">Fill in the main form at the top with your own details, then add your name below. You get a short, factual summary to paste into applications or send to a recruiter, so they don't have to guess.</p>
 <div class="two" style="max-width:760px">
@@ -325,7 +341,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 <p><button type="button" class="pri" id="mcp">Copy my one-pager</button> <span id="mcm" class="note"></span></p>
 </div></section>
 
-<section class="band pale" id="insights"><div class="wrap">
+<section class="band pale" id="insights" data-tab="insights"><div class="wrap">
 <h2>Who sponsors analysts in New York and New Jersey?</h2>
 <p id="inote" style="max-width:70ch"></p>
 <div class="figs" id="ifigs"></div>
@@ -334,7 +350,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 <div><h3>By occupation</h3><div class="scroll"><table id="isoc" class="stack"></table></div></div>
 </div>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="band" id="rules" data-tab="rules"><div class="wrap">
 <h2>If you sponsor an H-1B later, here's the bill</h2>
 <div class="cols">
 <div>
@@ -349,12 +365,12 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band" data-tab="rules"><div class="wrap">
 <h2>Five things recruiters get wrong</h2>
 <div class="cols" id="myths" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
 </div></section>
 
-<section class="band pale"><div class="wrap cols">
+<section class="band pale" data-tab="rules"><div class="wrap cols">
 <div>
 <h2>What you can ask in a screen</h2>
 <p>Federal anti-discrimination rules let you ask two yes/no questions of every candidate, the same way:</p>
@@ -372,7 +388,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 </div>
 </div></section>
 
-<section class="band" id="log"><div class="wrap cols">
+<section class="band" id="log" data-tab="rules"><div class="wrap cols">
 <div>
 <h2>What changed</h2>
 <ul class="lot" id="logl"></ul>
@@ -384,7 +400,7 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 <p class="note">linkedin.com/in/iseetpanja</p>
 </div>
 </div></section>
-<footer class="band"><div class="wrap">
+<footer class="band" data-tab="rules"><div class="wrap">
 <h2>Sources</h2>
 <ul class="note" id="src"></ul>
 <p class="note">This tool simplifies real rules so you can make a first call quickly. Edge cases (gaps in status, travel, pending filings, a new employer during a pending STEM application) need the candidate's school official (DSO) or an immigration attorney. Made by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>, MS Business Analytics, UMass Amherst.</p>
@@ -414,9 +430,9 @@ const presets=[
 ['H-4 EAD',{st:'h4',ea:iso(addM(today,-8)),eb:iso(addD(addM(today,4),-1)),sd:iso(addD(today,28)),dg:'u',ev:'y',sz:'l',cx:'n'}],
 ['Canadian on TN',{st:'tn',ea:'',eb:'',sd:iso(addD(today,28)),dg:'u',ev:'y',sz:'l',cx:'n'}]
 ];
-$('presets').innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+if($('presets'))$('presets').innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
 const setVals=v=>{ids.forEach(k=>{if(v[k]!==undefined)$(k).value=v[k]});run()};
-$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVals(presets[b.dataset.i][1])});
+if($('presets'))$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVals(presets[b.dataset.i][1])});
 
 const myths=[
 ['"OPT means we have to sponsor them."','No. OPT and STEM OPT are work permits the candidate already holds. You hire them like anyone else. Sponsorship is a separate, later choice, and many employers give it a year or two before deciding.'],
@@ -451,7 +467,7 @@ const PROC={
 const PROC_FOR={opt:['stem','h1bcos'],stem:['h1bcos'],optp:['opt','stem'],stemp:['stem','h1bcos'],cpt:['opt','stem'],h4:['h4ead539','h4ead'],l2:['l2ead'],c9:['i485'],h1b:['h1bext'],h1bx:['h1bext'],tn:['tn'],o1:['o1'],l1:['l1'],j1s:['h1bcos']};
 const procRow=k=>{const r=PROC[k];return `<tr><td data-l="Filing"><b>${esc(r[0])}</b></td><td data-l="Normal wait">${esc(r[1])}</td><td data-l="Premium">${esc(r[2])}</td><td data-l="Work while waiting">${esc(r[3])}</td></tr>`};
 $('waitt').querySelector('tbody').innerHTML=Object.keys(PROC).map(procRow).join('');
-window.procHtml=function(st){const ks=PROC_FOR[st];if(!ks)return '';return `<h3 style="margin-top:20px">Filing waits that affect this hire</h3><div class="scroll"><table class="stack"><thead><tr><th>Filing</th><th>Normal wait</th><th>Premium</th><th>Work while waiting</th></tr></thead><tbody>${ks.map(procRow).join('')}</tbody></table></div><p class="note" style="margin-top:8px">80% of cases finished within this time at USCIS, as of November 1, 2026. <a href="#wait">All wait times</a></p>`};
+window.procHtml=function(st){const ks=PROC_FOR[st];if(!ks)return '';return `<details class="fold"><summary>Filing waits that affect this hire</summary><div class="scroll"><table class="stack"><thead><tr><th>Filing</th><th>Normal wait</th><th>Premium</th><th>Work while waiting</th></tr></thead><tbody>${ks.map(procRow).join('')}</tbody></table></div><p class="note" style="margin-top:8px">80% of cases finished within this time at USCIS, as of November 1, 2026. <a href="#wait">All wait times</a></p></details>`};
 
 $('myths').innerHTML=myths.map(m=>`<div class="myth"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
 
@@ -629,8 +645,8 @@ function run(){
   <div class="figs">${figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
   <div class="acts"><button type="button" class="pri" id="hmb">Explain to my hiring manager</button><button type="button" id="shb">Copy share link</button><span id="actm" class="note"></span></div>
   ${tl}
-  ${lotHtml?`<h3 style="margin-top:18px">H-1B chances while they work for you</h3>${lotHtml}`:''}
-  <div id="cal"></div>${todo.length?`<h3 style="margin-top:20px">Your to-do list</h3><ul class="check">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${window.procHtml?procHtml(v.st):''}`;
+  ${lotHtml?`<details class="fold"><summary>H-1B chances while they work for you${lots.length?` (${lots.length})`:''}</summary>${lotHtml}</details>`:''}
+  <details class="fold"><summary>Key dates and calendar</summary><div id="cal"></div></details>${todo.length?`<details class="fold" open><summary>Your to-do list (${todo.length})</summary><ul class="check">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}${window.procHtml?procHtml(v.st):''}`;
   calRun(v,D);if(window.meRun2)meRun2();
   const sl=$('st').options[$('st').selectedIndex].text;
   $('sum').textContent=`Work authorization check (${fmt(today)})
@@ -797,7 +813,7 @@ function calRun(v,D){
   CAL=calEvents(v,D);
   const el=$('cal');if(!el)return;
   if(!CAL.length){el.innerHTML='';return}
-  el.innerHTML=`<h3 style="margin-top:20px">Key dates</h3><ul class="lot">${CAL.map(e=>`<li><b>${fmt(e.d)}</b>: ${esc(e.t)} <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.t)}&amp;dates=${gdate(e.d)}/${gdate(addD(e.d,1))}&amp;details=${encodeURIComponent(e.x)}">Add to Google Calendar</a></li>`).join('')}</ul><p><button type="button" id="ics">Copy all as calendar file (.ics) text</button> <span id="icsm" class="note"></span></p>`;
+  el.innerHTML=`<ul class="lot">${CAL.map(e=>`<li><b>${fmt(e.d)}</b>: ${esc(e.t)} <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.t)}&amp;dates=${gdate(e.d)}/${gdate(addD(e.d,1))}&amp;details=${encodeURIComponent(e.x)}">Add to Google Calendar</a></li>`).join('')}</ul><p><button type="button" id="ics">Copy all as calendar file (.ics) text</button> <span id="icsm" class="note"></span></p>`;
   $('ics').onclick=async()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Visa decoder//EN',...CAL.flatMap((e,i)=>['BEGIN:VEVENT','UID:vd-'+gdate(e.d)+'-'+i,'DTSTAMP:'+gdate(today)+'T000000Z','DTSTART;VALUE=DATE:'+gdate(e.d),'DTEND;VALUE=DATE:'+gdate(addD(e.d,1)),'SUMMARY:'+e.t,'DESCRIPTION:'+e.x.replace(/,/g,'\\,'),'END:VEVENT']),'END:VCALENDAR'].join('\r\n');try{await navigator.clipboard.writeText(t);$('icsm').textContent='Copied. Paste into a .ics file or your calendar app.'}catch(err){$('icsm').textContent='Copy was blocked by the browser.'}};
 }
 
@@ -909,6 +925,7 @@ fetch('insights.json').then(r=>r.json()).then(d=>{
 
 /* ---- changelog ---- */
 const LOG=[
+ ['Dec 15, 2026','Simpler decoder: one tool at a time, long lists fold away. 3D card on the home page.'],
  ['Dec 15, 2026','Added USCIS wait times and premium processing for every filing, shown with each result. Night and day mode.'],
  ['Dec 15, 2026','New landing page and timeline-style design. Added share links (visa type and dates only, no names), a one-click summary for hiring managers, and a link preview image.'],
  ['Dec 15, 2026','Added: job posting checker, deadline calendar, route comparison, sponsor-vs-replace calculator, green card estimator, candidate one-pager, NY/NJ analyst insights.'],
@@ -933,5 +950,10 @@ if(shared)setTimeout(()=>{const d=document.getElementById('decode');if(d)d.scrol
 </script>
 <script>(function(){var r=document.documentElement,b=document.getElementById('thm');function lab(){b.setAttribute('aria-label',r.dataset.theme==='dark'?'Switch to day mode':'Switch to night mode')}lab();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('vd-theme',r.dataset.theme)}catch(e){}lab()});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var q=0;addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){r.style.setProperty('--s',Math.round(scrollY));q=0})},{passive:true})}})();</script>
+<script>(function(){function show(){var h=location.hash.slice(1);var id=(!h||/^c=/.test(h))?'decode':h;var el=document.getElementById(id);var sec=el?(el.closest('[data-tab]')):null;var tab=sec?sec.dataset.tab:'decode';
+document.querySelectorAll('[data-tab]').forEach(function(x){x.hidden=x.dataset.tab!==tab});
+document.querySelectorAll('nav .links a').forEach(function(a){var t=a.getAttribute('href').slice(1);var e=document.getElementById(t);var s=e&&e.closest('[data-tab]');a.classList.toggle('on',!!s&&s.dataset.tab===tab)});
+var first=document.querySelector('[data-tab="'+tab+'"]');if(tab==='decode'){scrollTo(0,0);return}if(el&&sec&&sec!==first&&el!==first)el.scrollIntoView();else if(el&&sec===first&&el!==sec)el.scrollIntoView();else scrollTo(0,0)}
+addEventListener('hashchange',show);show()})();</script>
 </body>
 </html>
