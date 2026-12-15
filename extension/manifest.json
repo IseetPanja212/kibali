@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Recruiter's visa decoder",
+  "version": "0.1.0",
+  "description": "Right-click any work permit type or company name to open the Recruiter's visa decoder.",
+  "permissions": ["contextMenus"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Recruiter's visa decoder" }
+}
