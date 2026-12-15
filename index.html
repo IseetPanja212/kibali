@@ -93,41 +93,51 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 [data-theme=dark] .thm .sun{display:block}[data-theme=dark] .thm .moon{display:none}
 nav .w{position:relative}
 
-/* exploding EAD */
-.ex{position:relative;height:280vh;margin-top:clamp(80px,10vw,140px)}
-.ex .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.ex h2{text-align:center;margin:0 auto 8px;max-width:20ch}
-.ex .lede{text-align:center;margin:0 auto}
-.stage2{position:relative;width:560px;height:350px;margin-top:clamp(40px,8vh,90px);--p:0;transform:scale(var(--k2,1));transform-origin:top center}
-.ead{position:absolute;inset:0;border-radius:22px;background:linear-gradient(135deg,#f7fbff 0%,#e3eef9 45%,#dff3ee 100%);border:1px solid #fff;box-shadow:0 40px 80px -30px rgba(29,27,58,.45);overflow:hidden;opacity:calc(1 - var(--p)*.55);transform:scale(calc(1 - var(--p)*.04))}
-[data-theme=dark] .ead{background:linear-gradient(135deg,#2a2d52,#1f2a45 50%,#163a3a);border-color:#3a3960}
-.ead::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 85% 20%,transparent 0 10px,rgba(79,124,255,.07) 10px 11px);}
-.ead .top{position:absolute;left:28px;right:28px;top:22px;display:flex;justify-content:space-between;font:600 12px Sora;color:#3c4a6b;letter-spacing:.02em}
-[data-theme=dark] .ead .top{color:#b8c2e0}
-.ead .top b{font-size:15px;color:#1d2b55}[data-theme=dark] .ead .top b{color:#e6ebff}
-.ead .foot{position:absolute;left:28px;bottom:20px;font:600 11px Sora;color:#6b7894}
-.ead .sample{position:absolute;right:-30px;bottom:34px;transform:rotate(-12deg);font:700 34px Sora;color:rgba(242,96,63,.22);letter-spacing:.1em}
-.pc{position:absolute;color:#1d2b55;transform:translate(calc(var(--p)*var(--dx)*1px),calc(var(--p)*var(--dy)*1px));z-index:2}
-[data-theme=dark] .pc{color:#e6ebff}
-.pc .f{border-radius:12px;padding:6px 10px;margin:-6px -10px;border:1px solid transparent;transition:none;background:color-mix(in srgb,var(--card) calc(var(--p)*100%),transparent);border-color:color-mix(in srgb,var(--line) calc(var(--p)*100%),transparent);box-shadow:0 10px 30px -12px rgba(29,27,58,calc(var(--p)*.35))}
-.pc small{display:block;font:500 11px Sora;color:#6b7894}.pc b{font:600 16px Sora;letter-spacing:.01em}
-.pc .ph{width:118px;height:148px;border-radius:12px;background:linear-gradient(170deg,#c7d0e2,#8f9fbe);position:relative;overflow:hidden}
-.pc .ph::after{content:"";position:absolute;left:50%;top:34px;width:46px;height:46px;border-radius:50%;background:#eef2fa;transform:translateX(-50%);box-shadow:0 64px 0 18px #eef2fa}
-.co{position:absolute;width:230px;font-size:13.5px;line-height:1.5;color:var(--ink);opacity:clamp(0,calc((var(--p) - .55)*3),1);pointer-events:none}
-.co b{display:block;font-size:14px;margin-bottom:2px}.co span{color:var(--mute)}
-.co.r{left:calc(100% + 18px);top:0}.co.l{right:calc(100% + 18px);top:0;text-align:right}.co.bt{top:calc(100% + 14px);left:0}.co.t{bottom:calc(100% + 14px);left:0}
-.co::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--c,var(--opt));margin-bottom:8px}.co.l::before{margin-left:auto}
+/* exploding EAD (3D) */
+.ex{position:relative;height:300vh;margin-top:clamp(80px,10vw,140px)}
+.ex .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.ex .hd2{position:absolute;left:0;right:0;top:clamp(20px,5vh,56px);z-index:3}
+.ex h2{max-width:none}
+.ex .lede{margin-top:8px}
+.scene{position:absolute;left:50%;top:58%;width:0;height:0;transform:scale(var(--k2,1))}
+.iso{position:absolute;left:-280px;top:-175px;width:560px;height:350px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(calc(-36deg + var(--p)*4deg)) translate3d(0,calc(var(--p)*14px),0)}
+.lay{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(calc(var(--p)*var(--lx,0)*1px),calc(var(--p)*var(--ly,0)*1px),calc(var(--p)*var(--lz)*1px))}
+.base{position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,#f7fbff,#e3eef9 50%,#dff3ee);border:1.5px solid var(--bp);overflow:hidden}
+.base::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 85% 20%,transparent 0 9px,rgba(79,124,255,.08) 9px 10px)}
+.edge{position:absolute;inset:0;border-radius:20px;background:var(--bp2);border:1.5px solid var(--bp)}
+[data-theme=dark] .base{background:linear-gradient(135deg,#252a50,#1d2a48 50%,#173a3a)}
+.base .t1{position:absolute;left:24px;top:18px;font:600 11px Sora;color:#4a5878;letter-spacing:.04em}
+.base .t2{position:absolute;right:24px;top:16px;font:700 14px Sora;color:#1d2b55}
+[data-theme=dark] .base .t1{color:#aab5d6}[data-theme=dark] .base .t2{color:#e6ebff}
+.base .fx{position:absolute;font:500 10px Sora;color:#6b7894}.base .fx b{display:block;font:600 12px Sora;color:#2a3760}
+[data-theme=dark] .base .fx b{color:#d6dcf5}
+.base .ft{position:absolute;left:24px;bottom:14px;font:600 10px Sora;color:#7a86a3}
+.base .smp{position:absolute;right:18px;bottom:26px;font:700 30px Sora;color:rgba(242,96,63,.25);letter-spacing:.12em;transform:rotate(-10deg)}
+.slot{position:absolute;border:1.5px dashed var(--bp);border-radius:10px;opacity:calc(var(--p)*1.6)}
+.pc3{position:absolute;border-radius:10px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--bp) calc(var(--p)*100%),transparent);padding:6px 10px;color:var(--ink);box-shadow:0 0 0 0 transparent}
+.pc3 small{display:block;font:500 10px Sora;color:var(--mute)}.pc3 b{display:block;font:600 15px Sora;letter-spacing:.01em}
+.pc3.ph{padding:0;overflow:hidden;background:#dfe8f6}
+.pc3.ph svg{display:block;width:100%;height:100%}
+.mk{position:absolute;width:1px;height:1px}
+.mk.mtl{left:0;top:0}.mk.mbr{right:0;bottom:0}.mk.mr{right:0;top:50%}.mk.ml{left:0;top:50%}
+.ovl{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ovl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ovl line.g{stroke:var(--bp);stroke-width:1.2;stroke-dasharray:6 6;opacity:.8}
+.ovl path.a{stroke:var(--bp);stroke-width:1.4;fill:none}
+.lb{position:absolute;width:240px;font-size:13px;line-height:1.45;color:var(--mute);transform:translateY(-50%)}
+.lb b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.lb.L{text-align:right}
+:root{--bp:#4f7cff;--bp2:#c9d6f5}[data-theme=dark]{--bp:#7096ff;--bp2:#2a3566}
 .exlist{display:none}
 @media(max-width:900px),(prefers-reduced-motion:reduce){
- .ex{height:auto}.ex .stick{position:static;height:auto;overflow:visible}
- .stage2{--p:0!important;flex:none;transform:scale(var(--sc,1));transform-origin:top center;margin:36px 0 calc(350px*(var(--sc,1) - 1) + 24px) calc((100% - 560px)/2);align-self:flex-start}
- .co{display:none}
+ .ex{height:auto}.ex .stick{position:relative;height:auto;overflow:visible;padding-bottom:20px}
+ .ex .hd2{position:static}
+ .scene{position:relative;left:50%;top:0;height:calc(300px*var(--k2,1));margin-top:calc(330px*var(--k2,1))}
+ .ovl .lb{display:none}
  .exlist{display:grid;gap:12px;list-style:none;padding:0;margin:0 auto;max-width:560px}
- .exlist li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:4px solid var(--c)}
+ .exlist li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:4px solid var(--bp)}
  .exlist b{display:block}.exlist span{color:var(--mute);font-size:14px}
 }
-@media(max-width:600px){.stage2{--sc:.6}}
-@media(min-width:601px) and (max-width:900px){.stage2{--sc:.95}}
 </style>
 </head>
 <body>
@@ -159,17 +169,16 @@ nav .w{position:relative}
 </header>
 
 <section class="ex" id="card"><div class="stick">
-<div class="w"><h2>Read a work permit card <strong>in five seconds.</strong></h2><p class="lede">Scroll to take a sample EAD card apart. Each part answers a different hiring question.</p></div>
-<div class="stage2" id="stage2" role="img" aria-label="Sample Employment Authorization Document, category C03C, valid from 03/01/2026 to 02/28/2028, with each field explained">
-<div class="ead"><div class="top"><span>UNITED STATES OF AMERICA</span><b>EMPLOYMENT AUTHORIZATION</b></div><div class="foot">SAMPLE FOR ILLUSTRATION. NOT A REAL CARD.</div><div class="sample">SAMPLE</div></div>
-<div class="pc" style="left:28px;top:78px;--dx:-250;--dy:-40"><div class="ph"></div><div class="co bt" style="--c:var(--opt)"><b>Photo and name</b><span>Check they match the person in front of you. The EAD is a List A document, so it covers Form I-9 on its own.</span></div></div>
-<div class="pc" style="left:172px;top:80px;--dx:0;--dy:-150"><div class="f"><small>Surname</small><b>SAMPLE</b><small style="margin-top:4px">Given name</small><b>ALEX</b></div></div>
-<div class="pc" style="left:172px;top:192px;--dx:-250;--dy:150"><div class="f"><small>USCIS#</small><b>000-000-000</b></div><div class="co bt" style="--c:var(--gc)"><b>USCIS number</b><span>Goes on Form I-9 and into E-Verify. It is the same as their A-number.</span></div></div>
-<div class="pc" style="left:380px;top:80px;--dx:260;--dy:-120"><div class="f"><small>Category</small><b>C03C</b></div><div class="co r" style="--c:var(--stem)"><b>Category</b><span>Tells you the visa type. C03B is OPT, C03C is STEM OPT, C26 is H-4, C09 is a pending green card. The decoder reads it for you.</span></div></div>
-<div class="pc" style="left:172px;top:262px;--dx:-10;--dy:140"><div class="f"><small>Valid from</small><b>03/01/26</b></div><div class="co r" style="--c:var(--opt)"><b>Valid from</b><span>The earliest day they can start working for you.</span></div></div>
-<div class="pc" style="left:340px;top:262px;--dx:240;--dy:90"><div class="f"><small>Card expires</small><b>02/28/28</b></div><div class="co r" style="--c:var(--h1b)"><b>Card expires</b><span>The last day this card lets them work. Set an I-9 reverification reminder. STEM OPT filers may get 180 more days.</span></div></div>
-</div>
-<ul class="exlist w"><li style="--c:var(--opt)"><b>Photo and name</b><span>Check they match the person in front of you. The EAD is a List A document, so it covers Form I-9 on its own.</span></li><li style="--c:var(--gc)"><b>USCIS number</b><span>Goes on Form I-9 and into E-Verify. It is the same as their A-number.</span></li><li style="--c:var(--stem)"><b>Category</b><span>Tells you the visa type. C03B is OPT, C03C is STEM OPT, C26 is H-4, C09 is a pending green card. The decoder reads it for you.</span></li><li style="--c:var(--opt)"><b>Valid from</b><span>The earliest day they can start working for you.</span></li><li style="--c:var(--h1b)"><b>Card expires</b><span>The last day this card lets them work. Set an I-9 reverification reminder. STEM OPT filers may get 180 more days.</span></li></ul>
+<div class="hd2 w"><h2>Read a work permit card <strong>in five seconds.</strong></h2><p class="lede">Scroll to take a sample EAD card apart. Each layer answers a different hiring question.</p></div>
+<div class="scene" id="scene" role="img" aria-label="Sample Employment Authorization Document for a fictional person, category C03C, valid 03/01/2026 to 02/28/2028, shown taken apart with each field explained">
+<div class="iso" id="iso"><div class="lay" style="--lz:0;transform:translateZ(-6px)"><div class="edge"></div></div><div class="lay" style="--lz:0;transform:translateZ(-4px)"><div class="edge"></div></div><div class="lay" style="--lz:0;transform:translateZ(-2px)"><div class="edge"></div></div>
+<div class="lay" style="--lz:0"><div class="base"><span class="t1">UNITED STATES OF AMERICA</span><span class="t2">EMPLOYMENT AUTHORIZATION</span>
+<span class="fx" style="left:392px;top:150px">Country of birth<b>Brazil</b></span><span class="fx" style="left:392px;top:196px">Date of birth<b>14 AUG 1999</b></span><span class="fx" style="left:152px;top:214px">Card#<b>IOE0918273645</b></span>
+<span class="ft">SAMPLE FOR ILLUSTRATION. FICTIONAL PERSON. NOT A REAL CARD.</span><span class="smp">SAMPLE</span><div class="slot" data-k="ph" style="left:24px;top:62px;width:110px;height:140px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="nm" style="left:152px;top:62px;width:200px;height:74px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="cat" style="left:392px;top:62px;width:140px;height:50px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="us" style="left:152px;top:150px;width:170px;height:48px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="vf" style="left:152px;top:276px;width:120px;height:48px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="ce" style="left:300px;top:276px;width:130px;height:48px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div></div>
+<div class="lay" style="--lz:60;--lx:20;--ly:30"><div class="pc3 " data-k="ce" style="left:300px;top:276px;width:130px;height:48px"><small>Card expires</small><b>02/28/28</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:90;--lx:-10;--ly:30"><div class="pc3 " data-k="vf" style="left:152px;top:276px;width:120px;height:48px"><small>Valid from</small><b>03/01/26</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:150;--lx:-20;--ly:10"><div class="pc3 " data-k="us" style="left:152px;top:150px;width:170px;height:48px"><small>USCIS#</small><b>218-447-905</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:200;--lx:30;--ly:0"><div class="pc3 " data-k="cat" style="left:392px;top:62px;width:140px;height:50px"><small>Category</small><b>C03C</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:270;--lx:0;--ly:-30"><div class="pc3 " data-k="nm" style="left:152px;top:62px;width:200px;height:74px"><small>Surname</small><b>FERREIRA</b><small style="margin-top:3px">Given name</small><b>LUCIA M</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:330;--lx:-40;--ly:-10"><div class="pc3 ph" data-k="ph" style="left:24px;top:62px;width:110px;height:140px"><svg viewBox="0 0 110 140" aria-hidden="true"><rect width="110" height="140" fill="#dce6f5"/><path d="M28 58c0-24 13-38 28-38s29 12 29 38c0 18-3 34-6 44H33c-3-10-5-26-5-44z" fill="#3b2a24"/><rect x="47" y="78" width="16" height="20" rx="6" fill="#b97c56"/><ellipse cx="55" cy="60" rx="19" ry="23" fill="#c98d66"/><path d="M36 52c2-16 12-24 22-24 9 0 17 6 19 20-8-2-17-8-21-14-3 8-11 15-20 18z" fill="#3b2a24"/><path d="M14 140c2-26 18-40 41-40s39 14 41 40z" fill="#2f6f7e"/><path d="M45 100l10 12 10-12" fill="none" stroke="#e8eef8" stroke-width="3"/></svg><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div>
+</div></div>
+<div class="ovl" id="ovl"><svg id="ovs"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--bp)"/></marker></defs></svg><div class="lb L" data-k="ph"><b>Photo</b>Should match the person you are meeting. The EAD is a List A document, so it covers Form I-9 by itself.</div><div class="lb R" data-k="nm"><b>Name</b>Must match what they write on Form I-9.</div><div class="lb R" data-k="cat"><b>Category</b>The visa type. C03B is OPT, C03C is STEM OPT, C26 is H-4, C09 is a pending green card.</div><div class="lb L" data-k="us"><b>USCIS number</b>Goes on Form I-9 and into E-Verify. Same as their A-number.</div><div class="lb L" data-k="vf"><b>Valid from</b>The earliest day they can start working for you.</div><div class="lb R" data-k="ce"><b>Card expires</b>Last day this card lets them work. Set an I-9 reverification reminder. STEM OPT filers may get 180 more days.</div></div>
+<ul class="exlist w"><li><b>Photo</b><span>Should match the person you are meeting. The EAD is a List A document, so it covers Form I-9 by itself.</span></li><li><b>Name</b><span>Must match what they write on Form I-9.</span></li><li><b>Category</b><span>The visa type. C03B is OPT, C03C is STEM OPT, C26 is H-4, C09 is a pending green card.</span></li><li><b>USCIS number</b><span>Goes on Form I-9 and into E-Verify. Same as their A-number.</span></li><li><b>Valid from</b><span>The earliest day they can start working for you.</span></li><li><b>Card expires</b><span>Last day this card lets them work. Set an I-9 reverification reminder. STEM OPT filers may get 180 more days.</span></li></ul>
 </div></section>
 
 <section id="inside" class="w">
@@ -209,6 +218,27 @@ nav .w{position:relative}
 <footer><div class="w"><span>Built by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>. Free and open source.</span><span><a href="app.html#log">What's new</a> &nbsp; <a href="https://github.com/IseetPanja212/visa-decoder">GitHub</a></span></div></footer>
 <script>(function(){var r=document.documentElement,b=document.getElementById('thm');function lab(){b.setAttribute('aria-label',r.dataset.theme==='dark'?'Switch to day mode':'Switch to night mode')}lab();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('vd-theme',r.dataset.theme)}catch(e){}lab()});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var q=0;addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){r.style.setProperty('--s',Math.round(scrollY));q=0})},{passive:true})}})();</script>
-<script>(function(){var sec=document.getElementById('card'),st=document.getElementById('stage2');if(!sec)return;var mq=matchMedia('(max-width:900px),(prefers-reduced-motion:reduce)');var q=0;function up(){q=0;if(mq.matches){st.style.setProperty('--p',0);return}var r=sec.getBoundingClientRect(),run=r.height-innerHeight;st.style.setProperty('--k2',Math.min(1,(innerHeight-260)/560,innerWidth/1250).toFixed(3));var t=Math.min(1,Math.max(0,(-r.top)/(run*.75)));t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;st.style.setProperty('--p',t.toFixed(3))}addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})();</script>
+<script>(function(){var sec=document.getElementById('card'),stick=sec.querySelector('.stick'),sc=document.getElementById('scene'),svg=document.getElementById('ovs'),NS='http://www.w3.org/2000/svg';
+var mq=matchMedia('(max-width:900px),(prefers-reduced-motion:reduce)'),q=0;
+var keys=[].map.call(sec.querySelectorAll('.lb'),function(l){return l.dataset.k});
+var G={};keys.forEach(function(k){G[k]={g1:mkL('g'),g2:mkL('g'),a:mkP()}});
+function mkL(c){var e=document.createElementNS(NS,'line');e.setAttribute('class',c);svg.appendChild(e);return e}
+function mkP(){var e=document.createElementNS(NS,'path');e.setAttribute('class','a');e.setAttribute('marker-end','url(#ah)');svg.appendChild(e);return e}
+function c(el,o){var r=el.getBoundingClientRect();return{x:r.left+r.width/2-o.left,y:r.top+r.height/2-o.top}}
+function set(l,a,b){l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y)}
+function up(){q=0;var small=mq.matches;var k2=small?Math.min(1,(innerWidth-24)/760):Math.min(1,(innerHeight-200)/640,(innerWidth-40)/1300);sc.style.setProperty('--k2',k2.toFixed(3));
+var t;if(small)t=.85;else{var r=sec.getBoundingClientRect(),run=r.height-innerHeight;t=Math.min(1,Math.max(0,(-r.top)/(run*.7)));t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+sec.style.setProperty('--p',t.toFixed(3));
+var o=stick.getBoundingClientRect(),ir=document.getElementById('iso').getBoundingClientRect();var lo=Math.max(0,Math.min(1,(t-.45)*3));
+var minX=1e9,maxX=-1e9;keys.forEach(function(k){var pr=sec.querySelector('.pc3[data-k="'+k+'"]').getBoundingClientRect();minX=Math.min(minX,pr.left-o.left);maxX=Math.max(maxX,pr.right-o.left)});
+var L=[];keys.forEach(function(k){var pc=sec.querySelector('.pc3[data-k="'+k+'"]'),sl=sec.querySelector('.slot[data-k="'+k+'"]'),lb=sec.querySelector('.lb[data-k="'+k+'"]'),g=G[k];
+set(g.g1,c(pc.querySelector('.mk.mtl'),o),c(sl.querySelector('.mk.mtl'),o));set(g.g2,c(pc.querySelector('.mk.mbr'),o),c(sl.querySelector('.mk.mbr'),o));
+var gv=Math.min(1,t*2.2);g.g1.style.opacity=g.g2.style.opacity=gv*.8;
+var R=lb.classList.contains('R'),an=c(pc.querySelector(R?'.mk.mr':'.mk.ml'),o);var lx=R?maxX+60:minX-60;
+L.push({lb:lb,R:R,an:an,lx:lx,a:g.a,y:an.y,h:lb.offsetHeight||60})});
+[true,false].forEach(function(side){var arr=L.filter(function(x){return x.R===side}).sort(function(a,b){return a.an.y-b.an.y});for(var i=1;i<arr.length;i++){var pv=arr[i-1],mn=pv.y+pv.h/2+arr[i].h/2+14;if(arr[i].y<mn)arr[i].y=mn}});
+L.forEach(function(x){x.lb.style.top=x.y+'px';if(x.R){x.lb.style.left=(x.lx+10)+'px'}else{x.lb.style.left=(x.lx-10-240)+'px'}x.lb.style.opacity=small?0:lo;x.a.style.opacity=small?0:lo;
+var ex=x.an.x+(x.R?8:-8);x.a.setAttribute('d','M'+x.lx+' '+x.y+'L'+(x.lx+(x.R?-24:24))+' '+x.y+'L'+ex+' '+x.an.y)});}
+addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);if(document.fonts)document.fonts.ready.then(up);up()})();</script>
 </body>
 </html>
