@@ -6,92 +6,161 @@
 <title>Recruiter's visa decoder</title>
 <meta name="claude:search" content="An interactive decoder for recruiters checking whether a candidate on any US visa or work permit (F-1 OPT, STEM OPT, H-1B, H-4, L-2, TN, TPS, DACA and more) can start, for how long, and what the employer must do. Also shows weighted H-1B lottery entries from official DOL wage levels, an employer H-1B filing history search, job title matching and a private bulk CSV check. Styled like a clean datasheet with a cobalt title strip and timeline.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e9ecf6);--mute:light-dark(#4a5068,#a3aac2);--pale:light-dark(#eef2ff,#131a33);--line:light-dark(#d5dcf5,#26305a);--co:#1240e0;--co2:light-dark(#1240e0,#7d98ff);--ok:light-dark(#0b7a3e,#4fd08a);--warn:light-dark(#a35a00,#ffb547);--no:light-dark(#b3261e,#ff8a80);--card:light-dark(#fff,#0f1428)}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);--bg2:light-dark(#fafafa,#0a0a0a);--card:light-dark(#ffffff,#0a0a0a);
+--ink:light-dark(#171717,#ededed);--mute:light-dark(#666666,#a1a1a1);--line:light-dark(#eaeaea,#262626);--line2:light-dark(#d4d4d4,#3a3a3a);
+--blue:light-dark(#0062d1,#52a8ff);--green:light-dark(#18794e,#3fcf8e);--amber:light-dark(#ab570a,#f5a524);--red:light-dark(#cd2b31,#ff6166);--gray:light-dark(#a3a3a3,#525252);
+--blue-bg:light-dark(#f0f7ff,#0b1a2e);--green-bg:light-dark(#effbf4,#0a1f15);--amber-bg:light-dark(#fff8eb,#241a07);--red-bg:light-dark(#fff0f0,#2a0f10);
+--inv:light-dark(#000,#fff);--inv-ink:light-dark(#fff,#000);
+--co:var(--inv);--co2:var(--blue);--pale:var(--bg2);--ok:var(--green);--warn:var(--amber);--no:var(--red)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
-h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
-h3{font-size:19px;margin-bottom:6px}
-a{color:var(--co2)}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--co);color:#fff}
-header p{max-width:62ch;margin:12px 0 0;font-size:17px;color:#dfe6ff}
-header .by{font-size:14px;margin-top:14px;color:#c9d4ff}
-header a{color:#fff}
-.tool{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+html,body{margin:0}html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Geist,Inter,sans-serif;font-weight:600;margin:0;letter-spacing:-0.02em}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-0.045em;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin-bottom:10px;letter-spacing:-0.035em}
+h3{font-size:16px;margin-bottom:6px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}
+a:hover{text-decoration-color:var(--ink)}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(4vw,16px);padding-right:max(4vw,16px);border-top:1px solid var(--line)}
+.band>.wrap>p:first-of-type,.band>.wrap>h2+p{color:var(--mute);font-size:16px}
+.wrap{max-width:1140px;margin:0 auto}
+.pale{background:var(--bg2)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;padding:0 max(4vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;white-space:nowrap;letter-spacing:-0.02em}
+nav .mark{width:22px;height:22px;border-radius:6px;background:var(--inv);display:grid;place-items:center;color:var(--inv-ink);font:600 12px "Geist Mono",monospace}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+nav .links a:hover{color:var(--ink);background:var(--bg2)}
+nav .gh{flex:none;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+@media(max-width:700px){nav .gh{display:none}}
+/* hero */
+header.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(72px,12vw,140px) max(4vw,16px) clamp(56px,8vw,96px);border:0}
+header.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.7}
+header.hero::after{content:"";position:absolute;left:50%;top:-30%;width:900px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--blue) 22%,transparent),transparent);pointer-events:none}
+header.hero .wrap{position:relative;z-index:1;max-width:860px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;background:var(--bg);margin-bottom:24px}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:4px}
+header.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:640px;margin:22px auto 30px;line-height:1.5}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.cta a.p{background:var(--inv);color:var(--inv-ink)}
+.cta a.s{border:1px solid var(--line2);background:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin:48px auto 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);position:relative;z-index:1}
+.stats div{padding:16px;border-left:1px solid var(--line);text-align:left}.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:22px;letter-spacing:-0.03em}.stats span{font-size:13px;color:var(--mute)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.by{font-size:13px;color:var(--mute);margin-top:22px}
+/* layout */
+.tool{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px}
-label{display:grid;gap:5px;font-weight:500;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,40px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+/* forms */
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:grid;gap:6px;font-weight:500;font-size:14px}
 label small{font-weight:400;color:var(--mute);font-size:13px}
-select,input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%}
-select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:7px;border:1px solid var(--co2);background:transparent;color:var(--co2);cursor:pointer}
-button.pri{background:var(--co);border-color:var(--co);color:#fff}
-.presets{display:flex;flex-wrap:wrap;gap:8px}
-.presets button{min-height:38px;font-size:14px;padding:6px 10px}
-.verdict{border-radius:10px;padding:20px 22px;color:#fff;background:var(--co)}
-.verdict.ok{background:#0b6b38}.verdict.warn{background:#8a4b00}.verdict.no{background:#9b1f18}
-.verdict h2{font-size:clamp(24px,3.2vw,34px);margin:0 0 8px}
-.verdict p{margin:0;color:#f2f4ff;max-width:68ch}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
-.fig{border-top:3px solid var(--co2);padding-top:8px}
-.fig b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
-.fig span{color:var(--mute);font-size:14px}
-.tl{margin:18px 0 6px}
-.tl .row{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:10px;margin:7px 0}
+select,input,textarea{font:inherit;font-size:16px;min-height:42px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+select:hover,input:hover,textarea:hover{border-color:var(--mute)}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+input[type=file]{padding:8px;font-size:14px}
+button{font:inherit;font-weight:500;font-size:14px;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:var(--bg2);border-color:var(--mute)}
+button.pri,.btn{background:var(--inv);border-color:var(--inv);color:var(--inv-ink)}
+button.pri:hover{opacity:.88;background:var(--inv)}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{min-height:32px;font-size:13px;padding:4px 10px;border-radius:999px;color:var(--mute)}
+.presets button:hover{color:var(--ink)}
+/* verdict */
+.verdict{position:relative;border:1px solid var(--line);border-radius:12px;padding:20px 22px 20px 52px;background:var(--card)}
+.verdict::before{content:"";position:absolute;left:22px;top:27px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--blue-bg)}
+.verdict.ok{border-color:color-mix(in srgb,var(--green) 35%,var(--line));background:linear-gradient(180deg,var(--green-bg),var(--card) 70%)}.verdict.ok::before{background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
+.verdict.warn{border-color:color-mix(in srgb,var(--amber) 35%,var(--line));background:linear-gradient(180deg,var(--amber-bg),var(--card) 70%)}.verdict.warn::before{background:var(--amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 18%,transparent)}
+.verdict.no{border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:linear-gradient(180deg,var(--red-bg),var(--card) 70%)}.verdict.no::before{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
+.verdict h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 6px;letter-spacing:-0.03em}
+.verdict p{margin:0;color:var(--mute);max-width:70ch}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden;background:var(--card)}
+.figs:empty{display:none}
+.fig{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.fig b{display:block;font-size:clamp(20px,2.2vw,24px);line-height:1.2;letter-spacing:-0.035em;font-weight:600}
+.fig span{color:var(--mute);font-size:13px}
+/* timeline */
+.tl{margin:18px 0 6px;border:1px solid var(--line);border-radius:12px;padding:14px 16px 8px;background:var(--card)}
+.tl .row{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:12px;margin:8px 0}
 .tl .lab{font-size:13px;color:var(--mute);text-align:right}
-.tl .trk{position:relative;height:26px;background:var(--pale);border-radius:5px}
-.tl .seg{position:absolute;top:0;bottom:0;border-radius:5px;font-size:12px;color:#fff;padding:4px 6px;white-space:nowrap;overflow:hidden}
-.tl .mk{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--warn);border-radius:2px}
-.tl .axis{position:relative;height:18px;margin-left:128px;font-size:12px;color:var(--mute)}
+.tl .trk{position:relative;height:24px;background:var(--bg2);border-radius:6px;border:1px solid var(--line)}
+.tl .seg{position:absolute;top:-1px;bottom:-1px;border-radius:6px;font:500 12px "Geist Mono",monospace;color:light-dark(#fff,#000);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--amber);border-radius:2px}
+.tl .axis{position:relative;height:20px;margin-left:122px;font:12px "Geist Mono",monospace;color:var(--mute)}
 .tl .axis span{position:absolute;transform:translateX(-50%)}
-.today{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-ul.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-ul.check li{padding-left:28px;position:relative}
-ul.check li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border:2px solid var(--co2);border-radius:3px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px)}
-.pale{background:var(--pale)}
-table{border-collapse:collapse;width:100%}
-td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:500}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.tot td{font-weight:600;border-bottom:2px solid var(--co2)}
-.note{font-size:14px;color:var(--mute)}
-.myth{border-left:3px solid var(--co2);padding:2px 0 2px 14px}
-.myth p{margin:4px 0 0}
-.out{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;max-height:260px;overflow:auto}
-.lot{display:grid;gap:8px;margin:6px 0 0;padding:0;list-style:none}
-.lot li{background:var(--pale);border-radius:7px;padding:9px 12px}
+.today{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--ink)}
+@media(max-width:600px){.tl .row{grid-template-columns:78px minmax(0,1fr)}.tl .axis{margin-left:90px}}
+/* lists */
+ul.check{list-style:none;padding:0;margin:0;display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+ul.check li{padding:12px 16px 12px 44px;position:relative;border-top:1px solid var(--line)}ul.check li:first-child{border-top:0}
+ul.check li::before{content:"";position:absolute;left:16px;top:16px;width:14px;height:14px;border:1.5px solid var(--line2);border-radius:4px}
+.lot{display:grid;margin:8px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.lot li{padding:11px 16px;border-top:1px solid var(--line)}.lot li:first-child{border-top:0}
+.lot li a{font-size:13px;color:var(--blue);margin-left:6px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"Geist Mono",monospace;font-size:13px}
+tr.tot td{font-weight:600;border-top:1px solid var(--line2)}
+.scroll,#fees{border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--card)}
+#fees{display:table;overflow:hidden}
+.note{font-size:13px;color:var(--mute)}
+.myth{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.myth p{margin:6px 0 0;color:var(--mute)}
+.myth h3{font-size:15px}
+#myths{gap:12px}
+.out{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13px/1.6 "Geist Mono",monospace;max-height:280px;overflow:auto}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;background:var(--card)}
+.lv div{padding:12px 14px;border-left:1px solid var(--line)}.lv div:first-child{border-left:0}
+.lv div.on{background:var(--inv);color:var(--inv-ink)}.lv div.on span{color:inherit;opacity:.8}
+.lv b{display:block;font-size:18px;letter-spacing:-0.03em}
+.lv span{font-size:12px;color:var(--mute)}
+@media(max-width:600px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.lv div:nth-child(3){border-left:0}.lv div:nth-child(n+3){border-top:1px solid var(--line)}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--line);color:var(--ink);background:var(--card);white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gray)}
+.pill.ok::before{background:var(--green)}.pill.warn::before{background:var(--amber)}.pill.no::before{background:var(--red)}
 footer{border-top:1px solid var(--line)}
-@media(max-width:600px){.tl .row{grid-template-columns:84px minmax(0,1fr)}.tl .axis{margin-left:94px}table{font-size:14px}}
+footer ul{padding-left:18px}footer li{margin:4px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
-.lv div{border-radius:7px;padding:10px;background:var(--card);border:1px solid var(--line)}
-.lv div.on{background:var(--co);color:#fff;border-color:var(--co)}
-.lv b{display:block;font-family:"Space Grotesk",sans-serif;font-size:20px}
-.lv span{font-size:13px}
-.btn{display:inline-block;padding:10px 16px;border-radius:7px;background:var(--co);color:#fff;text-decoration:none;font-weight:600}
-.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;color:#fff}
-.pill.ok{background:#0b6b38}.pill.warn{background:#8a4b00}.pill.no{background:#9b1f18}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<nav><div class="wrap">
+<a class="brand" href="#top"><span class="mark">V</span>visa decoder</a>
+<div class="links"><a href="#decode">Decoder</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a></div>
+<a class="gh" href="https://github.com/IseetPanja212/visa-decoder">GitHub</a>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
+<div class="chip"><i></i>Rules checked December 15, 2026</div>
 <h1>Can I hire this candidate?</h1>
-<p>A plain-English decoder for recruiters and hiring managers looking at a candidate on any US visa or work permit: F-1 OPT and STEM OPT, H-1B, H-4, L-2, TN, E-3, O-1, green card EADs, TPS, DACA and more. Enter what's on their work card and get the answer, the timeline, your to-do list and the real costs.</p>
-<div class="by">Rules checked December 15, 2026. General information, not legal advice. Built by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>.</div>
+<p class="lead">Plain-English answers for recruiters on any US visa or work permit. Start dates, how long they can work, H-1B odds, costs and your to-do list, in seconds.</p>
+<div class="cta"><a class="p" href="#decode">Start decoding</a><a class="s" href="#jd">Check a job post</a></div>
+<div class="stats"><div><b>28</b><span>visa and work permit types</span></div><div><b>61,609</b><span>H-1B employers searchable</span></div><div><b>$0</b><span>to hire someone on OPT</span></div><div><b>0</b><span>candidate data uploaded</span></div></div>
+<div class="by">General information, not legal advice. Built by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>.</div>
 </div></header>
 
-<section class="band"><div class="wrap tool">
+<section class="band" id="decode"><div class="wrap"><div class="sec-h"><h2>Decode a candidate</h2><span class="note">Pick an example or enter their details</span></div><div class="tool">
 <form id="f" autocomplete="off">
 <div>
 <div class="note" style="margin-bottom:8px">Try an example</div>
@@ -117,7 +186,7 @@ footer{border-top:1px solid var(--line)}
 </form>
 
 <div id="res" aria-live="polite"></div>
-</div></section>
+</div></div></section>
 
 
 <section class="band pale" id="wage"><div class="wrap">
@@ -155,7 +224,7 @@ footer{border-top:1px solid var(--line)}
 <button type="button" id="bc">Copy results as CSV</button>
 <span id="bm" class="note" style="align-self:center"></span>
 </div>
-<label for="bx">Or paste CSV here<textarea id="bx" rows="5" style="font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%"></textarea></label>
+<label for="bx">Or paste CSV here<textarea id="bx" rows="5"></textarea></label>
 <div id="bsum" class="figs"></div>
 <div class="scroll"><table id="btab" class="stack"></table></div>
 <p class="note">Sample rows are made up for illustration.</p>
@@ -163,7 +232,7 @@ footer{border-top:1px solid var(--line)}
 <section class="band" id="jd"><div class="wrap">
 <h2>Check a job posting for risky wording</h2>
 <p style="max-width:70ch">Paste a job description. The checker flags citizenship and visa wording that the Justice Department has penalized employers for, and suggests safer phrasing. Saying you won't sponsor is generally fine; limiting a job to citizens or green card holders usually isn't, unless a law, regulation, executive order or government contract requires it.</p>
-<label for="jdx">Job description<textarea id="jdx" rows="7" style="font:15px/1.5 Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%"></textarea></label>
+<label for="jdx">Job description<textarea id="jdx" rows="7"></textarea></label>
 <p><button type="button" id="jds">Load a sample posting</button></p>
 <div id="jdr" aria-live="polite"></div>
 </div></section>
@@ -373,9 +442,9 @@ function lotteries(start,end,cx){
 
 function timeline(segs,marks,from,to){
   const span=to-from;const p=d=>Math.max(0,Math.min(100,(d-from)/span*100));
-  const rows=segs.map(s=>`<div class="row"><div class="lab">${s.l}</div><div class="trk">${s.a?`<div class="seg" style="left:${p(s.a)}%;width:${Math.max(1.5,p(s.b)-p(s.a))}%;background:${s.c}" title="${fmt(s.a)} to ${fmt(s.b)}">${fmt(s.a)} to ${fmt(s.b)}</div>`:''}${s.m?s.m.map(m=>`<div class="mk" style="left:${p(m)}%" title="${fmt(m)}"></div>`).join(''):''}<div class="today" style="left:${p(today)}%" title="Today"></div></div></div>`).join('');
+  const rows=segs.map(s=>`<div class="row"><div class="lab">${s.l}</div><div class="trk">${s.a?`<div class="seg" style="left:${p(s.a)}%;width:${Math.max(1.5,p(s.b)-p(s.a))}%;background:${s.c}${s.c==='var(--inv)'?';color:var(--inv-ink)':''}" title="${fmt(s.a)} to ${fmt(s.b)}">${(p(s.b)-p(s.a))>14?fmt(s.a)+' to '+fmt(s.b):''}</div>`:''}${s.m?s.m.map(m=>`<div class="mk" style="left:${p(m)}%" title="${fmt(m)}"></div>`).join(''):''}<div class="today" style="left:${p(today)}%" title="Today"></div></div></div>`).join('');
   let ax='';for(let y=from.getFullYear()+1;y<=to.getFullYear();y++){const d=new Date(y,0,1);if(d>from&&d<to)ax+=`<span style="left:${p(d)}%">${y}</span>`}
-  return `<div class="tl">${rows}<div class="axis">${ax}</div></div><p class="note">Black line is today. Orange ticks are H-1B lottery registrations (usually March; exact FY2028 dates not announced yet).</p>`;
+  return `<div class="tl">${rows}<div class="axis">${ax}</div></div><p class="note">The vertical line is today. Orange ticks are H-1B lottery registrations (usually March; exact FY2028 dates not announced yet).</p>`;
 }
 
 function generic(R,v){
@@ -388,7 +457,7 @@ function generic(R,v){
     else if(sd<a){cls='warn';head='Not until '+fmt(a);body+=` Their authorization starts ${fmt(a)}.`}
     else if(sd>b){cls='no';head='Their authorization ends before your start date';body+=` It ends ${fmt(b)}. Only a renewal approved before your start date would work.`}
     else{cls=R.volatile?'warn':'ok';head=`Yes. They can start ${fmt(sd)} with no sponsorship.`;body+=` Authorized through ${fmt(b)}.`+(R.volatile?' This category changes often, so recheck right before the start date.':'')}
-    runEnd=b;if(a&&b)segs.push({l:R.kind==='i94'?'Authorized':'EAD',a,b,c:'#1240e0'});
+    runEnd=b;if(a&&b)segs.push({l:R.kind==='i94'?'Authorized':'EAD',a,b,c:'var(--blue)'});
   }
   const lots=(!needDates&&runEnd&&R.needH1b)?lotteries(sd,runEnd,cx):[];
   return {a,b,sd,cx,cls,head,body,todo,runEnd,segs,needDates,lots,noRun,kind:R.kind};
@@ -410,8 +479,8 @@ function decide(v){
       else if(stemOK&&ev==='n')body+=` Their degree qualifies for 24 more months on STEM OPT, but only with an E-Verify employer. Enrolling is free and would extend them to about ${fmt(stemEnd)}.`;
       else if(stemOK)body+=` If you're in E-Verify, a STEM extension could take them to about ${fmt(stemEnd)}. Check with HR.`;}
     runEnd=stemOK&&ev!=='n'?stemEnd:b;
-    segs.push({l:'OPT',a,b,c:'#1240e0'});
-    if(stemOK)segs.push({l:'STEM OPT'+(ev==='y'?'':' (if E-Verify)'),a:addD(b,1),b:stemEnd,c:ev==='y'?'#0b6b38':'#8a93b8'});
+    segs.push({l:'OPT',a,b,c:'var(--blue)'});
+    if(stemOK)segs.push({l:'STEM OPT'+(ev==='y'?'':' (if E-Verify)'),a:addD(b,1),b:stemEnd,c:ev==='y'?'var(--green)':'var(--gray)'});
     todo=[i9,'No E-Verify or extra forms are needed for regular OPT. The role should relate to their degree, and they report you as their employer to their school.'];
     if(stemOK)todo.push(`Before ${fmt(b)}: if you want to keep them, they apply for STEM OPT (up to 90 days early). You sign Form I-983, a training plan with goals and supervision, and must be in E-Verify.`);
   }
@@ -420,26 +489,26 @@ function decide(v){
     if(sd<a||sd>b){cls='no';head='Dates don\'t line up';body=`Their STEM OPT card runs ${fmt(a)} to ${fmt(b)}. Your start date falls outside it.`}
     else if(ev==='n'){cls='no';head='Not until you enroll in E-Verify';body=`STEM OPT employers must use E-Verify. Enrollment is free and online. Once you're in, they can work for you through ${fmt(b)}.`}
     else{cls=ev==='y'?'ok':'warn';head=ev==='y'?`Yes. They can start ${fmt(sd)} with no sponsorship.`:'Yes, if your company uses E-Verify';body=`They're authorized through ${fmt(b)}. For STEM OPT the job must be paid, at least 20 hours a week, related to their degree, and paid like comparable US workers.`}
-    segs.push({l:'STEM OPT',a,b,c:'#0b6b38'});
+    segs.push({l:'STEM OPT',a,b,c:'var(--green)'});
     todo=[i9,'Be enrolled in E-Verify and in good standing.','Sign a new Form I-983 training plan. The candidate must send it to their school within 10 days of starting with you.','Tell their school within 5 business days if they leave or are let go. Complete I-983 self-evaluations at 12 months and at the end.','DHS may schedule a site visit, usually with 48 hours\' notice.'];
   }
   else if(v.st==='optp'){
     cls='warn';head='Not yet. Wait for the card.';body=`They can't work until the EAD arrives and its start date is reached. If approved as requested, they'd be authorized ${fmt(a)} to ${fmt(b)}. You can still make the offer now.`;
     runEnd=dg==='y'&&ev!=='n'?addM(b,24):b;
-    segs.push({l:'OPT (requested)',a,b,c:'#8a93b8'});
-    if(dg==='y')segs.push({l:'STEM OPT',a:addD(b,1),b:addM(b,24),c:'#8a93b8'});
+    segs.push({l:'OPT (requested)',a,b,c:'var(--gray)'});
+    if(dg==='y')segs.push({l:'STEM OPT',a:addD(b,1),b:addM(b,24),c:'var(--gray)'});
     todo=['Make the offer contingent on work authorization, the same as for anyone.',i9+' Do this once the card is in hand.','Students graduating after the new F-1 rule (effective Sept 15, 2026) may also need a Form I-539 approved first, which can push start dates. Build in buffer.'];
   }
   else if(v.st==='stemp'){
     cls='warn';const ext=addD(b,180);runEnd=ext;
     head='Likely yes, if you\'re the employer on their pending STEM application';
     body=`A STEM OPT extension filed on time lets them keep working up to 180 days past ${fmt(b)}, to ${fmt(ext)}, for the employer named on that application. If you're a new employer, have them confirm with their school official before they start.`;
-    segs.push({l:'Old OPT card',a,b,c:'#1240e0'},{l:'180-day bridge',a:addD(b,1),b:ext,c:'#8a4b00'});
+    segs.push({l:'Old OPT card',a,b,c:'var(--blue)'},{l:'180-day bridge',a:addD(b,1),b:ext,c:'var(--amber)'});
     todo=[i9+' During the 180 days they show the expired card plus the I-797 receipt for the STEM application.','Be enrolled in E-Verify and sign Form I-983.'];
   }
   else if(v.st==='cpt'){
     cls='warn';head='Only on the terms their school approved';body=`CPT is authorized by the school for a specific employer, dates and hours. It's printed on their I-20, not an EAD card. After they graduate they can apply for OPT${dg==='y'?' and later the STEM extension':''}.`;
-    runEnd=b;segs.push({l:'CPT',a,b,c:'#8a93b8'});
+    runEnd=b;segs.push({l:'CPT',a,b,c:'var(--gray)'});
     todo=['Ask to see page 2 of their I-20 showing CPT for your company and these dates.','Keep the role within the approved dates and hours.'];
   }
   else if(v.st==='h1b'){
@@ -480,7 +549,7 @@ function run(){
     let to=new Date(Math.max(...segs.map(s=>+s.b),...lots.map(l=>+new Date(l.y,9,1))));to=new Date(to.getFullYear(),to.getMonth()+2,1);
     const tsegs=[...segs];
     if(lots.length)tsegs.push({l:'H-1B lottery',m:marks});
-    tsegs.push({l:'Your start',a:sd,b:addD(sd,6),c:'#0b0d14'});
+    tsegs.push({l:'Your start',a:sd,b:addD(sd,6),c:'var(--inv)'});
     tl=timeline(tsegs,marks,from,to);
   }
   $('res').innerHTML=`<div class="verdict ${cls}"><h2>${esc(head)}</h2><p>${esc(body)}</p></div>
@@ -694,7 +763,7 @@ function costRun(){
   const sp=gov+att,rep=Math.round(cph+sal/52*wk+sal/12*ramp*0.5);
   const mx=Math.max(sp,rep,1);
   $('cres').innerHTML=`<div class="verdict ${rep>sp?'ok':'warn'}"><h2>${rep>sp?'Sponsoring is cheaper by '+money(rep-sp):'Replacing is cheaper by '+money(sp-rep)}</h2><p>Sponsoring: ${money(sp)} (${money(gov)} government fees from the table below plus ${money(att)} attorney). Replacing: ${money(rep)} (hiring cost, ${wk} empty weeks of salary, and half of ${ramp} months' pay while the new hire ramps up).</p></div>
-  <div class="tl">${[['Sponsor',sp,'#0b6b38'],['Replace',rep,'#9b1f18']].map(r=>`<div class="row"><div class="lab">${r[0]}</div><div class="trk"><div class="seg" style="left:0;width:${Math.max(3,r[1]/mx*100)}%;background:${r[2]}">${money(r[1])}</div></div></div>`).join('')}</div>
+  <div class="tl">${[['Sponsor',sp,'var(--green)'],['Replace',rep,'var(--red)']].map(r=>`<div class="row"><div class="lab">${r[0]}</div><div class="trk"><div class="seg" style="left:0;width:${Math.max(3,r[1]/mx*100)}%;background:${r[2]}">${money(r[1])}</div></div></div>`).join('')}</div>
   <p class="note">Estimates only. The $4,700 default is SHRM's 2022 average cost per hire; empty-seat and ramp-up costs use salary as a simple stand-in for the value of the work.</p>`;
 }
 ['csal','catt','cph','cwk','cramp'].forEach(k=>$(k).addEventListener('input',costRun));
@@ -714,9 +783,9 @@ function gcRun(){
   else note='This category is "current": there is no queue right now.';
   const ready=wait===Infinity?null:new Date(Math.max(+i140,+today+wait));
   const gc=ready?addM(ready,8):null;const yrs=gc?((gc-st)/31557600000):null;
-  const steps=[['Prevailing wage and recruitment',st,pdDate,'#1240e0'],['PERM review (about 300 days)',pdDate,perm,'#1240e0'],['I-140 approval',perm,i140,'#0b6b38']];
-  if(ready&&ready>i140)steps.push(['Waiting for the visa queue',i140,ready,'#8a4b00']);
-  if(gc)steps.push(['Green card application (I-485)',ready,gc,'#0b6b38']);
+  const steps=[['Prevailing wage and recruitment',st,pdDate,'var(--blue)'],['PERM review (about 300 days)',pdDate,perm,'var(--blue)'],['I-140 approval',perm,i140,'var(--green)']];
+  if(ready&&ready>i140)steps.push(['Waiting for the visa queue',i140,ready,'var(--amber)']);
+  if(gc)steps.push(['Green card application (I-485)',ready,gc,'var(--green)']);
   $('gres').innerHTML=`<div class="verdict ${yrs===null||yrs>10?'no':yrs>4?'warn':'ok'}"><h2>${gc?(yrs>25?'More than 25 years':(yrs<1.25?'About 1 year':'About '+(Math.round(yrs*2)/2)+' years'))+', around '+gc.getFullYear():'No estimate: the queue barely moved last year'}</h2><p>${esc(note)} ${c!=='1'?'After the I-140 is approved, H-1B can be extended beyond 6 years while they wait.':''}</p></div>
   ${gc&&yrs<=25?timeline(steps.map(s=>({l:s[0],a:s[1],b:s[2],c:s[3]})),[],new Date(st.getFullYear(),st.getMonth(),1),addM(gc,3)):''}
   <p class="note">Source: ${VB.asof} final action dates vs ${VB.prev}; DOL PERM analyst review averaged about 300 days (flag.dol.gov). Real movement is uneven, and countries like Mexico and the Philippines can differ from "any other country".</p>`;
