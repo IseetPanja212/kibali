@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem('vd-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visa decoder: can I hire this candidate?</title>
 <meta name="description" content="Free tool for recruiters: check if a candidate on OPT, STEM OPT, H-1B, H-4, TN or any of 28 US work permits can start, for how long, their H-1B lottery odds and your to-do list.">
@@ -19,10 +21,11 @@
 <script>if(/^#c=/.test(location.hash))location.replace('app.html'+location.hash);
 const GC='';if(GC&&/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';document.head.appendChild(g)}</script>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1d1b3a;--mute:#5f5e7a;--line:#e3e4ee;--opt:#4f7cff;--stem:#0e9f8f;--h1b:#f2603f;--gc:#8b5cf6}
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--soft:#f6f7fb;--ink:#1d1b3a;--mute:#5f5e7a;--line:#e3e4ee;--hov:#c9cbdc;--opt:#4f7cff;--stem:#0e9f8f;--h1b:#f2603f;--gc:#8b5cf6;--btn:#1d1b3a;--btn-ink:#fff;--end:#1d1b3a;--fx1:#4f7cff;--fx2:#14b8a6;--fx3:#ff6b4a;--fx4:#8b5cf6;--fxo:.16}
+[data-theme=dark]{color-scheme:dark;--bg:#0f0e1f;--card:#18172d;--soft:#211f3a;--ink:#ecebf7;--mute:#a3a2bd;--line:#2c2a48;--hov:#47456b;--btn:#ecebf7;--btn-ink:#0f0e1f;--end:#211f3a;--fxo:.28}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.65 Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+html{background:var(--bg)}body{font:16px/1.65 Sora,system-ui,sans-serif;color:var(--ink);background:transparent;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .w{max-width:1240px;margin-left:auto;margin-right:auto;padding:0 clamp(20px,4vw,64px)}
 nav .w{display:flex;gap:28px;align-items:center;height:76px;font-size:15px}
@@ -30,8 +33,8 @@ nav .brand{font-weight:700;margin-right:auto;text-decoration:none;display:flex;g
 nav .brand svg{width:26px;height:26px}
 nav a.l{color:var(--mute);text-decoration:none}nav a.l:hover{color:var(--ink)}
 .b{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-.b.p{background:var(--ink);color:#fff}.b.p:hover{background:#34315e}
-.b.s{background:var(--card);border:1px solid var(--line)}.b.s:hover{border-color:#c9cbdc}
+.b.p{background:var(--btn);color:var(--btn-ink)}.b.p:hover{opacity:.88}
+.b.s{background:var(--card);border:1px solid var(--line)}.b.s:hover{border-color:var(--hov)}
 nav .b{height:42px;padding:0 18px}
 a:focus-visible{outline:3px solid var(--opt);outline-offset:3px}
 h1{font-weight:300;font-size:clamp(44px,6.6vw,88px);line-height:1.02;letter-spacing:-.045em;max-width:13ch;margin-top:clamp(32px,6vw,72px)}
@@ -51,9 +54,9 @@ h1 strong{font-weight:700}
 .yrs{position:relative;height:30px;border-top:1px solid var(--line);margin-top:6px;color:var(--mute);font-size:13px}
 .yrs span{position:absolute;top:8px;transform:translateX(-50%)}.yrs span:first-child{transform:none}.yrs span:last-child{transform:translateX(-100%)}
 .now{position:absolute;z-index:0;top:-12px;bottom:-2px;width:2px;background:var(--ink);border-radius:2px}
-.now span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.now span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.read div{background:var(--bg);border-radius:16px;padding:16px 18px}.read b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}.read span{font-size:14px;color:var(--mute)}
+.read div{background:var(--soft);border-radius:16px;padding:16px 18px}.read b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}.read span{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.seg i{display:none}.seg.lot b{display:none}.legend{display:block}.lane{height:40px!important}.seg{padding:9px 10px;font-size:12px}.seg b{font-size:13px}.lane{height:52px}.read{grid-template-columns:1fr}.yrs span:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.seg{animation:none}html{scroll-behavior:auto}}
 /* sections */
@@ -66,7 +69,7 @@ h2 strong{font-weight:700}
 .stage>p{color:var(--mute);font-size:15px;margin-bottom:18px}
 .stage ul{list-style:none;padding:0;display:grid;gap:10px}
 .stage li a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.stage li a:hover{border-color:#c9cbdc}
+.stage li a:hover{border-color:var(--hov)}
 .stage li b{display:block;font-weight:600}.stage li span{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.stages{grid-template-columns:1fr}}
 .facts{margin-bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-top:48px}
@@ -77,18 +80,26 @@ h2 strong{font-weight:700}
 .priv li{padding-left:28px;position:relative}.priv li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:4px;background:var(--stem)}
 .priv li b{display:block}.priv li span{color:var(--mute);font-size:15px}
 @media(max-width:800px){.priv{grid-template-columns:1fr}}
-.end{margin:clamp(72px,9vw,120px) 0 0;background:var(--ink);color:#fff;border-radius:32px;padding:clamp(36px,6vw,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.end{margin:clamp(72px,9vw,120px) 0 0;background:var(--end);border:1px solid var(--line);color:#fff;border-radius:32px;padding:clamp(36px,6vw,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
 .end h2{color:#fff}.end .b.p{background:#fff;color:var(--ink)}.end .b.p:hover{background:#e9e9f3}
 footer{padding:40px 0 56px;color:var(--mute);font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:700px){nav a.l{display:none}}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;top:var(--y);left:var(--x);width:var(--w);height:clamp(44px,6vw,90px);border-radius:999px;background:var(--c);opacity:var(--fxo);filter:blur(clamp(18px,3vw,40px));transform:translate3d(calc(var(--s,0) * var(--k) * 1px),calc(var(--s,0) * var(--k) * -0.15px),0);will-change:transform}
+@media(prefers-reduced-motion:reduce){.bgfx i{transform:none}}
+.thm{display:inline-grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.thm:hover{border-color:var(--mute)}.thm .sun{display:none}
+[data-theme=dark] .thm .sun{display:block}[data-theme=dark] .thm .moon{display:none}
+nav .w{position:relative}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i style="--y:8%;--x:-6%;--w:34vw;--k:.35;--c:var(--fx1)"></i><i style="--y:22%;--x:58%;--w:42vw;--k:-.25;--c:var(--fx2)"></i><i style="--y:44%;--x:10%;--w:26vw;--k:.5;--c:var(--fx3)"></i><i style="--y:60%;--x:64%;--w:30vw;--k:-.4;--c:var(--fx4)"></i><i style="--y:78%;--x:-4%;--w:38vw;--k:.22;--c:var(--fx2)"></i><i style="--y:92%;--x:52%;--w:28vw;--k:-.3;--c:var(--fx1)"></i></div>
 <nav><div class="w">
 <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1b3a"/><rect x="6" y="9" width="12" height="4" rx="2" fill="#4f7cff"/><rect x="12" y="15" width="14" height="4" rx="2" fill="#14b8a6"/><rect x="16" y="21" width="10" height="4" rx="2" fill="#ff6b4a"/></svg>visa decoder</a>
 <a class="l" href="#inside">What's inside</a><a class="l" href="#private">Privacy</a><a class="l" href="https://github.com/IseetPanja212/visa-decoder">GitHub</a>
-<a class="b p" href="app.html">Open the decoder</a>
+<a class="b p" href="app.html">Open the decoder</a><button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
 </div></nav>
 
 <header class="w">
@@ -113,10 +124,11 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="inside" class="w">
 <h2>Everything a recruiter asks legal, <strong>answered first.</strong></h2>
-<p class="lede">Ten tools that follow a hire from the first screen to the green card question. Each one opens on its own and works with no sign-up.</p>
+<p class="lede">Eleven tools that follow a hire from the first screen to the green card question. Each one opens on its own and works with no sign-up.</p>
 <div class="stages">
 <div class="stage"><h3 style="border-color:var(--opt)">Before you screen</h3><p>Know who you can hire and what your posting says.</p><ul>
 <li><a href="app.html#decode"><b>Visa decoder</b><span>28 visa and permit types, start date, runway, to-do list</span></a></li>
+<li><a href="app.html#wait"><b>Filing wait times</b><span>USCIS waits and premium processing for OPT, STEM OPT, H-1B, H-4 and more</span></a></li>
 <li><a href="app.html#jd"><b>Job post checker</b><span>Flags lines like "US citizens only" that can break federal rules</span></a></li>
 <li><a href="app.html#bulk"><b>Pipeline check</b><span>Run a whole CSV of candidates at once, in your browser</span></a></li></ul></div>
 <div class="stage"><h3 style="border-color:var(--h1b)">Making the offer</h3><p>See how pay and paperwork change the odds.</p><ul>
@@ -145,5 +157,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="w"><div class="end"><h2>Got a candidate on a visa? <strong>Check them in ten seconds.</strong></h2><a class="b p" href="app.html">Open the decoder</a></div></div>
 
 <footer><div class="w"><span>Built by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>. Free and open source.</span><span><a href="app.html#log">What's new</a> &nbsp; <a href="https://github.com/IseetPanja212/visa-decoder">GitHub</a></span></div></footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('thm');function lab(){b.setAttribute('aria-label',r.dataset.theme==='dark'?'Switch to day mode':'Switch to night mode')}lab();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('vd-theme',r.dataset.theme)}catch(e){}lab()});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var q=0;addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){r.style.setProperty('--s',Math.round(scrollY));q=0})},{passive:true})}})();</script>
 </body>
 </html>
