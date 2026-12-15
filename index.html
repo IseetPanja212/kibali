@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recruiter's visa decoder</title>
 <meta name="claude:search" content="An interactive decoder for recruiters checking whether a candidate on any US visa or work permit (F-1 OPT, STEM OPT, H-1B, H-4, L-2, TN, TPS, DACA and more) can start, for how long, and what the employer must do. Also shows weighted H-1B lottery entries from official DOL wage levels, an employer H-1B filing history search, job title matching and a private bulk CSV check. Styled like a clean datasheet with a cobalt title strip and timeline.">
+<meta name="description" content="Free tool for recruiters: check if a candidate on OPT, STEM OPT, H-1B, H-4, TN or any of 28 US work permits can start, for how long, their H-1B lottery odds and your to-do list.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iseetpanja212.github.io/visa-decoder/">
+<meta property="og:title" content="Can I hire this candidate? Recruiter's visa decoder">
+<meta property="og:description" content="Plain-English answers on OPT, STEM OPT, H-1B and 25 more US work permits: start dates, runway, lottery odds, costs. Free, private, nothing uploaded.">
+<meta property="og:image" content="https://iseetpanja212.github.io/visa-decoder/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iseetpanja212.github.io/visa-decoder/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<script>
+/* Visitor counter: set GC to your GoatCounter code (the part before .goatcounter.com). Counts page views only, no cookies. Shared result links (#c=...) are never sent. */
+const GC='';
+if(GC&&/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';document.head.appendChild(g)}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -142,6 +157,10 @@ footer ul{padding-left:18px}footer li{margin:4px 0}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+.acts button{font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.acts button.pri{background:var(--inv);color:var(--inv-ink);border-color:var(--inv)}
+.acts button:hover{opacity:.85}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -554,6 +573,7 @@ function run(){
   }
   $('res').innerHTML=`<div class="verdict ${cls}"><h2>${esc(head)}</h2><p>${esc(body)}</p></div>
   <div class="figs">${figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+  <div class="acts"><button type="button" class="pri" id="hmb">Explain to my hiring manager</button><button type="button" id="shb">Copy share link</button><span id="actm" class="note"></span></div>
   ${tl}
   ${lotHtml?`<h3 style="margin-top:18px">H-1B chances while they work for you</h3>${lotHtml}`:''}
   <div id="cal"></div>${todo.length?`<h3 style="margin-top:20px">Your to-do list</h3><ul class="check">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
@@ -567,7 +587,22 @@ ${body}${runEnd&&!NR&&!needDates?`\nCan work without sponsorship until about: ${
 Employer to-do:
 ${todo.map(x=>'- '+x).join('\n')}
 Source: Recruiter's visa decoder (general information, not legal advice).`;
+  const mo=runEnd&&!NR&&!needDates?Math.max(0,Math.round((runEnd-sd)/2629800000)):null;
+  HM=[`Visa check. ${sl.replace(/\s*\([^)]*\)\s*$/,'')}: ${head}`,
+    mo!==null?`They can work for us without sponsorship until about ${fmt(runEnd)}, which is ${mo} months from a ${fmt(sd)} start.${lots.length&&cx!=='y'?` If we want them longer, the H-1B lottery chances are March ${lots.map(l=>l.y).join(', ')}.`:''}`:body,
+    todo.length?`Our next step: ${todo[0]}`:'',
+    `Checked with ${location.origin+location.pathname}#c=${shareQ(v)}`].filter(Boolean).join('\n');
+  SHARE=location.origin+location.pathname+'#c='+shareQ(v);
 }
+let HM='',SHARE='';
+function shareQ(v){const R=RULES.find(r=>r.id===v.st)||{};return ids.filter(k=>!(k==='tc'&&!R.tps)&&!((k==='hy'||k==='hi')&&v.st!=='h1b')&&v[k]!=='').map(k=>k+'.'+encodeURIComponent(v[k])).join('_')}
+function readShare(){const m=location.hash.match(/^#c=(.+)$/);if(!m)return null;const o={};m[1].split('_').forEach(p=>{const i=p.indexOf('.');if(i>0){const k=p.slice(0,i);if(ids.includes(k))o[k]=decodeURIComponent(p.slice(i+1))}});return Object.keys(o).length?o:null}
+function gcEvent(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,event:true})}catch(e){}}
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);$('actm').textContent=msg}catch(e){prompt('Copy this:',t)}}
+document.addEventListener('click',e=>{
+  if(e.target.id==='hmb'){copyTxt(HM,'Copied. Paste it into Slack or email.');gcEvent('copy-hiring-manager')}
+  if(e.target.id==='shb'){copyTxt(SHARE,'Link copied. It holds only the visa type and dates, no names.');gcEvent('copy-share-link')}
+});
 
 /* ---- wage level ---- */
 let WD=null;
@@ -820,6 +855,7 @@ fetch('insights.json').then(r=>r.json()).then(d=>{
 
 /* ---- changelog ---- */
 const LOG=[
+ ['Dec 15, 2026','New design. Added share links (visa type and dates only, no names), a one-click summary for hiring managers, and a link preview image.'],
  ['Dec 15, 2026','Added: job posting checker, deadline calendar, route comparison, sponsor-vs-replace calculator, green card estimator, candidate one-pager, NY/NJ analyst insights.'],
  ['Dec 15, 2026','Added 28 statuses, employer H-1B history (DOL FY2026 LCAs), job title matching, and the October 2025 end of automatic EAD extensions.'],
  ['Dec 15, 2026','Added lottery entries by wage level (DOL wage year 7/2026 to 6/2027) and the private bulk CSV check.'],
@@ -835,7 +871,9 @@ ids.forEach(k=>$(k).addEventListener('input',run));
 ids.forEach(k=>$(k).addEventListener('change',run));
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('cpm').textContent='Copied.'}catch(e){$('cpm').textContent='Copy was blocked. Select the text above instead.'}});
-setVals(saved||presets[0][1]);
+const shared=readShare();
+setVals(shared||saved||presets[0][1]);
+if(shared)setTimeout(()=>{const d=document.getElementById('decode');if(d)d.scrollIntoView()},300);
 }
 </script>
 </body>
