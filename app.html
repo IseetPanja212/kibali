@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiter's visa decoder</title>
+<meta name="claude:search" content="An interactive decoder for recruiters checking whether a candidate on any US visa or work permit (F-1 OPT, STEM OPT, H-1B, H-4, L-2, TN, TPS, DACA and more) can start, for how long, and what the employer must do. Also shows weighted H-1B lottery entries from official DOL wage levels, an employer H-1B filing history search, job title matching and a private bulk CSV check. Styled like a clean datasheet with a cobalt title strip and timeline.">
+<meta name="description" content="Free tool for recruiters: check if a candidate on OPT, STEM OPT, H-1B, H-4, TN or any of 28 US work permits can start, for how long, their H-1B lottery odds and your to-do list.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iseetpanja212.github.io/visa-decoder/">
+<meta property="og:title" content="Can I hire this candidate? Recruiter's visa decoder">
+<meta property="og:description" content="Plain-English answers on OPT, STEM OPT, H-1B and 25 more US work permits: start dates, runway, lottery odds, costs. Free, private, nothing uploaded.">
+<meta property="og:image" content="https://iseetpanja212.github.io/visa-decoder/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iseetpanja212.github.io/visa-decoder/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<script>
+/* Visitor counter: set GC to your GoatCounter code (the part before .goatcounter.com). Counts page views only, no cookies. Shared result links (#c=...) are never sent. */
+const GC='';
+if(GC&&/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';document.head.appendChild(g)}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f6f7fb;--bg2:#eef0f7;--card:#ffffff;--ink:#1d1b3a;--mute:#5f5e7a;--line:#e3e4ee;--line2:#cfd1e0;
+--blue:#4f7cff;--green:#0e9f8f;--amber:#f2603f;--red:#d63a4a;--gray:#8a8aa3;--violet:#8b5cf6;
+--blue-bg:#eef3ff;--green-bg:#e8f7f4;--amber-bg:#fff1ec;--red-bg:#fdeef0;
+--inv:#1d1b3a;--inv-ink:#ffffff;
+--co:var(--inv);--co2:var(--blue);--pale:var(--bg2);--ok:var(--green);--warn:var(--amber);--no:var(--red)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 Sora,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,sans-serif;font-weight:600;margin:0;letter-spacing:-0.02em}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-0.045em;font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12;margin-bottom:10px;letter-spacing:-0.035em;font-weight:600}
+h3{font-size:16px;margin-bottom:6px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}
+a:hover{text-decoration-color:var(--ink)}
+code,.mono{font-family:Sora,sans-serif}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(4vw,16px);padding-right:max(4vw,16px);border-top:1px solid var(--line)}
+.band>.wrap>p:first-of-type,.band>.wrap>h2+p{color:var(--mute);font-size:16px}
+.wrap{max-width:1140px;margin:0 auto}
+.pale{background:var(--bg2)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;padding:0 max(4vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;white-space:nowrap;letter-spacing:-0.02em}
+nav .mark{width:22px;height:22px;border-radius:6px;background:var(--inv);display:grid;place-items:center;color:var(--inv-ink);font:600 12px Sora,sans-serif}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+nav .links a:hover{color:var(--ink);background:var(--bg2)}
+nav .gh{flex:none;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+@media(max-width:700px){nav .gh{display:none}}
+/* hero */
+header.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(72px,12vw,140px) max(4vw,16px) clamp(56px,8vw,96px);border:0}
+header.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.7}
+header.hero::after{content:"";position:absolute;left:50%;top:-30%;width:900px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--blue) 22%,transparent),transparent);pointer-events:none}
+header.hero .wrap{position:relative;z-index:1;max-width:860px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;background:var(--bg);margin-bottom:24px}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:4px}
+header.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:640px;margin:22px auto 30px;line-height:1.5}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.cta a.p{background:var(--inv);color:var(--inv-ink)}
+.cta a.s{border:1px solid var(--line2);background:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin:48px auto 0;border:1px solid var(--line);border-radius:20px;background:var(--bg);position:relative;z-index:1}
+.stats div{padding:16px;border-left:1px solid var(--line);text-align:left}.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:22px;letter-spacing:-0.03em}.stats span{font-size:13px;color:var(--mute)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.by{font-size:13px;color:var(--mute);margin-top:22px}
+/* layout */
+.tool{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,40px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+/* forms */
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:grid;gap:6px;font-weight:500;font-size:14px}
+label small{font-weight:400;color:var(--mute);font-size:13px}
+select,input,textarea{font:inherit;font-size:16px;min-height:42px;padding:8px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+select:hover,input:hover,textarea:hover{border-color:var(--mute)}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+input[type=file]{padding:8px;font-size:14px}
+button{font:inherit;font-weight:500;font-size:14px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:var(--bg2);border-color:var(--mute)}
+button.pri,.btn{background:var(--inv);border-color:var(--inv);color:var(--inv-ink)}
+button.pri:hover{opacity:.88;background:var(--inv)}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{min-height:32px;font-size:13px;padding:4px 10px;border-radius:999px;color:var(--mute)}
+.presets button:hover{color:var(--ink)}
+/* verdict */
+.verdict{position:relative;border:1px solid var(--line);border-radius:20px;padding:20px 22px 20px 52px;background:var(--card)}
+.verdict::before{content:"";position:absolute;left:22px;top:27px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--blue-bg)}
+.verdict.ok{border-color:color-mix(in srgb,var(--green) 35%,var(--line));background:linear-gradient(180deg,var(--green-bg),var(--card) 70%)}.verdict.ok::before{background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
+.verdict.warn{border-color:color-mix(in srgb,var(--amber) 35%,var(--line));background:linear-gradient(180deg,var(--amber-bg),var(--card) 70%)}.verdict.warn::before{background:var(--amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 18%,transparent)}
+.verdict.no{border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:linear-gradient(180deg,var(--red-bg),var(--card) 70%)}.verdict.no::before{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
+.verdict h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 6px;letter-spacing:-0.03em}
+.verdict p{margin:0;color:var(--mute);max-width:70ch}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:20px;margin:16px 0;overflow:hidden;background:var(--card)}
+.figs:empty{display:none}
+.fig{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.fig b{display:block;font-size:clamp(20px,2.2vw,24px);line-height:1.2;letter-spacing:-0.035em;font-weight:600}
+.fig span{color:var(--mute);font-size:13px}
+/* timeline */
+.tl{margin:18px 0 6px;border:1px solid var(--line);border-radius:20px;padding:20px 20px 10px;background:var(--card)}
+.tl .row{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:12px;margin:8px 0}
+.tl .lab{font-size:13px;color:var(--mute);text-align:right}
+.tl .trk{position:relative;height:34px;background:var(--bg);border-radius:10px}
+.tl .seg{position:absolute;top:0;bottom:0;border-radius:10px;font:600 12px Sora,sans-serif;color:#fff;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .mk{position:absolute;top:4px;bottom:4px;width:4px;background:var(--amber);border-radius:2px}
+.tl .axis{position:relative;height:20px;margin-left:122px;font:12px Sora,sans-serif;color:var(--mute)}
+.tl .axis span{position:absolute;transform:translateX(-50%)}
+.today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);border-radius:2px}
+@media(max-width:600px){.tl .row{grid-template-columns:78px minmax(0,1fr)}.tl .axis{margin-left:90px}}
+/* lists */
+ul.check{list-style:none;padding:0;margin:0;display:grid;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+ul.check li{padding:12px 16px 12px 44px;position:relative;border-top:1px solid var(--line)}ul.check li:first-child{border-top:0}
+ul.check li::before{content:"";position:absolute;left:16px;top:16px;width:14px;height:14px;border:1.5px solid var(--line2);border-radius:4px}
+.lot{display:grid;margin:8px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.lot li{padding:11px 16px;border-top:1px solid var(--line)}.lot li:first-child{border-top:0}
+.lot li a{font-size:13px;color:var(--blue);margin-left:6px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:Sora,sans-serif;font-size:13px}
+tr.tot td{font-weight:600;border-top:1px solid var(--line2)}
+.scroll,#fees{border:1px solid var(--line);border-radius:20px;overflow:auto;background:var(--card)}
+#fees{display:table;overflow:hidden}
+.note{font-size:13px;color:var(--mute)}
+.myth{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.myth p{margin:6px 0 0;color:var(--mute)}
+.myth h3{font-size:15px}
+#myths{gap:12px}
+.out{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font:13px/1.6 Sora,sans-serif;max-height:280px;overflow:auto}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:14px 0;background:var(--card)}
+.lv div{padding:12px 14px;border-left:1px solid var(--line)}.lv div:first-child{border-left:0}
+.lv div.on{background:var(--inv);color:var(--inv-ink)}.lv div.on span{color:inherit;opacity:.8}
+.lv b{display:block;font-size:18px;letter-spacing:-0.03em}
+.lv span{font-size:12px;color:var(--mute)}
+@media(max-width:600px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.lv div:nth-child(3){border-left:0}.lv div:nth-child(n+3){border-top:1px solid var(--line)}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--line);color:var(--ink);background:var(--card);white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gray)}
+.pill.ok::before{background:var(--green)}.pill.warn::before{background:var(--amber)}.pill.no::before{background:var(--red)}
+footer{border-top:1px solid var(--line)}
+footer ul{padding-left:18px}footer li{margin:4px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+.acts button{font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.acts button.pri{background:var(--inv);color:var(--inv-ink);border-color:var(--inv)}
+.acts button:hover{opacity:.85}
+.apphd{padding:clamp(40px,6vw,72px) max(4vw,16px) 8px}
+.apphd h1{font-weight:300;font-size:clamp(36px,5vw,60px);letter-spacing:-.045em}.apphd h1 strong{font-weight:700}
+.apphd p{color:var(--mute);font-size:16px;margin-top:12px;max-width:none}
+.apphd .chip{margin:0 0 0 8px;vertical-align:middle}
+.tool.w360{grid-template-columns:minmax(0,360px) minmax(0,1fr)}@media(max-width:860px){.tool.w360{grid-template-columns:minmax(0,1fr)}}
+.band.first{border-top:0;padding-top:28px}
+.pale{background:var(--card)}
+.verdict{border-radius:20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1b3a"/><rect x="6" y="9" width="12" height="4" rx="2" fill="#4f7cff"/><rect x="12" y="15" width="14" height="4" rx="2" fill="#14b8a6"/><rect x="16" y="21" width="10" height="4" rx="2" fill="#ff6b4a"/></svg>visa decoder</a>
+<div class="links"><a href="#decode">Decoder</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a></div>
+<a class="gh" href="https://github.com/IseetPanja212/visa-decoder">GitHub</a>
+</div></nav>
+<header class="apphd" id="top"><div class="wrap">
+<h1>Decode a <strong>candidate</strong></h1>
+<p>Pick an example or enter their visa and card dates. Everything runs in your browser and nothing is uploaded. <span class="chip"><i></i>Rules checked December 15, 2026</span></p>
+</div></header>
+
+<section class="band first" id="decode"><div class="wrap"><div class="tool">
+<form id="f" autocomplete="off">
+<div>
+<div class="note" style="margin-bottom:8px">Try an example</div>
+<div class="presets" id="presets"></div>
+</div>
+<label for="st">Candidate's current status
+<select id="st"></select></label>
+<div class="two" id="dates">
+<label for="ea"><span id="eal">Card start</span><small id="eas">"Valid from" on EAD</small><input type="date" id="ea"></label>
+<label for="eb"><span id="ebl">Card end</span><small id="ebs">"Card expires"</small><input type="date" id="eb"></label>
+</div>
+<label for="tc" id="tcw">TPS country<select id="tc"></select></label>
+<div class="two" id="hw"><label for="hy">Years already used on H-1B<input id="hy" type="number" min="0" max="6" step="0.5" value="2"></label><label for="hi">Approved I-140?<small>Green card petition</small><select id="hi"><option value="n">No</option><option value="y">Yes</option></select></label></div>
+<label for="sd">Your planned start date<input type="date" id="sd"></label>
+<label for="dg" id="fdg">Is their degree on the STEM list?
+<select id="dg"><option value="y">Yes (e.g. analytics, CS, engineering)</option><option value="n">No</option><option value="u">Not sure</option></select></label>
+<label for="ev">Is your company enrolled in E-Verify?
+<select id="ev"><option value="y">Yes</option><option value="n">No</option><option value="u">Not sure</option></select></label>
+<div class="two">
+<label for="sz">Company size<select id="sz"><option value="l">26+ employees</option><option value="s">1 to 25</option></select></label>
+<label for="cx">H-1B cap-exempt?<small>Universities, some research orgs</small><select id="cx"><option value="n">No</option><option value="y">Yes</option></select></label>
+</div>
+</form>
+
+<div id="res" aria-live="polite"></div>
+</div></div></section>
+
+
+<section class="band pale" id="wage"><div class="wrap">
+<h2>How many lottery entries does your offer get?</h2>
+<p style="max-width:70ch">Since February 27, 2026 the H-1B lottery is weighted by wage level: Level IV gets four entries, Level III three, Level II two and Level I one. The level depends on the job, the work location and the salary you offer, measured against the Department of Labor's official prevailing wages.</p>
+<div class="tool w360">
+<form id="wf">
+<label for="wt">Job title<small>Type a title; we match it to the official occupation code using FY2026 H-1B filings</small><input id="wt" placeholder="e.g. Business Analyst" autocomplete="off"></label>
+<div id="wtr" class="presets"></div>
+<label for="wj">Job (SOC occupation)<select id="wj"></select></label>
+<label for="ws">Work location state<select id="ws"></select></label>
+<label for="wa">County or area<select id="wa"></select></label>
+<label for="wy">Offered salary (yearly, USD)<input id="wy" type="number" inputmode="numeric" min="0" step="1000" value="85000"></label>
+</form>
+<div id="wres" aria-live="polite"><p class="note">Loading official wage data...</p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="emp"><div class="wrap">
+<h2>Has this employer sponsored H-1Bs before?</h2>
+<p style="max-width:70ch">Search any company's certified H-1B Labor Condition Applications for the federal fiscal year 2026 (October 2025 to September 2026): how many, for which roles, at what pay and wage levels. Useful for recruiters benchmarking, and for candidates choosing where to apply.</p>
+<label for="eq" style="max-width:520px">Company name<input id="eq" placeholder="e.g. Deloitte, JPMorgan, Prudential" autocomplete="off"></label>
+<div id="er" style="margin-top:14px"></div>
+<p class="note">An LCA is the first step of an H-1B filing, so counts show intent to sponsor, not approvals. No result doesn't prove a company never sponsors: names vary and smaller filers may use a law firm's or parent company's name.</p>
+</div></section>
+<section class="band pale" id="bulk"><div class="wrap">
+<h2>Check a whole pipeline at once</h2>
+<p style="max-width:70ch">Export candidates from your ATS (Greenhouse, Lever, Workday, iCIMS, Bullhorn) and add their card dates. Everything is processed in your browser: no candidate data is uploaded anywhere. Your company settings above (E-Verify, size, cap-exempt) apply to every row.</p>
+<p class="note">Columns: name, status (e.g. opt, stem, opt pending, stem pending, cpt, h1b, h4, l2, tn, tps, daca, green card, citizen), card_start, card_end, start_date, stem_degree (yes/no). Dates as YYYY-MM-DD or MM/DD/YYYY.</p>
+<div class="presets" style="margin:10px 0">
+<label for="bf" style="display:inline-flex"><span class="sr" style="position:absolute;left:-9999px">CSV file</span><input type="file" id="bf" accept=".csv,text/csv" style="max-width:280px"></label>
+<button type="button" id="bs">Load sample pipeline</button>
+<button type="button" id="bt">Copy blank template</button>
+<button type="button" id="bc">Copy results as CSV</button>
+<span id="bm" class="note" style="align-self:center"></span>
+</div>
+<label for="bx">Or paste CSV here<textarea id="bx" rows="5"></textarea></label>
+<div id="bsum" class="figs"></div>
+<div class="scroll"><table id="btab" class="stack"></table></div>
+<p class="note">Sample rows are made up for illustration.</p>
+</div></section>
+<section class="band" id="jd"><div class="wrap">
+<h2>Check a job posting for risky wording</h2>
+<p style="max-width:70ch">Paste a job description. The checker flags citizenship and visa wording that the Justice Department has penalized employers for, and suggests safer phrasing. Saying you won't sponsor is generally fine; limiting a job to citizens or green card holders usually isn't, unless a law, regulation, executive order or government contract requires it.</p>
+<label for="jdx">Job description<textarea id="jdx" rows="7"></textarea></label>
+<p><button type="button" id="jds">Load a sample posting</button></p>
+<div id="jdr" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="opts"><div class="wrap">
+<h2>Lost the lottery? Compare every route</h2>
+<p style="max-width:70ch">For one candidate, see which visa routes could work, how long each takes and what it costs in government fees. Attorney fees are extra.</p>
+<div class="two" style="max-width:760px">
+<label for="onat">Country of citizenship<select id="onat"><option>India</option><option>China</option><option>Canada</option><option>Mexico</option><option>Australia</option><option>Chile</option><option>Singapore</option><option value="Other">Other country</option></select></label>
+<label for="oo1">Major awards, publications, press or judging roles?<select id="oo1"><option value="n">No</option><option value="y">Yes, several</option></select></label>
+<label for="oaff">Does your company have a university or nonprofit research affiliate?<select id="oaff"><option value="n">No</option><option value="y">Yes</option></select></label>
+<label for="oabr">Could the role be done from outside the US?<select id="oabr"><option value="y">Yes</option><option value="n">No</option></select></label>
+</div>
+<div class="scroll" style="margin-top:14px"><table id="otab" class="stack"></table></div>
+</div></section>
+
+<section class="band" id="cost"><div class="wrap">
+<h2>Sponsoring vs replacing: the business case</h2>
+<p style="max-width:70ch">What it costs to sponsor this person's H-1B, compared with losing them and hiring again. Change any number to match your company.</p>
+<div class="tool">
+<form id="cf">
+<label for="csal">Their salary (yearly)<input id="csal" type="number" value="85000" step="1000"></label>
+<label for="catt">Attorney fees for an H-1B<small>Your quote; firms vary</small><input id="catt" type="number" value="3500" step="250"></label>
+<label for="cph">Cost to hire a replacement<small>SHRM's benchmark was about $4,700 per hire</small><input id="cph" type="number" value="4700" step="100"></label>
+<label for="cwk">Weeks the seat stays empty<input id="cwk" type="number" value="8" step="1"></label>
+<label for="cramp">Months for the new hire to get up to speed<small>We count half their pay as lost in that time</small><input id="cramp" type="number" value="3" step="1"></label>
+</form>
+<div id="cres"></div>
+</div>
+</div></section>
+
+<section class="band pale" id="gc"><div class="wrap">
+<h2>How long would a green card take?</h2>
+<p style="max-width:70ch">A rough estimate from the State Department Visa Bulletin and DOL processing times. It assumes the queue keeps moving at last year's pace, which it often doesn't.</p>
+<div class="two" style="max-width:760px">
+<label for="gcat">Category<select id="gcat"><option value="2">EB-2 (advanced degree)</option><option value="3">EB-3 (bachelor's / skilled)</option><option value="1">EB-1 (extraordinary / managers)</option></select></label>
+<label for="gcty">Country of birth<select id="gcty"><option value="in">India</option><option value="cn">China (mainland)</option><option value="row">Any other country</option></select></label>
+<label for="gst">Employer starts the process on<input id="gst" type="date"></label>
+</div>
+<div id="gres" style="margin-top:14px"></div>
+</div></section>
+
+<section class="band" id="me"><div class="wrap">
+<h2>For candidates: your work authorization one-pager</h2>
+<p style="max-width:70ch">Fill in the main form at the top with your own details, then add your name below. You get a short, factual summary to paste into applications or send to a recruiter, so they don't have to guess.</p>
+<div class="two" style="max-width:760px">
+<label for="mn">Your name<input id="mn" placeholder="Your full name"></label>
+<label for="mr">Roles you're targeting<input id="mr" placeholder="e.g. Business Analyst, Data Analyst"></label>
+</div>
+<div class="out" id="mout" style="margin-top:12px"></div>
+<p><button type="button" class="pri" id="mcp">Copy my one-pager</button> <span id="mcm" class="note"></span></p>
+</div></section>
+
+<section class="band pale" id="insights"><div class="wrap">
+<h2>Who sponsors analysts in New York and New Jersey?</h2>
+<p id="inote" style="max-width:70ch"></p>
+<div class="figs" id="ifigs"></div>
+<div class="cols">
+<div><h3>Top 25 employers</h3><div class="scroll"><table id="itop" class="stack"></table></div></div>
+<div><h3>By occupation</h3><div class="scroll"><table id="isoc" class="stack"></table></div></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>If you sponsor an H-1B later, here's the bill</h2>
+<div class="cols">
+<div>
+<table id="fees"><thead><tr><th>Government fee</th><th style="text-align:right">You pay</th></tr></thead><tbody></tbody></table>
+<p class="note">Hiring on OPT or STEM OPT itself costs the employer nothing in government fees. Attorney fees are extra and vary by firm. Premium processing ($2,965, optional) speeds up a decision to 15 business days. The FY2027 registration fee was $215; USCIS hasn't announced the FY2028 fee yet.</p>
+</div>
+<div>
+<h3>What about the $100,000 fee?</h3>
+<p>USCIS guidance from October 20, 2025 says it does not apply to petitions to change status inside the US, which covers a typical F-1 to H-1B move. On top of that, as of December 2026 courts have blocked enforcement of the fee policies (<i>California v. Mullin</i>, D. Mass., and <i>Global Nurse Force v. Trump</i>, N.D. Cal.), and appeals are pending.</p>
+<p>A separate proposed fee of about $103,265 for cap-subject petitions is <b>not final</b>. Check the USCIS H-1B page before budgeting.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Five things recruiters get wrong</h2>
+<div class="cols" id="myths" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
+</div></section>
+
+<section class="band pale"><div class="wrap cols">
+<div>
+<h2>What you can ask in a screen</h2>
+<p>Federal anti-discrimination rules let you ask two yes/no questions of every candidate, the same way:</p>
+<ul class="check">
+<li>Are you legally authorized to work in the United States?</li>
+<li>Will you now or in the future require sponsorship for employment visa status (e.g. H-1B)?</li>
+</ul>
+<p class="note">Don't ask for specific documents before an offer, ask about citizenship or national origin, or reject a valid EAD at I-9 time. An unexpired EAD is a List A document on its own.</p>
+</div>
+<div>
+<h2>Copy this into your notes</h2>
+<p class="note">A plain summary of the result above, for your ATS or hiring manager.</p>
+<div class="out" id="sum"></div>
+<p><button type="button" class="pri" id="cp">Copy summary</button> <span id="cpm" class="note"></span></p>
+</div>
+</div></section>
+
+<section class="band" id="log"><div class="wrap cols">
+<div>
+<h2>What changed</h2>
+<ul class="lot" id="logl"></ul>
+</div>
+<div>
+<h2>Tell me what's missing</h2>
+<p>This tool is built and maintained by Iseet Panja. If a rule looks wrong or you want a feature, message me on LinkedIn. Every message gets read.</p>
+<p><a class="btn" href="https://www.linkedin.com/in/iseetpanja/">Message me on LinkedIn</a></p>
+<p class="note">linkedin.com/in/iseetpanja</p>
+</div>
+</div></section>
+<footer class="band"><div class="wrap">
+<h2>Sources</h2>
+<ul class="note" id="src"></ul>
+<p class="note">This tool simplifies real rules so you can make a first call quickly. Edge cases (gaps in status, travel, pending filings, a new employer during a pending STEM application) need the candidate's school official (DSO) or an immigration attorney. Made by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>, MS Business Analytics, UMass Amherst.</p>
+</div></footer>
+
+<script src="rules.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ids=['st','tc','hy','hi','ea','eb','sd','dg','ev','sz','cx'];
+{const gs=[...new Set(RULES.map(r=>r.g))];document.getElementById('st').innerHTML=gs.map(g=>`<optgroup label="${g}">${RULES.filter(r=>r.g===g).map(r=>`<option value="${r.id}">${r.label}</option>`).join('')}</optgroup>`).join('');
+document.getElementById('tc').innerHTML=[...TPS_ACTIVE,...TPS_TERMINATED].sort().map(c=>`<option>${c}</option>`).join('');}
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=d=>d?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+const addM=(d,m)=>{const r=new Date(d);r.setMonth(r.getMonth()+m);return r};
+const addD=(d,n)=>{const r=new Date(d);r.setDate(r.getDate()+n);return r};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US');
+
+const presets=[
+['Recent grad on OPT',{st:'opt',ea:iso(addM(today,-6)),eb:iso(addD(addM(today,6),-1)),sd:iso(addD(today,28)),dg:'y',ev:'y',sz:'l',cx:'n'}],
+['On STEM OPT',{st:'stem',ea:iso(addM(today,-3)),eb:iso(addD(addM(today,21),-1)),sd:iso(addD(today,28)),dg:'y',ev:'y',sz:'l',cx:'n'}],
+['STEM OPT, no E-Verify',{st:'stem',ea:iso(addM(today,-3)),eb:iso(addD(addM(today,21),-1)),sd:iso(addD(today,28)),dg:'y',ev:'n',sz:'s',cx:'n'}],
+['Already on H-1B',{st:'h1b',hy:'2',hi:'n',ea:'',eb:'',sd:iso(addD(today,28)),dg:'y',ev:'y',sz:'l',cx:'n'}],
+['H-4 EAD',{st:'h4',ea:iso(addM(today,-8)),eb:iso(addD(addM(today,4),-1)),sd:iso(addD(today,28)),dg:'u',ev:'y',sz:'l',cx:'n'}],
+['Canadian on TN',{st:'tn',ea:'',eb:'',sd:iso(addD(today,28)),dg:'u',ev:'y',sz:'l',cx:'n'}]
+];
+$('presets').innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+const setVals=v=>{ids.forEach(k=>{if(v[k]!==undefined)$(k).value=v[k]});run()};
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVals(presets[b.dataset.i][1])});
+
+const myths=[
+['"OPT means we have to sponsor them."','No. OPT and STEM OPT are work permits the candidate already holds. You hire them like anyone else. Sponsorship is a separate, later choice, and many employers give it a year or two before deciding.'],
+['"We need E-Verify to hire anyone on OPT."','Only for the STEM OPT extension. Regular post-completion OPT has no E-Verify requirement. If you are not enrolled, you can enroll for free.'],
+['"There\'s a $100K fee on every H-1B now."','Not for the usual case. USCIS guidance exempts change of status inside the US (like F-1 to H-1B), and the fee policies are blocked in court as of December 2026.'],
+['"Their receipt notice lets them keep working."','Not anymore for most renewals. EAD renewals filed on or after October 30, 2025 get no automatic extension. Exceptions include the STEM OPT 180-day extension and some TPS notices.'],
+['"They might only be able to work for a few months."','Check the math above. A STEM graduate on OPT can often work about 3 years in total before needing an H-1B, which usually means two or three lottery chances.']
+];
+$('myths').innerHTML=myths.map(m=>`<div class="myth"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+
+const src=[
+['USCIS: Optional Practical Training for F-1 students','https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students'],
+['USCIS: STEM OPT extension','https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt'],
+['Study in the States: STEM OPT hub (employer duties, I-983, E-Verify)','https://studyinthestates.dhs.gov/stem-opt-hub'],
+['USCIS: H-1B Specialty Occupations (cap season, fees, $100K updates)','https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations'],
+['USCIS: H and L filing fees for Form I-129','https://uscis.gov/forms/all-forms/h-and-l-filing-fees-for-form-i-129-petition-for-a-nonimmigrant-worker'],
+['Cornell Law Path2Papers: H-1B fee breakdown (updated Jan 27, 2026)','https://sites.lawschool.cornell.edu/path2papers/resources/h-1b-visa-and-employment-based-green-card-filing-fees-breakdown'],
+['UCSF ISSO: premium processing fee $2,965 from March 1, 2026','https://isso.ucsf.edu/node/12521'],
+['University of Pittsburgh OIS: $100K fee and the October 20, 2025 USCIS guidance','https://www.ois.pitt.edu/june-18-2026update-100k-h-1b-fee'],
+['Federal Register: removal of automatic EAD extensions (Oct 30, 2025 rule; finalized Oct 14, 2026)','https://www.federalregister.gov/documents/2025/10/30/2025-19702/removal-of-the-automatic-extension-of-employment-authorization-documents'],
+['USCIS: Temporary Protected Status by country','https://www.uscis.gov/humanitarian/temporary-protected-status'],
+['DOL OFLC: LCA disclosure data FY2026 (employer history)','https://www.dol.gov/agencies/eta/foreign-labor/performance'],
+['DOL OFLC: prevailing wage data 7/2026 to 6/2027','https://flag.dol.gov/wage-data/wage-data-downloads'],
+['DHS weighted selection final rule (Federal Register, Dec 29, 2025)','https://www.govinfo.gov/content/pkg/FR-2025-12-29/html/2025-23853.htm'],
+['Ogletree: DOL raises prevailing wage levels from Feb 9, 2027','https://ogletree.com/insights-resources/blog-posts/dol-raises-prevailing-wage-levels-for-perm-h-1b-visas-and-other-employment-based-filings/'],
+['DOJ: settlement with 16 employers over citizenship-restricted college job ads (2022)','https://www.justice.gov/archives/opa/pr/justice-department-secures-settlements-16-employers-posting-job-advertisements-college'],
+['DOJ: $313,420 settlement over ads favoring visa holders (April 2026)','https://www.justice.gov/opa/pr/civil-rights-division-obtains-settlement-company-discouraged-us-workers-applying-jobs'],
+['State Department: Visa Bulletin for December 2026','https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html'],
+['DOL FLAG: PERM and prevailing wage processing times','https://flag.dol.gov/processingtimes'],
+['SHRM: the real costs of recruitment (cost per hire)','https://shrm.org/resourcesandtools/hr-topics/talent-acquisition/pages/the-real-costs-of-recruitment.aspx'],
+['F1Jobs: FY2027 H-1B registrations fell 38.5%','https://www.f1jobs.io/resources/blog/fy2027-h1b-registration-drop-statistical-interpretation'],
+['Morgan Lewis: new F-1 rule effective September 15, 2026 and OPT hiring','https://www.morganlewis.com/pubs/2026/07/new-f-1-rule-could-delay-opt-hiring-and-interrupt-employment']
+];
+$('src').innerHTML=src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+
+function fees(sz,cx,h){
+  const s=sz==='s';
+  const rows=[];
+  if(cx!=='y'&&!h)rows.push(['Lottery registration (FY2027 rate)',215]);
+  rows.push(['Form I-129 petition',s?460:780]);
+  rows.push(['ACWIA training fee'+(cx==='y'?' (many cap-exempt orgs are exempt)':''),cx==='y'?0:(s?750:1500)]);
+  rows.push(['Fraud prevention and detection fee',500]);
+  rows.push(['Asylum program fee',s?300:600]);
+  const t=rows.reduce((a,r)=>a+r[1],0);
+  $('fees').querySelector('tbody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${money(r[1])}</td></tr>`).join('')+`<tr class="tot"><td>Required government fees</td><td class="n">${money(t)}</td></tr>`;
+  return t;
+}
+
+function lotteries(start,end,cx){
+  if(cx==='y'||!end)return [];
+  const out=[];let y=today.getFullYear();
+  if(today>new Date(y,2,20))y++;
+  for(const last=y+10;y<last;y++){
+    const fileBy=new Date(y,3,1);
+    if(fileBy>end)break;
+    const capgap=end<new Date(y,9,1);
+    out.push({y,capgap});
+    if(out.length>5)break;
+  }
+  return out;
+}
+
+function timeline(segs,marks,from,to){
+  const span=to-from;const p=d=>Math.max(0,Math.min(100,(d-from)/span*100));
+  const rows=segs.map(s=>`<div class="row"><div class="lab">${s.l}</div><div class="trk">${s.a?`<div class="seg" style="left:${p(s.a)}%;width:${Math.max(1.5,p(s.b)-p(s.a))}%;background:${s.c}${s.c==='var(--inv)'?';color:var(--inv-ink)':''}" title="${fmt(s.a)} to ${fmt(s.b)}">${(p(s.b)-p(s.a))>14?fmt(s.a)+' to '+fmt(s.b):''}</div>`:''}${s.m?s.m.map(m=>`<div class="mk" style="left:${p(m)}%" title="${fmt(m)}"></div>`).join(''):''}<div class="today" style="left:${p(today)}%" title="Today"></div></div></div>`).join('');
+  let ax='';for(let y=from.getFullYear()+1;y<=to.getFullYear();y++){const d=new Date(y,0,1);if(d>from&&d<to)ax+=`<span style="left:${p(d)}%">${y}</span>`}
+  return `<div class="tl">${rows}<div class="axis">${ax}</div></div><p class="note">The vertical line is today. Orange ticks are H-1B lottery registrations (usually March; exact FY2028 dates not announced yet).</p>`;
+}
+
+function generic(R,v){
+  const a=pd(v.ea),b=pd(v.eb),sd=pd(v.sd)||addD(today,14),cx=v.cx;
+  let cls=R.cls||(R.kind==='none'?'no':R.kind==='petition'?'warn':'ok'),head=R.head||'',body=R.body||'',todo=[...(R.steps||[])],runEnd=null,segs=[],needDates=false,noRun=true;
+  if(R.kind==='ead'||R.kind==='i94'){
+    noRun=false;
+    if(!a||!b){needDates=true;cls='warn';head='Enter the dates from their '+(R.kind==='i94'?'I-94 or approval letter':'work card');}
+    else if(R.tps&&TPS_TERMINATED.includes(v.tc)){cls='no';head=`TPS for ${v.tc} has been terminated`;body=`As of ${CHECKED}, TPS for ${v.tc} is terminated, so work authorization based on it ends. Check the USCIS TPS page for the exact end date, and ask whether they have another basis to work.`}
+    else if(sd<a){cls='warn';head='Not until '+fmt(a);body+=` Their authorization starts ${fmt(a)}.`}
+    else if(sd>b){cls='no';head='Their authorization ends before your start date';body+=` It ends ${fmt(b)}. Only a renewal approved before your start date would work.`}
+    else{cls=R.volatile?'warn':'ok';head=`Yes. They can start ${fmt(sd)} with no sponsorship.`;body+=` Authorized through ${fmt(b)}.`+(R.volatile?' This category changes often, so recheck right before the start date.':'')}
+    runEnd=b;if(a&&b)segs.push({l:R.kind==='i94'?'Authorized':'EAD',a,b,c:'var(--blue)'});
+  }
+  const lots=(!needDates&&runEnd&&R.needH1b)?lotteries(sd,runEnd,cx):[];
+  return {a,b,sd,cx,cls,head,body,todo,runEnd,segs,needDates,lots,noRun,kind:R.kind};
+}
+function decide(v){
+  const RR=RULES.find(r=>r.id===v.st);if(RR&&RR.kind!=='f1')return generic(RR,v);
+  const a=pd(v.ea),b=pd(v.eb),sd=pd(v.sd)||addD(today,14);
+  const ev=v.ev,dg=v.dg,cx=v.cx;
+  let cls='ok',head='',body='',todo=[],runEnd=null,segs=[],extra='';
+  const i9='Complete Form I-9 on day one. Their unexpired EAD card is a List A document by itself. Set a reminder to reverify before the card expires.';
+  const needDates=['opt','stem','stemp','cpt','optp'].includes(v.st)&&(!a||!b);
+  if(needDates){cls='warn';head='Enter the dates from their work card';body='The start and end dates on the candidate\'s EAD (or CPT approval) drive everything below.';}
+  else if(v.st==='opt'){
+    const stemOK=dg==='y';const stemEnd=addM(b,24);
+    if(sd<a){cls='warn';head=`Not until ${fmt(a)}`;body=`Their OPT card starts ${fmt(a)}. Move your start date to on or after that day and they can start with no sponsorship.`}
+    else if(sd>b){cls=stemOK&&ev!=='n'?'warn':'no';head=stemOK?'Only with a STEM OPT extension':'No, their OPT ends before your start date';body=stemOK?`Their OPT card ends ${fmt(b)}, before your start date. They'd need a STEM OPT extension that names your company, which means you must use E-Verify and sign a training plan (Form I-983).`:`Their card ends ${fmt(b)} and their degree doesn't qualify for the STEM extension. Hiring would need an H-1B or another status.`}
+    else{head=`Yes. They can start ${fmt(sd)} with no sponsorship.`;body=`They're authorized to work through ${fmt(b)} on OPT.`;
+      if(stemOK&&ev==='y')body+=` Because their degree is STEM and you use E-Verify, they can extend for 24 more months, to about ${fmt(stemEnd)}.`;
+      else if(stemOK&&ev==='n')body+=` Their degree qualifies for 24 more months on STEM OPT, but only with an E-Verify employer. Enrolling is free and would extend them to about ${fmt(stemEnd)}.`;
+      else if(stemOK)body+=` If you're in E-Verify, a STEM extension could take them to about ${fmt(stemEnd)}. Check with HR.`;}
+    runEnd=stemOK&&ev!=='n'?stemEnd:b;
+    segs.push({l:'OPT',a,b,c:'var(--blue)'});
+    if(stemOK)segs.push({l:'STEM OPT'+(ev==='y'?'':' (if E-Verify)'),a:addD(b,1),b:stemEnd,c:ev==='y'?'var(--green)':'var(--gray)'});
+    todo=[i9,'No E-Verify or extra forms are needed for regular OPT. The role should relate to their degree, and they report you as their employer to their school.'];
+    if(stemOK)todo.push(`Before ${fmt(b)}: if you want to keep them, they apply for STEM OPT (up to 90 days early). You sign Form I-983, a training plan with goals and supervision, and must be in E-Verify.`);
+  }
+  else if(v.st==='stem'){
+    runEnd=b;
+    if(sd<a||sd>b){cls='no';head='Dates don\'t line up';body=`Their STEM OPT card runs ${fmt(a)} to ${fmt(b)}. Your start date falls outside it.`}
+    else if(ev==='n'){cls='no';head='Not until you enroll in E-Verify';body=`STEM OPT employers must use E-Verify. Enrollment is free and online. Once you're in, they can work for you through ${fmt(b)}.`}
+    else{cls=ev==='y'?'ok':'warn';head=ev==='y'?`Yes. They can start ${fmt(sd)} with no sponsorship.`:'Yes, if your company uses E-Verify';body=`They're authorized through ${fmt(b)}. For STEM OPT the job must be paid, at least 20 hours a week, related to their degree, and paid like comparable US workers.`}
+    segs.push({l:'STEM OPT',a,b,c:'var(--green)'});
+    todo=[i9,'Be enrolled in E-Verify and in good standing.','Sign a new Form I-983 training plan. The candidate must send it to their school within 10 days of starting with you.','Tell their school within 5 business days if they leave or are let go. Complete I-983 self-evaluations at 12 months and at the end.','DHS may schedule a site visit, usually with 48 hours\' notice.'];
+  }
+  else if(v.st==='optp'){
+    cls='warn';head='Not yet. Wait for the card.';body=`They can't work until the EAD arrives and its start date is reached. If approved as requested, they'd be authorized ${fmt(a)} to ${fmt(b)}. You can still make the offer now.`;
+    runEnd=dg==='y'&&ev!=='n'?addM(b,24):b;
+    segs.push({l:'OPT (requested)',a,b,c:'var(--gray)'});
+    if(dg==='y')segs.push({l:'STEM OPT',a:addD(b,1),b:addM(b,24),c:'var(--gray)'});
+    todo=['Make the offer contingent on work authorization, the same as for anyone.',i9+' Do this once the card is in hand.','Students graduating after the new F-1 rule (effective Sept 15, 2026) may also need a Form I-539 approved first, which can push start dates. Build in buffer.'];
+  }
+  else if(v.st==='stemp'){
+    cls='warn';const ext=addD(b,180);runEnd=ext;
+    head='Likely yes, if you\'re the employer on their pending STEM application';
+    body=`A STEM OPT extension filed on time lets them keep working up to 180 days past ${fmt(b)}, to ${fmt(ext)}, for the employer named on that application. If you're a new employer, have them confirm with their school official before they start.`;
+    segs.push({l:'Old OPT card',a,b,c:'var(--blue)'},{l:'180-day bridge',a:addD(b,1),b:ext,c:'var(--amber)'});
+    todo=[i9+' During the 180 days they show the expired card plus the I-797 receipt for the STEM application.','Be enrolled in E-Verify and sign Form I-983.'];
+  }
+  else if(v.st==='cpt'){
+    cls='warn';head='Only on the terms their school approved';body=`CPT is authorized by the school for a specific employer, dates and hours. It's printed on their I-20, not an EAD card. After they graduate they can apply for OPT${dg==='y'?' and later the STEM extension':''}.`;
+    runEnd=b;segs.push({l:'CPT',a,b,c:'var(--gray)'});
+    todo=['Ask to see page 2 of their I-20 showing CPT for your company and these dates.','Keep the role within the approved dates and hours.'];
+  }
+  else if(v.st==='h1b'){
+    const used=Math.min(6,Math.max(0,+v.hy||0)),left=6-used;
+    head='Yes, after you file an H-1B transfer';body=`They already counted against the cap, so there's no lottery. Once USCIS receives your petition they can start with you while it's pending (H-1B portability). With about ${left} of their 6 H-1B years left, `+(v.hi==='y'?'their approved I-140 lets you extend past 6 years in 3-year steps, as long as the green card petition stays approved (your company may need to restart PERM to own it).':(left<2?'time is short: a green card process (PERM) would need to start soon to extend past 6 years.':'you\'d need to start a green card process (PERM) at least a year before they hit 6 years to extend beyond it.'));
+    todo=['File a new H-1B petition (Form I-129) with a certified Labor Condition Application for your role.','They can start after USCIS receives it. Complete Form I-9 with their I-94 and your receipt notice.'];
+  }
+  const lots=v.st==='h1b'||needDates?[]:lotteries(sd,runEnd,cx);
+  return {a,b,sd,cx,cls,head,body,todo,runEnd,segs,needDates,lots};
+}
+function run(){
+  const v={};ids.forEach(k=>v[k]=$(k).value);
+  try{localStorage.setItem('visadecoder',JSON.stringify(v))}catch(e){}
+  const R=RULES.find(r=>r.id===v.st)||{kind:'f1'};
+  const showD=(R.kind==='f1'&&v.st!=='h1b')||R.kind==='ead'||R.kind==='i94';
+  $('dates').style.display=showD?'':'none';$('tcw').style.display=R.tps?'':'none';$('hw').style.display=v.st==='h1b'?'':'none';
+  const i94=R.kind==='i94';$('eal').textContent=i94?'Authorized from':'Card start';$('ebl').textContent=i94?'Authorized until':'Card end';$('eas').textContent=i94?'I-94 or approval letter':'"Valid from" on EAD';$('ebs').textContent=i94?'I-94 "admit until" date':'"Card expires"';
+  $('fdg').style.display=R.kind==='f1'&&v.st!=='h1b'?'':'none';
+  const D=decide(v);const {a,b,sd,cx,cls,head,body,todo,runEnd,segs,needDates,lots}=D;
+  const H=v.st==='h1b',NR=H||!!D.noRun;
+  const t=fees(v.sz,cx,v.st==='h1b');if(window.costRun2)costRun2();
+  if(window.bulkRun)bulkRun();
+  let lotHtml='';
+  if(!NR&&runEnd&&!needDates&&(R.kind==='f1'||R.needH1b)){
+    if(cx==='y')lotHtml='<p>You\'re cap-exempt, so there\'s no lottery. You can file an H-1B at any time of year.</p>';
+    else if(lots.length)lotHtml=`<ul class="lot">${lots.map(l=>`<li><b>March ${l.y}</b> registration. If selected, H-1B can start Oct 1, ${l.y}${l.capgap?`. Cap-gap keeps them working until then (protection runs up to April 1, ${l.y+1}).`:'.'}</li>`).join('')}</ul><p class="note">Since February 27, 2026 the lottery is weighted by the wage level you offer: a higher level gets more entries.</p>`;
+    else lotHtml='<p>No H-1B lottery falls inside their current work authorization. Talk to counsel early if you want to keep them long term.</p>';
+  }
+  const figs=[];
+  if(runEnd&&!needDates&&!NR){const mo=Math.max(0,Math.round((runEnd-sd)/2629800000));figs.push([fmt(runEnd),'can work until, no sponsorship'],[mo+' months','of work after your start date']);}
+  if(!NR&&!needDates&&(R.kind==='f1'||R.needH1b))figs.push([cx==='y'?'No lottery':String(lots.length),cx==='y'?'cap-exempt employer':'H-1B lottery chances']);
+  if(R.kind!=='petition'&&R.kind!=='none')figs.push(['$0','government fees to hire them']);
+  if(H)figs.splice(0,figs.length,['No lottery','already cap-counted'],[(6-Math.min(6,Math.max(0,+v.hy||0)))+' years','left before the 6-year H-1B limit'],[money(t),'government fees to transfer']);
+  let tl='';
+  if(segs.length&&!needDates){
+    const marks=lots.map(l=>new Date(l.y,2,15));
+    let from=new Date(Math.min(today,segs[0].a||today));from=new Date(from.getFullYear(),from.getMonth(),1);
+    let to=new Date(Math.max(...segs.map(s=>+s.b),...lots.map(l=>+new Date(l.y,9,1))));to=new Date(to.getFullYear(),to.getMonth()+2,1);
+    const tsegs=[...segs];
+    if(lots.length)tsegs.push({l:'H-1B lottery',m:marks});
+    tsegs.push({l:'Your start',a:sd,b:addD(sd,6),c:'var(--inv)'});
+    tl=timeline(tsegs,marks,from,to);
+  }
+  $('res').innerHTML=`<div class="verdict ${cls}"><h2>${esc(head)}</h2><p>${esc(body)}</p></div>
+  <div class="figs">${figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+  <div class="acts"><button type="button" class="pri" id="hmb">Explain to my hiring manager</button><button type="button" id="shb">Copy share link</button><span id="actm" class="note"></span></div>
+  ${tl}
+  ${lotHtml?`<h3 style="margin-top:18px">H-1B chances while they work for you</h3>${lotHtml}`:''}
+  <div id="cal"></div>${todo.length?`<h3 style="margin-top:20px">Your to-do list</h3><ul class="check">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
+  calRun(v,D);if(window.meRun2)meRun2();
+  const sl=$('st').options[$('st').selectedIndex].text;
+  $('sum').textContent=`Work authorization check (${fmt(today)})
+Status: ${sl}${a&&b&&!NR?`\nCard: ${fmt(a)} to ${fmt(b)}`:''}
+Planned start: ${fmt(sd)}
+Result: ${head}
+${body}${runEnd&&!NR&&!needDates?`\nCan work without sponsorship until about: ${fmt(runEnd)}`:''}${lots.length?`\nH-1B lottery chances: ${lots.map(l=>'March '+l.y).join(', ')}`:''}
+Employer to-do:
+${todo.map(x=>'- '+x).join('\n')}
+Source: Recruiter's visa decoder (general information, not legal advice).`;
+  const mo=runEnd&&!NR&&!needDates?Math.max(0,Math.round((runEnd-sd)/2629800000)):null;
+  HM=[`Visa check. ${sl.replace(/\s*\([^)]*\)\s*$/,'')}: ${head}`,
+    mo!==null?`They can work for us without sponsorship until about ${fmt(runEnd)}, which is ${mo} months from a ${fmt(sd)} start.${lots.length&&cx!=='y'?` If we want them longer, the H-1B lottery chances are March ${lots.map(l=>l.y).join(', ')}.`:''}`:body,
+    todo.length?`Our next step: ${todo[0]}`:'',
+    `Checked with ${location.origin+location.pathname}#c=${shareQ(v)}`].filter(Boolean).join('\n');
+  SHARE=location.origin+location.pathname+'#c='+shareQ(v);
+}
+let HM='',SHARE='';
+function shareQ(v){const R=RULES.find(r=>r.id===v.st)||{};return ids.filter(k=>!(k==='tc'&&!R.tps)&&!((k==='hy'||k==='hi')&&v.st!=='h1b')&&v[k]!=='').map(k=>k+'.'+encodeURIComponent(v[k])).join('_')}
+function readShare(){const m=location.hash.match(/^#c=(.+)$/);if(!m)return null;const o={};m[1].split('_').forEach(p=>{const i=p.indexOf('.');if(i>0){const k=p.slice(0,i);if(ids.includes(k))o[k]=decodeURIComponent(p.slice(i+1))}});return Object.keys(o).length?o:null}
+function gcEvent(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,event:true})}catch(e){}}
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);$('actm').textContent=msg}catch(e){prompt('Copy this:',t)}}
+document.addEventListener('click',e=>{
+  if(e.target.id==='hmb'){copyTxt(HM,'Copied. Paste it into Slack or email.');gcEvent('copy-hiring-manager')}
+  if(e.target.id==='shb'){copyTxt(SHARE,'Link copied. It holds only the visa type and dates, no names.');gcEvent('copy-share-link')}
+});
+
+/* ---- wage level ---- */
+let WD=null;
+const wsel=(id,opts,val)=>{$(id).innerHTML=opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');if(val!=null&&opts.some(o=>o[0]===val))$(id).value=val};
+function wageInit(){
+  wsel('wj',WD.socs.map((x,i)=>[String(i),x[1]+' ('+x[0]+')']),String(WD.socs.findIndex(x=>x[0]==='13-1111')));
+  const st=[...new Set(WD.counties.map(c=>c[0]))].sort();
+  wsel('ws',st.map(x=>[x,x]),'NJ');
+  let sv=null;try{sv=JSON.parse(localStorage.getItem('visadecoder-w')||'null')}catch(e){}
+  if(sv){if(sv.j)$('wj').value=sv.j;if(sv.s)$('ws').value=sv.s;if(sv.y)$('wy').value=sv.y}
+  areaOpts(sv&&sv.a);
+  ['wj','wa','wy'].forEach(k=>$(k).addEventListener('input',wageRun));
+  $('ws').addEventListener('change',()=>{areaOpts();wageRun()});
+  $('wf').addEventListener('submit',e=>e.preventDefault());
+  wageRun();
+}
+function areaOpts(val){
+  const s=$('ws').value;
+  const rows=WD.counties.filter(c=>c[0]===s).map(c=>[c[2]+'|'+c[1],c[1]+' ('+WD.areas[c[2]]+')']).sort((x,y)=>x[1].localeCompare(y[1]));
+  wsel('wa',rows,val||(s==='NJ'?rows.find(r=>r[1].startsWith('Hudson'))?.[0]:null));
+}
+function wageRun(){
+  if(!WD)return;
+  const j=+$('wj').value,ak=$('wa').value,area=ak.split('|')[0],sal=+$('wy').value||0;
+  try{localStorage.setItem('visadecoder-w',JSON.stringify({j:$('wj').value,s:$('ws').value,a:ak,y:$('wy').value}))}catch(e){}
+  const lv=(WD.w[area]||{})[j];
+  if(!lv){$('wres').innerHTML='<p>No official OEWS wage for this job in this area. Employers in this case usually use another wage source; ask counsel.</p>';return}
+  const yr=lv.map(h=>Math.round(h*2080));
+  let L=0;yr.forEach((t,i)=>{if(sal>=t)L=i+1});
+  const ent=Math.max(1,L);
+  const next=L<4?yr[L]:null;
+  const head=L===0?'Below Level I':'Level '+['I','II','III','IV'][L-1];
+  $('wres').innerHTML=`<div class="verdict ${L>=3?'ok':L===0?'no':'warn'}"><h2>${head}: ${ent} lottery ${ent===1?'entry':'entries'}</h2><p>${L===0?'This salary is under the lowest official prevailing wage for this job and area, so it generally could not support an H-1B as offered.':(L===1?'The lowest weight in the lottery.':`That's ${ent}x the chance weight of a Level I offer.`)}${next?` Raising the offer to ${money(next)} would reach Level ${['I','II','III','IV'][L]}.`:''}</p></div>
+  <div class="lv">${yr.map((t,i)=>`<div class="${i===L-1?'on':''}"><b>${money(t)}</b><span>Level ${['I','II','III','IV'][i]}, ${i+1} ${i?'entries':'entry'}, about ${[15,31,46,61][i]}% odds</span></div>`).join('')}</div>
+  <p class="note">Odds are DHS's own estimates in the weighted-selection rule (15.3% for Level I up to about 61% for Level IV), based on earlier registration volumes. FY2027 registrations fell about 38% (to roughly 211,600), so actual odds were likely higher.</p>
+  <p class="note">${esc(WD.areas[area])}. Yearly figures are DOL hourly rates x 2,080 hours. Source: ${esc(WD.src)}</p>
+  <p class="note"><b>Coming change:</b> a DOL final rule published December 11, 2026 raises the levels from the 17th/34th/50th/67th to the 34th/52nd/70th/88th percentiles for filings from February 9, 2027, around when the March 2027 lottery opens. DOL hasn't released the new tables yet, so treat these as the floor and check again once they're out.</p>`;
+}
+fetch('wages.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{WD=d;wageInit()}).catch(()=>{$('wres').innerHTML='<p class="note">Official wage data could not load. Refresh to try again.</p>'});
+
+
+/* ---- titles + employers ---- */
+let TT=null,EM=null,EMload=null;
+fetch('titles.json').then(r=>r.json()).then(d=>{TT=d}).catch(()=>{});
+const norm=x=>String(x).toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+$('wt').addEventListener('input',()=>{
+  const q=norm($('wt').value);if(!TT||q.length<3){$('wtr').innerHTML='';return}
+  const words=q.split(' ');
+  const hits=TT.t2s.filter(r=>words.every(w=>r[0].includes(w))).sort((a,b)=>(b[0]===q)-(a[0]===q)||b[2]-a[2]).slice(0,40);
+  const bySoc={};for(const h of hits){(bySoc[h[1]]??={n:0,ex:[]}).n+=h[2];if(bySoc[h[1]].ex.length<2)bySoc[h[1]].ex.push(h[0])}
+  const list=Object.entries(bySoc).sort((a,b)=>b[1].n-a[1].n).slice(0,4);
+  $('wtr').innerHTML=list.length?list.map(([soc,o])=>`<button type="button" data-soc="${esc(soc)}" title="${esc(o.ex.join(', '))}">${esc((WD&&WD.socs.find(x=>x[0]===soc)||[])[1]||TT.soct[soc]||soc)} (${esc(soc)}) · ${o.n.toLocaleString()} filings</button>`).join(''):'<span class="note">No close match in FY2026 filings. Pick the occupation below.</span>';
+});
+$('wtr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!WD)return;const i=WD.socs.findIndex(x=>x[0]===b.dataset.soc);if(i>=0){$('wj').value=String(i);wageRun();$('wtr').innerHTML='<span class="note">Matched. Most H-1B filings with this title use '+esc(b.dataset.soc)+'.</span>'}else $('wtr').innerHTML='<span class="note">'+esc(TT.soct[b.dataset.soc]||b.dataset.soc)+' isn\'t in this tool\'s wage table yet.</span>'});
+const loadEM=()=>EMload??=fetch('employers.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{EM=d;d.emp.forEach(e=>e.k=norm(e[0]))}).catch(()=>{$('er').innerHTML='<p class="note">Employer data could not load. Refresh to try again.</p>'});
+$('eq').addEventListener('focus',()=>{if(!EM){$('er').innerHTML='<p class="note">Loading 61,000+ employers...</p>';loadEM().then(()=>{if(EM)empRun()})}});
+let et;$('eq').addEventListener('input',()=>{clearTimeout(et);et=setTimeout(()=>loadEM().then(empRun),150)});
+function empRun(){
+  if(!EM)return;const q=norm($('eq').value).replace(/\b(INC|LLC|LLP|CORP|CORPORATION|CO|LTD|THE)\b/g,'').trim();
+  if(q.length<2){$('er').innerHTML='<p class="note">Type at least 2 letters.</p>';return}
+  const ws=q.split(' ').filter(Boolean);
+  const hits=EM.emp.filter(e=>ws.every(w=>e.k.includes(w))).slice(0,8);
+  if(!hits.length){$('er').innerHTML='<p>No FY2026 H-1B filings found under that name.</p>';return}
+  $('er').innerHTML='<div class="scroll"><table class="stack"><thead><tr><th>Employer</th><th>H-1B LCAs</th><th>Top roles</th><th>Median offered pay</th><th>Wage levels I/II/III/IV</th><th>Main worksites</th></tr></thead><tbody>'+hits.map(e=>`<tr><td><b>${esc(e[0])}</b><br><span class="note">${esc(e[1])}, ${esc(e[2])}</span></td><td>${e[3].toLocaleString()}</td><td>${e[4].map(t=>esc(t[0].toLowerCase().replace(/\s*[-–]\s*[a-z0-9-]*\d[a-z0-9-]*$/,'').replace(/\s*\([^)]*\d[^)]*\)$/,''))+' ('+t[1]+')').join('<br>')}</td><td>${e[5]?'$'+e[5]+'K':''}</td><td>${e[7].slice(1).join(' / ')}</td><td>${esc(e[6].join(', '))}</td></tr>`).join('')+'</tbody></table></div>'+(EM.emp.filter(e=>ws.every(w=>e.k.includes(w))).length>8?'<p class="note">Showing the 8 largest matches. Type more of the name to narrow it.</p>':'');
+}
+
+/* ---- bulk ---- */
+const sample=`name,status,card_start,card_end,start_date,stem_degree
+Candidate A,opt,${iso(addM(today,-5))},${iso(addD(addM(today,7),-1))},${iso(addD(today,30))},yes
+Candidate B,stem,${iso(addM(today,-14))},${iso(addD(addM(today,10),-1))},${iso(addD(today,30))},yes
+Candidate C,opt,${iso(addM(today,-10))},${iso(addD(addM(today,2),-1))},${iso(addD(today,30))},no
+Candidate D,opt pending,${iso(addM(today,1))},${iso(addD(addM(today,13),-1))},${iso(addD(today,14))},yes
+Candidate E,stem pending,${iso(addM(today,-12))},${iso(addD(today,-20))},${iso(addD(today,21))},yes
+Candidate F,h1b,,,${iso(addD(today,30))},yes
+Candidate G,h4 ead,${iso(addM(today,-9))},${iso(addD(addM(today,3),-1))},${iso(addD(today,30))},
+Candidate H,green card,,,${iso(addD(today,30))},
+Candidate I,tn,,,${iso(addD(today,45))},`;
+const tmpl='name,status,card_start,card_end,start_date,stem_degree\n';
+function csvParse(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()))rows.push(r);return rows}
+const nd=s=>{s=(s||'').trim();let m;if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;return ''};
+const ALIAS=[[/citizen|usc/,'usc'],[/conditional/,'cr'],[/greencardpend|c09|c9|i485|aos/,'c9'],[/greencard|lpr|permanent/,'lpr'],[/refugee|asylee/,'ref'],[/asylum|c08|c8/,'c8'],[/h4/,'h4'],[/l2/,'l2'],[/e1s|e2s|e3s|espouse/,'e2s'],[/j2/,'j2'],[/tps/,'tps'],[/daca|c33/,'daca'],[/parole|c11/,'c11'],[/^ead|otheread/,'oead'],[/capexempt|h1bx/,'h1bx'],[/^tn/,'tn'],[/^e3$/,'e3'],[/h1b1/,'h1b1'],[/^o1/,'o1'],[/^l1/,'l1'],[/^e1$|^e2$/,'e12'],[/academictraining|j1s/,'j1s'],[/^j1/,'j1'],[/visitor|^b1|^b2|esta/,'b']];
+const ns=s=>{s=(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(RULES.some(r=>r.id===s))return s;for(const [re,id] of ALIAS)if(re.test(s))return id;if(s.includes('h1'))return'h1b';if(s.includes('cpt'))return'cpt';const p=s.includes('pend')||s.includes('applied');if(s.includes('stem'))return p?'stemp':'stem';if(s.includes('opt'))return p?'optp':'opt';return''};
+let BR=[];
+window.bulkRun=function(){
+  const t=$('bx').value.trim();
+  if(!t){$('btab').innerHTML='';$('bsum').innerHTML='';BR=[];return}
+  const rows=csvParse(t);const h=rows[0].map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));
+  const ix=k=>h.indexOf(k);
+  const body=ix('status')>=0?rows.slice(1):rows;
+  const g=(r,k,d)=>ix(k)>=0?r[ix(k)]:r[d];
+  BR=body.map((r,i)=>{
+    const st=ns(g(r,'status',1));
+    const v={st:st||'opt',tc:$('tc').value,hy:'2',hi:'n',ea:nd(g(r,'card_start',2)),eb:nd(g(r,'card_end',3)),sd:nd(g(r,'start_date',4)),dg:/^n/i.test((g(r,'stem_degree',5)||'').trim())?'n':/^y/i.test((g(r,'stem_degree',5)||'').trim())?'y':'u',ev:$('ev').value,sz:$('sz').value,cx:$('cx').value};
+    const d=st?decide(v):{cls:'warn',head:'Unknown status',runEnd:null,lots:[],needDates:true};
+    const mo=d.runEnd?Math.round((d.runEnd-today)/2629800000):null;
+    let act='';
+    if(st==='opt'&&d.runEnd&&v.dg==='y'&&d.b&&d.b>today)act=`STEM OPT filing window opens ${fmt(addD(d.b,-90))}`;
+    else if(st==='stem'||st==='stemp')act=$('ev').value==='y'?'Sign Form I-983 at start':'Enroll in E-Verify first';
+    else if(st==='optp')act='Wait for EAD card';
+    else if(st==='h1b')act='File H-1B transfer petition';
+    else if(d.kind==='petition')act=d.cls==='no'?'Needs a different status':'File for their visa before start';
+    else if(d.kind==='free')act='Standard Form I-9';
+    else if(d.kind==='ead'||d.kind==='i94'){if(d.b)act='Reverify before '+fmt(d.b)}
+    if(d.lots&&d.lots.length)act+=(act?'; ':'')+'H-1B registration March '+d.lots[0].y;
+    if(!act&&mo!==null&&mo<6&&st!=='h1b')act='Short runway, no H-1B lottery fits. Discuss timing early.';
+    if(mo!==null&&mo<6&&st!=='h1b')d.cls=d.cls==='ok'?'warn':d.cls;
+    return {name:(g(r,'name',0)||'Row '+(i+1)).trim(),st,cls:d.cls,head:d.head,until:d.runEnd&&!d.needDates&&st!=='h1b'&&!d.noRun?d.runEnd:null,mo:st==='h1b'||d.noRun?null:mo,lots:d.lots?d.lots.length:0,act};
+  }).sort((a,b)=>(a.until?+a.until:Infinity)-(b.until?+b.until:Infinity));
+  const c=k=>BR.filter(r=>r.cls===k).length;
+  $('bsum').innerHTML=[[c('ok'),'ready to hire'],[c('warn'),'need action or have under 6 months'],[c('no'),'not possible as entered']].map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+  const lab={ok:'Ready',warn:'Action',no:'Blocked'};
+  $('btab').innerHTML='<thead><tr><th>Candidate</th><th>Result</th><th>Can work until</th><th>Months left</th><th>Lottery chances</th><th>Next step</th></tr></thead><tbody>'+BR.map(r=>`<tr><td>${esc(r.name)}</td><td><span class="pill ${r.cls}">${lab[r.cls]}</span> ${esc(r.head)}</td><td>${r.until?fmt(r.until):''}</td><td>${r.mo??''}</td><td>${r.st==='h1b'||r.mo===null?'n/a':r.lots}</td><td>${esc(r.act)}</td></tr>`).join('')+'</tbody>';
+};
+$('bx').addEventListener('input',bulkRun);
+$('bs').addEventListener('click',()=>{$('bx').value=sample;bulkRun()});
+$('bf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('bx').value=await f.text();bulkRun()});
+const cpy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);$('bm').textContent=msg}catch(e){$('bm').textContent='Copy was blocked by the browser.'}};
+$('bt').addEventListener('click',()=>cpy(tmpl,'Template copied.'));
+$('bc').addEventListener('click',()=>cpy('name,result,can_work_until,months_left,lottery_chances,next_step\n'+BR.map(r=>[r.name,r.head,r.until?iso(r.until):'',r.mo??'',r.lots,r.act].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'Results copied.'));
+
+/* ---- deadline calendar ---- */
+const gdate=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+function calEvents(v,D){
+  const R=RULES.find(r=>r.id===v.st)||{};const ev=[];const add=(d,t,x)=>{if(d&&d>=today)ev.push({d,t,x})};
+  if(D.b&&!D.needDates&&!D.noRun){
+    add(addD(D.b,-30),'Work authorization ends in 30 days','Their card or I-94 expires '+fmt(D.b)+'. Collect the renewed document and reverify Form I-9.');
+    add(D.b,'Work authorization expires today','Reverify Form I-9 today or they must stop working.');
+    if(v.st==='opt'&&v.dg==='y'){add(addD(D.b,-90),'STEM OPT filing window opens','They can file Form I-765 for STEM OPT from today. You sign Form I-983 first.');add(addD(D.b,-14),'File STEM OPT soon','Last day to file is '+fmt(D.b)+'.');}
+    if(R.kind==='ead')add(addD(D.b,-180),'Remind them to file their EAD renewal','Renewals filed since Oct 30, 2025 get no automatic extension, so file early.');
+    if(v.st==='stem'&&D.a){add(addM(D.a,12),'I-983 12-month self-evaluation due','The student submits it to their school, signed by you.');add(D.b,'Final I-983 evaluation due','Due within 10 days after STEM OPT ends.');}
+  }
+  for(const l of (D.lots||[])){add(new Date(l.y,2,1),'H-1B registration expected this month','USCIS usually opens registration in March; check the USCIS H-1B page for exact dates. Weighted by wage level.');add(new Date(l.y,3,1),'H-1B petition filing opens for selected registrations','File from April 1 for an October 1 start.');}
+  if(v.st==='h1b'){const left=6-Math.min(6,Math.max(0,+v.hy||0));add(addM(D.sd,Math.round(left*12)),'H-1B 6-year limit reached','Extensions beyond 6 years need PERM or an approved I-140.');add(addM(D.sd,Math.round(left*12)-18),'Start PERM now to extend past 6 years','PERM must be filed at least 365 days before the 6-year limit for 1-year extensions.');}
+  return ev.sort((a,b)=>a.d-b.d);
+}
+let CAL=[];
+function calRun(v,D){
+  CAL=calEvents(v,D);
+  const el=$('cal');if(!el)return;
+  if(!CAL.length){el.innerHTML='';return}
+  el.innerHTML=`<h3 style="margin-top:20px">Key dates</h3><ul class="lot">${CAL.map(e=>`<li><b>${fmt(e.d)}</b>: ${esc(e.t)} <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.t)}&amp;dates=${gdate(e.d)}/${gdate(addD(e.d,1))}&amp;details=${encodeURIComponent(e.x)}">Add to Google Calendar</a></li>`).join('')}</ul><p><button type="button" id="ics">Copy all as calendar file (.ics) text</button> <span id="icsm" class="note"></span></p>`;
+  $('ics').onclick=async()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Visa decoder//EN',...CAL.flatMap((e,i)=>['BEGIN:VEVENT','UID:vd-'+gdate(e.d)+'-'+i,'DTSTAMP:'+gdate(today)+'T000000Z','DTSTART;VALUE=DATE:'+gdate(e.d),'DTEND;VALUE=DATE:'+gdate(addD(e.d,1)),'SUMMARY:'+e.t,'DESCRIPTION:'+e.x.replace(/,/g,'\\,'),'END:VEVENT']),'END:VCALENDAR'].join('\r\n');try{await navigator.clipboard.writeText(t);$('icsm').textContent='Copied. Paste into a .ics file or your calendar app.'}catch(err){$('icsm').textContent='Copy was blocked by the browser.'}};
+}
+
+/* ---- job posting checker ---- */
+const JD=[
+ ['high',/\b(?:u\.?\s?s\.?|united states|american)\s+citizens?\s+only\b|\bcitizens?\s+only\b|\b(?:must|need to|required to)\s+be\s+(?:a\s+)?(?:u\.?\s?s\.?|united states)\s+citizen\b|\bu\.?s\.?\s+citizenship\s+(?:is\s+)?required\b/gi,'Limits the job to US citizens','Allowed only when a law, regulation, executive order or government contract requires it (for example a federal security clearance). Otherwise this is citizenship status discrimination under the Immigration and Nationality Act.','"Candidates must be authorized to work in the United States." If a clearance is truly required, say which one and why.'],
+ ['high',/\b(?:green\s?card|gc|permanent\s+residents?)\s+(?:holders?\s+)?only\b|\b(?:usc|us\s?citizens?)\s*(?:\/|or|and)\s*(?:gc|green\s?card)\s*(?:holders?\s+)?only\b|\bonly\s+(?:usc|gc|green\s?card)\b|\bmust\s+have\s+(?:a\s+)?green\s?card\b/gi,'Limits the job to citizens or green card holders','This excludes people who are fully authorized to work, like asylees, refugees and EAD holders. DOJ has fined employers for this wording, including 16 employers in one 2022 sweep of college job boards.','"Must be authorized to work in the US. We are unable to sponsor visas for this role."'],
+ ['high',/\bno\s+(?:opt|cpt|ead|h-?1b|h-?4|visa\s+holders?|stem\s+opt|tn)\b|\b(?:opt|cpt|ead|h-?1b|h-?4)(?:\s*\/\s*(?:opt|cpt|ead|h-?1b|h-?4))*\s+(?:candidates\s+)?(?:not\s+(?:accepted|eligible|considered)|need\s+not\s+apply)\b/gi,'Rejects specific work permits','Turning away a specific kind of valid work authorization (OPT, EAD) is risky. You can decline future sponsorship, but say it neutrally and apply it to everyone.','"This role is not eligible for visa sponsorship now or in the future."'],
+ ['high',/\b(?:h-?1b|opt|visa|ead|h-?4)\s+(?:candidates?\s+|holders?\s+)?(?:only|preferred|required)\b|\bprefer(?:ence\s+for)?\s+(?:h-?1b|opt|visa)\b/gi,'Prefers visa holders over US workers','DOJ has also penalized companies for favoring temporary visa holders. In April 2026 a New Jersey staffing firm settled for $313,420 over ads like this.','Remove it. Describe the skills needed instead.'],
+ ['med',/\bnative\s+(?:english\s+)?speakers?\b/gi,'Asks for a "native" speaker','This can read as national origin discrimination.','"Fluent in English" or "professional-level written English".'],
+ ['med',/\b(?:submit|provide|attach|upload)\b[^.]{0,40}\b(?:green\s?card|passport|ead|visa|i-?94|work\s+permit)\b/gi,'Asks for immigration documents with the application','Asking for specific documents before an offer can be document abuse. Collect them on Form I-9 after the offer, and let the person choose which documents to show.','Ask only "Are you authorized to work in the US?" and "Will you need sponsorship?" at the application stage.'],
+ ['ok',/\b(?:will\s+not|won'?t|unable\s+to|cannot|can'?t|do(?:es)?\s+not)\s+(?:provide\s+|offer\s+)?sponsor(?:ship)?\b|\bnot\s+eligible\s+for\s+(?:visa\s+)?sponsorship\b|\bno\s+(?:visa\s+)?sponsorship\b/gi,'Says the company won\'t sponsor','Generally fine. Apply it the same way to every candidate.',''],
+ ['ok',/\bauthori[sz]ed\s+to\s+work\s+in\s+the\s+(?:u\.?s\.?|united states)\b/gi,'Asks for work authorization','Fine. This is the recommended phrasing.','']
+];
+const sampleJD='Business Analyst (Hybrid, Jersey City)\nWe are looking for a Business Analyst to support our PMO. 2+ years of experience with SQL and Tableau.\nUS Citizens and Green Card holders only. No OPT/CPT. Native English speaker preferred.\nPlease upload a copy of your green card with your application.';
+function jdRun(){
+  const t=$('jdx').value;if(!t.trim()){$('jdr').innerHTML='';return}
+  const hits=[];for(const [lv,re,title,why,fix] of JD){re.lastIndex=0;const m=[...t.matchAll(re)].map(x=>x[0]);if(m.length)hits.push({lv,title,why,fix,m:[...new Set(m)]})}
+  const clr=/\b(?:security\s+clearance|secret\s+clearance|ts\/sci|itar|government\s+contract|federal\s+contract|public\s+trust)\b/i.test(t);
+  const hi=hits.filter(h=>h.lv==='high').length,md=hits.filter(h=>h.lv==='med').length;
+  const cls=hi?'no':md?'warn':'ok';
+  $('jdr').innerHTML=`<div class="verdict ${cls}"><h2>${hi?hi+' high-risk '+(hi>1?'issues':'issue'):md?md+' thing'+(md>1?'s':'')+' to fix':'No risky wording found'}</h2><p>${hi?'Rewrite these before posting. ':''}${clr?'This posting mentions a clearance or government contract. A citizenship requirement may be lawful if that contract or rule truly requires it; cite it in the posting.':'General information, not legal advice.'}</p></div>`+
+  hits.map(h=>`<div class="myth" style="margin:14px 0"><h3><span class="pill ${h.lv==='high'?'no':h.lv==='med'?'warn':'ok'}">${h.lv==='high'?'High risk':h.lv==='med'?'Medium':'OK'}</span> ${esc(h.title)}</h3><p class="note">Found: ${h.m.map(x=>'"'+esc(x)+'"').join(', ')}</p><p>${esc(h.why)}</p>${h.fix?`<p><b>Try instead:</b> ${esc(h.fix)}</p>`:''}</div>`).join('');
+}
+$('jdx').addEventListener('input',jdRun);$('jds').addEventListener('click',()=>{$('jdx').value=sampleJD;jdRun()});
+
+/* ---- options comparison ---- */
+function optRun(){
+  const n=$('onat').value,o1=$('oo1').value==='y',aff=$('oaff').value==='y',abr=$('oabr').value==='y';
+  const lot=lotteries(today,addM(today,36),'n');const next=lot.length?'Oct 1, '+lot[0].y:'next October';
+  const rows=[
+   ['H-1B lottery (try again)','yes','Registration each March; start '+next,'About $3,600 in government fees (26+ employees)','Odds depend on wage level. Needs valid status in between (OPT/STEM OPT, cap-gap).'],
+   ['H-1B at a cap-exempt employer',aff?'maybe':'no','Any time of year, about 2 to 4 months','Same fees, no lottery',aff?'Only if the job is actually at, or primarily for, the university or nonprofit research affiliate.':'Needs a university, affiliated nonprofit or nonprofit research employer.'],
+   ['O-1 extraordinary ability',o1?'maybe':'no','2 to 4 months with premium processing','$1,055 filing fee + $600 asylum fee (26+), optional $2,965 premium','High bar: awards, publications, press, judging, high pay. Attorney costs are usually higher than H-1B.'],
+   ['TN (USMCA)',(n==='Canada'||n==='Mexico')?'yes':'no','Days (Canadians at the border) to weeks','Small fees; no lottery','Only for Canadian and Mexican citizens in listed professions (e.g. Management Consultant, Computer Systems Analyst, Engineer).'],
+   ['E-3',n==='Australia'?'yes':'no','A few weeks','Visa fee; no lottery','Only for Australian citizens in specialty occupations.'],
+   ['H-1B1',(n==='Chile'||n==='Singapore')?'yes':'no','A few weeks','Visa fee; separate quota','Only for citizens of Chile or Singapore.'],
+   ['STEM OPT extension','check','Must be filed before OPT ends','$0 to the employer','Only if they are on regular OPT with a STEM degree and you use E-Verify.'],
+   ['Work remotely from abroad',abr?'yes':'no','Weeks','Employer-of-record or contractor fees','Keeps the person on the team while you try the lottery again. Check tax and employment rules in their country.'],
+   ['L-1 after a year abroad',abr?'maybe':'no','1+ year abroad, then about 2 to 4 months','I-129 fees plus a $500 fraud fee','Needs a qualifying office abroad where they work for a continuous year first. L-1 has no lottery.'],
+   ['Day-1 CPT programs','avoid','Immediate','Tuition','Enrolling in a school mainly to work is a growing compliance red flag and can hurt future visa and green card cases.']
+  ];
+  const lab={yes:['ok','Possible'],maybe:['warn','Maybe'],check:['warn','Check'],no:['no','Not available'],avoid:['no','Risky']};
+  $('otab').innerHTML='<thead><tr><th>Route</th><th>Fit</th><th>Timing</th><th>Government cost</th><th>Watch out for</th></tr></thead><tbody>'+rows.sort((a,b)=>['yes','maybe','check','no','avoid'].indexOf(a[1])-['yes','maybe','check','no','avoid'].indexOf(b[1])).map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="pill ${lab[r[1]][0]}">${lab[r[1]][1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')+'</tbody>';
+}
+['onat','oo1','oaff','oabr'].forEach(k=>$(k).addEventListener('change',optRun));
+
+/* ---- cost of sponsoring vs replacing ---- */
+function costRun(){
+  const sal=+$('csal').value||0,att=+$('catt').value||0,cph=+$('cph').value||0,wk=+$('cwk').value||0,ramp=+$('cramp').value||0;
+  const gov=fees($('sz').value,$('cx').value,false);
+  const sp=gov+att,rep=Math.round(cph+sal/52*wk+sal/12*ramp*0.5);
+  const mx=Math.max(sp,rep,1);
+  $('cres').innerHTML=`<div class="verdict ${rep>sp?'ok':'warn'}"><h2>${rep>sp?'Sponsoring is cheaper by '+money(rep-sp):'Replacing is cheaper by '+money(sp-rep)}</h2><p>Sponsoring: ${money(sp)} (${money(gov)} government fees from the table below plus ${money(att)} attorney). Replacing: ${money(rep)} (hiring cost, ${wk} empty weeks of salary, and half of ${ramp} months' pay while the new hire ramps up).</p></div>
+  <div class="tl">${[['Sponsor',sp,'var(--green)'],['Replace',rep,'var(--red)']].map(r=>`<div class="row"><div class="lab">${r[0]}</div><div class="trk"><div class="seg" style="left:0;width:${Math.max(3,r[1]/mx*100)}%;background:${r[2]}">${money(r[1])}</div></div></div>`).join('')}</div>
+  <p class="note">Estimates only. The $4,700 default is SHRM's 2022 average cost per hire; empty-seat and ramp-up costs use salary as a simple stand-in for the value of the work.</p>`;
+}
+['csal','catt','cph','cwk','cramp'].forEach(k=>$(k).addEventListener('input',costRun));
+
+/* ---- green card estimator ---- */
+const VB={asof:'December 2026 Visa Bulletin',prev:'November 2025',
+ cur:{1:{row:null,cn:'2023-08-01',in:'2023-02-01'},2:{row:'2025-04-01',cn:'2021-10-01',in:'2013-11-01'},3:{row:'2024-06-15',cn:'2022-01-22',in:'2014-01-22'}},
+ old:{1:{row:null,cn:'2022-12-22',in:'2022-02-15'},2:{row:'2023-12-01',cn:'2021-04-01',in:'2013-04-01'},3:{row:'2023-04-01',cn:'2021-03-01',in:'2013-08-22'}}};
+function gcRun(){
+  const c=$('gcat').value,k=$('gcty').value,st=pd($('gst').value)||today;
+  const pdDate=addM(st,c==='1'?0:7);
+  const perm=c==='1'?st:addD(pdDate,300);const i140=addM(perm,c==='1'?2:1);
+  const cur=VB.cur[c][k],old=VB.old[c][k];
+  let wait=0,note='';
+  if(cur){const fad=pd(cur),fo=pd(old);const rate=(fad-fo)/(today-new Date(2025,10,1));const gap=pdDate-fad;
+    if(gap>0){wait=rate>0.02?gap/rate:Infinity}note=`Today's cutoff is ${fmt(fad)}; it moved ${Math.round((fad-fo)/2629800000)} months in the past ${Math.round((today-new Date(2025,10,1))/2629800000)} months.`}
+  else note='This category is "current": there is no queue right now.';
+  const ready=wait===Infinity?null:new Date(Math.max(+i140,+today+wait));
+  const gc=ready?addM(ready,8):null;const yrs=gc?((gc-st)/31557600000):null;
+  const steps=[['Prevailing wage and recruitment',st,pdDate,'var(--blue)'],['PERM review (about 300 days)',pdDate,perm,'var(--blue)'],['I-140 approval',perm,i140,'var(--green)']];
+  if(ready&&ready>i140)steps.push(['Waiting for the visa queue',i140,ready,'var(--amber)']);
+  if(gc)steps.push(['Green card application (I-485)',ready,gc,'var(--green)']);
+  $('gres').innerHTML=`<div class="verdict ${yrs===null||yrs>10?'no':yrs>4?'warn':'ok'}"><h2>${gc?(yrs>25?'More than 25 years':(yrs<1.25?'About 1 year':'About '+(Math.round(yrs*2)/2)+' years'))+', around '+gc.getFullYear():'No estimate: the queue barely moved last year'}</h2><p>${esc(note)} ${c!=='1'?'After the I-140 is approved, H-1B can be extended beyond 6 years while they wait.':''}</p></div>
+  ${gc&&yrs<=25?timeline(steps.map(s=>({l:s[0],a:s[1],b:s[2],c:s[3]})),[],new Date(st.getFullYear(),st.getMonth(),1),addM(gc,3)):''}
+  <p class="note">Source: ${VB.asof} final action dates vs ${VB.prev}; DOL PERM analyst review averaged about 300 days (flag.dol.gov). Real movement is uneven, and countries like Mexico and the Philippines can differ from "any other country".</p>`;
+}
+$('gst').value=iso(today);['gcat','gcty','gst'].forEach(k=>$(k).addEventListener('input',gcRun));
+
+/* ---- candidate one-pager ---- */
+function meRun(){
+  const v={};ids.forEach(k=>v[k]=$(k).value);const D=decide(v);const R=RULES.find(r=>r.id===v.st);
+  const nm=$('mn').value.trim()||'Your name';const roles=$('mr').value.trim();
+  const lines=[`${nm}: work authorization summary`,`Status: ${R?R.label:v.st}`];
+  if(D.a&&D.b&&!D.noRun&&v.st!=='h1b')lines.push(`Authorized to work: ${fmt(D.a)} to ${fmt(D.b)} (any employer)`);
+  if(D.runEnd&&!D.noRun&&v.st!=='h1b'&&+D.runEnd!==+D.b)lines.push(`Can work without sponsorship until about: ${fmt(D.runEnd)}${v.st==='opt'?' with the STEM OPT extension (employer must use E-Verify)':''}`);
+  lines.push(`Can start: ${D.cls==='no'?'see notes':'immediately, or on '+fmt(D.sd)}`);
+  if(['usc','lpr','cr','ref'].includes(v.st))lines.push('Sponsorship needed: never');
+  else if(D.lots&&D.lots.length)lines.push(`Sponsorship needed: not now. H-1B lottery chances while working for you: ${D.lots.map(l=>'March '+l.y).join(', ')}`);
+  if(['opt','stem','optp','stemp','h4','l2','e2s','j2','c9','c8','tps','daca','c11','oead','usc','lpr','cr','ref'].includes(v.st))lines.push('Cost to the employer to hire me now: $0 in government fees');
+  if(roles)lines.push(`Target roles: ${roles}`);
+  lines.push('Checked with the Recruiter\'s visa decoder (general information, not legal advice).');
+  $('mout').textContent=lines.join('\n');
+}
+['mn','mr'].forEach(k=>$(k).addEventListener('input',meRun));
+$('mcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mout').textContent);$('mcm').textContent='Copied.'}catch(e){$('mcm').textContent='Copy was blocked. Select the text instead.'}});
+
+/* ---- insights ---- */
+fetch('insights.json').then(r=>r.json()).then(d=>{
+  $('inote').textContent=d.note;
+  $('ifigs').innerHTML=d.figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  $('itop').innerHTML='<thead><tr><th>Employer</th><th>LCAs</th><th>Median pay</th><th>Main occupation</th></tr></thead><tbody>'+d.top.map(e=>`<tr><td>${esc(e[0])}</td><td>${e[1]}</td><td>${e[2]?'$'+e[2]+'K':''}</td><td>${esc(e[3])}</td></tr>`).join('')+'</tbody>';
+  $('isoc').innerHTML='<thead><tr><th>Occupation</th><th>LCAs</th><th>Median pay</th><th>Level I share</th></tr></thead><tbody>'+d.soc.map(e=>`<tr><td>${esc(e[0])}</td><td>${e[1].toLocaleString()}</td><td>$${e[2]}K</td><td>${e[3]}%</td></tr>`).join('')+'</tbody>';
+}).catch(()=>{$('inote').textContent='Insights could not load. Refresh to try again.'});
+
+/* ---- changelog ---- */
+const LOG=[
+ ['Dec 15, 2026','New landing page and timeline-style design. Added share links (visa type and dates only, no names), a one-click summary for hiring managers, and a link preview image.'],
+ ['Dec 15, 2026','Added: job posting checker, deadline calendar, route comparison, sponsor-vs-replace calculator, green card estimator, candidate one-pager, NY/NJ analyst insights.'],
+ ['Dec 15, 2026','Added 28 statuses, employer H-1B history (DOL FY2026 LCAs), job title matching, and the October 2025 end of automatic EAD extensions.'],
+ ['Dec 15, 2026','Added lottery entries by wage level (DOL wage year 7/2026 to 6/2027) and the private bulk CSV check.'],
+ ['Dec 15, 2026','First version: OPT, STEM OPT and H-1B decoder with costs and myths.'],
+ ['Watching','DOL\'s higher wage levels from Feb 9, 2027; FY2028 H-1B registration dates and fee; $100K fee appeals; TPS country notices.']
+];
+$('logl').innerHTML=LOG.map(l=>`<li><b>${l[0]}</b>: ${esc(l[1])}</li>`).join('');
+optRun();costRun();gcRun();meRun();
+
+window.meRun2=meRun;window.costRun2=costRun;
+let saved=null;try{saved=JSON.parse(localStorage.getItem('visadecoder')||'null')}catch(e){}
+ids.forEach(k=>$(k).addEventListener('input',run));
+ids.forEach(k=>$(k).addEventListener('change',run));
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('cpm').textContent='Copied.'}catch(e){$('cpm').textContent='Copy was blocked. Select the text above instead.'}});
+const shared=readShare();
+setVals(shared||saved||presets[0][1]);
+if(shared)setTimeout(()=>{const d=document.getElementById('decode');if(d)d.scrollIntoView()},300);
+}
+</script>
+</body>
+</html>

@@ -1,7 +1,5 @@
 # Recruiter's visa decoder
 
-**Live:** https://iseetpanja212.github.io/visa-decoder/
-
 A free, browser-only tool that tells recruiters in plain English whether a candidate on any US visa or work permit can start, for how long, what the employer must do, and what sponsorship would cost. Built by Iseet Panja.
 
 ## Files
@@ -21,7 +19,7 @@ A free, browser-only tool that tells recruiters in plain English whether a candi
 ## Embedding on another site
 Once hosted on GitHub Pages:
 ```html
-<iframe src="https://iseetpanja212.github.io/visa-decoder/" width="100%" height="900" style="border:0" title="Recruiter's visa decoder"></iframe>
+<iframe src="https://iseetpanja212.github.io/visa-decoder/app.html" width="100%" height="900" style="border:0" title="Recruiter's visa decoder"></iframe>
 ```
 
 ## Updating the data
