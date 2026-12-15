@@ -161,6 +161,27 @@ nav .w{position:relative}
 .end h2{margin:0 auto}
 .end .b.p{background:#fff;color:#1d1b3a}.end .b.p:hover{background:#e9e9f3;opacity:1}
 footer .w{flex-direction:column;align-items:center;text-align:center;gap:8px}
+.tour-ring{position:fixed;z-index:60;border-radius:14px;box-shadow:0 0 0 3px var(--tour,#4f7cff),0 0 0 9999px rgba(15,14,31,.55);pointer-events:none;transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.tour-tip{position:fixed;z-index:61;width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);transition:top .35s cubic-bezier(.2,.7,.2,1),left .35s cubic-bezier(.2,.7,.2,1);font-size:14.5px;line-height:1.5}
+.tour-tip b{display:block;font-size:15.5px;margin-bottom:4px}
+.tour-tip .tt-f{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tour-tip .tt-n{font-size:12.5px;color:var(--mute);margin-right:auto}
+.tour-tip button{font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;min-height:0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tour-tip button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tour-help{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px Sora,sans-serif;cursor:pointer;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.tour-help:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.tour-ring,.tour-tip{transition:none}}
+
+/* one-time reveal of the tool stages and facts */
+.js-rv .stage li{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js-rv .stage.in li{opacity:1;transform:none}
+.js-rv .stage.in li:nth-child(2){transition-delay:.08s}.js-rv .stage.in li:nth-child(3){transition-delay:.16s}.js-rv .stage.in li:nth-child(4){transition-delay:.24s}
+.js-rv .stage:nth-child(2).in li{transition-delay:.12s}.js-rv .stage:nth-child(2).in li:nth-child(2){transition-delay:.2s}.js-rv .stage:nth-child(2).in li:nth-child(3){transition-delay:.28s}.js-rv .stage:nth-child(2).in li:nth-child(4){transition-delay:.36s}
+.js-rv .stage:nth-child(3).in li{transition-delay:.24s}.js-rv .stage:nth-child(3).in li:nth-child(2){transition-delay:.32s}.js-rv .stage:nth-child(3).in li:nth-child(3){transition-delay:.4s}.js-rv .stage:nth-child(3).in li:nth-child(4){transition-delay:.48s}
+.stage h3{transition:border-color .3s}.stage li a{transition:border-color .2s,transform .2s}.stage li a:hover{transform:translateY(-2px)}
+.facts b{font-variant-numeric:tabular-nums}
+.usage{margin:18px auto 0;text-align:center;color:var(--mute);font-size:15px}.usage b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:480px){nav .w{gap:10px}nav .b{padding:0 14px}}
 </style>
 </head>
 <body>
@@ -224,6 +245,7 @@ footer .w{flex-direction:column;align-items:center;text-align:center;gap:8px}
 <li><a href="app.html#insights"><b>NY/NJ analyst insights</b><span>Who files for analyst roles here, and at what pay</span></a></li></ul></div>
 </div>
 <div class="facts"><div><b>28</b><span>visa and work permit types</span></div><div><b>61,609</b><span>employers with H-1B filings</span></div><div><b>$0</b><span>in government fees to hire on OPT</span></div><div><b>0</b><span>candidate details uploaded</span></div></div>
+<p class="usage" id="usage" hidden></p>
 </section>
 
 <section id="private" class="w priv">
@@ -263,5 +285,37 @@ L.push({lb:lb,R:R,an:an,lx:lx,a:g.a,y:an.y,h:lb.offsetHeight||60})});
 L.forEach(function(x){x.lb.style.top=x.y+'px';if(x.R){x.lb.style.left=(x.lx+10)+'px'}else{x.lb.style.left=(x.lx-10-240)+'px'}x.lb.style.opacity=small?0:lo;x.a.style.opacity=small?0:lo;
 var ex=x.an.x+(x.R?8:-8);x.a.setAttribute('d','M'+x.lx+' '+x.y+'L'+(x.lx+(x.R?-24:24))+' '+x.y+'L'+ex+' '+x.an.y)});force=false}
 addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(up)},{passive:true});addEventListener('resize',function(){force=true;up()});if(document.fonts)document.fonts.ready.then(up);up()})();</script>
+<script>(function(){var KEY='vd-tour-'+('home'),STEPS=[{"t": "header .cta .b.p", "h": "Start here", "b": "Open the decoder, enter a candidate's visa and card dates, and get a yes or no in seconds."}, {"t": "header .tl", "h": "Every answer comes with a timeline", "b": "How long they can work for you, and every H-1B lottery chance along the way."}, {"t": "#card .hd2", "h": "Learn to read a work permit card", "b": "Scroll through this part and the card comes apart, with each field explained."}, {"t": "#inside .stages", "h": "All the tools in one place", "b": "Grouped by hiring stage. Click any card to jump straight into that tool."}, {"t": "#thm", "h": "Night or day", "b": "Switch the look any time. Press the ? button in the corner to see this guide again."}];
+var ring,tip,i=0,on=false;
+function el(s){return typeof s==='string'?document.querySelector(s):s}
+function place(){if(!on)return;var st=STEPS[i],t=el(st.t);if(!t){return}var r=t.getBoundingClientRect(),p=8;
+ring.style.left=(r.left-p)+'px';ring.style.top=(r.top-p)+'px';ring.style.width=(r.width+p*2)+'px';ring.style.height=(r.height+p*2)+'px';
+var tw=tip.offsetWidth,th=tip.offsetHeight,x=Math.min(Math.max(12,r.left+r.width/2-tw/2),innerWidth-tw-12),y=r.bottom+p+14;if(y+th>innerHeight-12)y=r.top-p-14-th;if(y<12)y=Math.min(innerHeight-th-12,r.bottom+p+14);
+tip.style.left=x+'px';tip.style.top=y+'px'}
+function show(){var st=STEPS[i],t=el(st.t);if(st.before)try{st.before()}catch(e){}t=el(st.t);if(!t||!t.getClientRects().length){next();return}
+t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+tip.innerHTML='<b>'+st.h+'</b>'+st.b+'<div class="tt-f"><span class="tt-n">'+(i+1)+' of '+STEPS.length+'</span><button type="button" class="sk">'+(i===STEPS.length-1?'Close':'Skip tour')+'</button>'+(i<STEPS.length-1?'<button type="button" class="go">Next</button>':'<button type="button" class="go">Got it</button>')+'</div>';
+tip.querySelector('.sk').onclick=end;tip.querySelector('.go').onclick=next;setTimeout(place,30);setTimeout(place,450);tip.querySelector('.go').focus({preventScroll:true})}
+function next(){i++;if(i>=STEPS.length)end();else show()}
+function end(){on=false;if(ring)ring.remove();if(tip)tip.remove();ring=tip=null;try{localStorage.setItem(KEY,'1')}catch(e){}removeEventListener('scroll',place);removeEventListener('resize',place);removeEventListener('keydown',kd)}
+function kd(e){if(e.key==='Escape')end();if(e.key==='ArrowRight')next()}
+function start(){if(on)return;on=true;i=0;ring=document.createElement('div');ring.className='tour-ring';tip=document.createElement('div');tip.className='tour-tip';tip.setAttribute('role','dialog');tip.setAttribute('aria-label','Quick guide');document.body.append(ring,tip);addEventListener('scroll',place,{passive:true});addEventListener('resize',place);addEventListener('keydown',kd);show()}
+var hb=document.createElement('button');hb.type='button';hb.className='tour-help';hb.textContent='?';hb.title='Quick guide';hb.setAttribute('aria-label','Show the quick guide');hb.onclick=start;document.body.appendChild(hb);
+window.startTour=start;var seen=null;try{seen=localStorage.getItem(KEY)}catch(e){}if(!seen&&!/^#c=/.test(location.hash))setTimeout(start,900)})();</script>
+<script>(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+document.documentElement.classList.add('js-rv');
+function count(b){var m=(b.dataset.n||b.textContent).match(/^(\$?)(\d[\d,]*)$/);if(!m)return;var n=+m[2].replace(/,/g,'');if(n<2)return;var c=m[2].indexOf(',')>-1,t0=0,d=1100;
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);var v=Math.round(n*k);b.textContent=m[1]+(c?v.toLocaleString('en-US'):v);if(k<1)requestAnimationFrame(f)}b.textContent=m[1]+'0';requestAnimationFrame(f)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+  if(e.target.classList.contains('facts'))e.target.querySelectorAll('b').forEach(count);else e.target.classList.add('in')})},{threshold:.25});
+document.querySelectorAll('.facts b').forEach(function(b){var m=b.textContent.match(/^(\$?)(\d[\d,]*)$/);if(m&&+m[2].replace(/,/g,'')>1){b.dataset.n=b.textContent;b.textContent=m[1]+'0'}});
+document.querySelectorAll('.stage,.facts').forEach(function(el){io.observe(el)});
+})();</script>
+<script>(function(){if(!GC)return;
+/* Live usage numbers. Needs "Allow adding visitor counts on your website" in GoatCounter settings. Hidden if either call fails. */
+function get(path){return fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json').then(function(r){return r.ok?r.json():null}).then(function(j){return j?+String(j.count).replace(/\D/g,''):0}).catch(function(){return 0})}
+Promise.all([get('TOTAL'),get('decode')]).then(function(r){if(!r[0])return;var u=document.getElementById('usage');
+  u.innerHTML='<b>'+r[0].toLocaleString('en-US')+'</b> visits'+(r[1]?' and <b>'+r[1].toLocaleString('en-US')+'</b> candidates decoded':'')+' so far.';u.hidden=false})})();</script>
 </body>
 </html>

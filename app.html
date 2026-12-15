@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(/[?&]panel=1/.test(location.search))document.documentElement.classList.add('panel')</script>
 <meta charset="utf-8">
 <script>(function(){var t=null;try{t=localStorage.getItem('vd-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 
@@ -202,6 +203,54 @@ main-tab-gap{}
 .costbar .cb-h{font-weight:700;font-size:17px;letter-spacing:-.01em}
 .costbar .cb-s{color:var(--mute);font-size:14px}
 .costbar:hover .cb-s{color:var(--ink)}
+.wl-form{max-width:560px;margin:14px 0}.wl-form[hidden]{display:none}
+.fig.warn b{color:var(--amber)}.fig.no b{color:var(--red)}.fig.ok b{color:var(--green)}.fig.blue b{color:var(--blue)}
+.wl-del,.wl-open{font-size:13px;min-height:30px;padding:4px 10px;border-radius:8px}
+.wl-open{display:inline-flex;align-items:center;border:1px solid var(--line2);text-decoration:none}
+.wl-lot{margin:12px 0}
+.scan{border:1.5px dashed var(--line2);border-radius:16px;padding:4px;transition:border-color .2s,background .2s}
+.scan.drag{border-color:var(--blue);background:var(--blue-bg)}
+.scan-btn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;min-height:0}
+.scan-btn:hover{background:var(--bg2)}
+.scan-btn svg{flex:none;color:var(--blue)}
+.scan-btn b{display:block;font-size:14px}.scan-btn small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.4}
+.scan-msg{font-size:13px;color:var(--mute);padding:0 12px}.scan-msg:empty{display:none}.scan-msg:not(:empty){padding:4px 12px 10px}
+.scan-msg.ok{color:var(--ink)}.scan-msg.err{color:var(--red)}
+.scan-bar{display:inline-block;width:80px;height:6px;border-radius:3px;background:var(--bg2);overflow:hidden;vertical-align:middle;margin-right:6px}.scan-bar i{display:block;height:100%;background:var(--blue);transition:width .2s}
+.tour-ring{position:fixed;z-index:60;border-radius:14px;box-shadow:0 0 0 3px var(--tour,#4f7cff),0 0 0 9999px rgba(15,14,31,.55);pointer-events:none;transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.tour-tip{position:fixed;z-index:61;width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);transition:top .35s cubic-bezier(.2,.7,.2,1),left .35s cubic-bezier(.2,.7,.2,1);font-size:14.5px;line-height:1.5}
+.tour-tip b{display:block;font-size:15.5px;margin-bottom:4px}
+.tour-tip .tt-f{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tour-tip .tt-n{font-size:12.5px;color:var(--mute);margin-right:auto}
+.tour-tip button{font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;min-height:0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tour-tip button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tour-help{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px Sora,sans-serif;cursor:pointer;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.tour-help:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.tour-ring,.tour-tip{transition:none}}
+
+/* motion: answers to what the recruiter just did */
+@keyframes vpop{from{opacity:.35;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vring{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+@keyframes tgrow{from{clip-path:inset(0 100% 0 0 round 10px)}to{clip-path:inset(0 0 0 0 round 10px)}}
+@keyframes tabin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes foldin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes flashin{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes mkdrop{from{transform:scaleY(0)}to{transform:none}}
+.verdict{--vc:var(--blue)}.verdict.ok{--vc:var(--green)}.verdict.warn{--vc:var(--amber)}.verdict.no{--vc:var(--red)}
+.verdict.pop{animation:vpop .45s cubic-bezier(.2,.8,.2,1)}
+.verdict.pop::after{content:"";position:absolute;left:22px;top:27px;width:12px;height:12px;border-radius:50%;border:2px solid var(--vc);box-sizing:border-box;animation:vring .9s .1s ease-out both;pointer-events:none}
+.tl.grow{--el:0ms}.tl.grow .seg{animation:tgrow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0s) - var(--el))}
+.tl.grow .row:nth-child(2) .seg{--d:.12s}.tl.grow .row:nth-child(3) .seg{--d:.24s}.tl.grow .row:nth-child(4) .seg{--d:.36s}.tl.grow .row:nth-child(n+5) .seg{--d:.48s}
+.tl.grow .mk{animation:mkdrop .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.7s - var(--el))}
+[data-tab]:not([hidden]){animation:tabin .4s cubic-bezier(.2,.7,.2,1)}
+details.fold[open]>:not(summary){animation:foldin .28s ease-out}
+.scan{position:relative;overflow:hidden}
+.scan:has(.scan-msg.busy)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--blue) 16%,transparent),transparent);animation:sweep 1.3s linear infinite;pointer-events:none}
+.flash{animation:flashin .9s ease-out}
+.fig b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.verdict.pop,.verdict.pop::after,.tl.grow .seg,.tl.grow .mk,[data-tab]:not([hidden]),details.fold[open]>:not(summary),.scan::after,.flash{animation:none!important}}
+.panel body>nav{display:none}.panel .apphd h1{font-size:28px}.panel .apphd{padding-top:20px!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -209,7 +258,7 @@ main-tab-gap{}
 <div class="bgfx" aria-hidden="true"><div class="dots"></div><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div></div>
 <nav><div class="wrap">
 <a class="brand" href="./"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1b3a"/><rect x="6" y="9" width="12" height="4" rx="2" fill="#4f7cff"/><rect x="12" y="15" width="14" height="4" rx="2" fill="#14b8a6"/><rect x="16" y="21" width="10" height="4" rx="2" fill="#ff6b4a"/></svg>visa decoder</a>
-<div class="links"><a href="#decode">Decoder</a><a href="#wait">Wait times</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a><a href="#rules">Fees and rules</a></div>
+<div class="links"><a href="#decode">Decoder</a><a href="#watch">Watchlist</a><a href="#wait">Wait times</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a><a href="#rules">Fees and rules</a></div>
 <button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
 </div></nav>
 <header class="apphd" id="top" data-tab="decode"><div class="wrap">
@@ -219,6 +268,8 @@ main-tab-gap{}
 
 <section class="band first" id="decode" data-tab="decode"><div class="wrap"><div class="tool">
 <form id="f" autocomplete="off">
+<div class="scan" id="scan"><input type="file" id="scanf" accept="image/*,application/pdf" hidden><button type="button" class="scan-btn" id="scanb"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg><span><b>Scan their work permit card</b><small>Drop a photo or PDF of the EAD. It's read in your browser and never uploaded.</small></span></button><div class="scan-msg" id="scanm" aria-live="polite"></div></div>
+
 <div>
 </div>
 <label for="st">Candidate's current status
@@ -244,6 +295,23 @@ main-tab-gap{}
 </div></div></section>
 
 
+<section class="band" id="watch" data-tab="watch"><div class="wrap">
+<div class="sec-h"><h2>Your candidates on visas</h2><span class="note">Saved only in this browser. Nothing is uploaded.</span></div>
+<p style="max-width:72ch">Keep everyone you're hiring or employing on a visa in one list. See whose card runs out soon, who needs an H-1B registration next March, and what to do next for each person.</p>
+<div class="figs wl-sum" id="wlsum"></div>
+<div id="wlnext"></div>
+<div class="acts"><button type="button" class="pri" id="wladd">Add a candidate</button><button type="button" id="wlimp">Add everyone from the pipeline check</button><button type="button" id="wlics">Download all deadlines (.ics)</button><button type="button" id="wlcsv">Copy as CSV</button><button type="button" id="wlclr">Clear list</button><span id="wlm" class="note"></span></div>
+<form id="wlf" class="wl-form" hidden autocomplete="off">
+<div class="scan" id="wlscan"><input type="file" id="wlscanf" accept="image/*,application/pdf" hidden><button type="button" class="scan-btn" id="wlscanb"><span><b>Scan their card to fill this in</b><small>Photo or PDF. Read in your browser only.</small></span></button><div class="scan-msg" id="wlscanm" aria-live="polite"></div></div>
+<label for="wln">Candidate name or ID<input id="wln" placeholder="e.g. Candidate 1042" required></label>
+<label for="wlst">Status<select id="wlst"></select></label>
+<div class="two"><label for="wlea">Card start<input id="wlea" type="date"></label><label for="wleb">Card end<input id="wleb" type="date"></label></div>
+<div class="two"><label for="wlsd">Start date<input id="wlsd" type="date"></label><label for="wldg">STEM degree?<select id="wldg"><option value="y">Yes</option><option value="n">No</option><option value="u">Not sure</option></select></label></div>
+<p style="display:flex;gap:8px;margin:0"><button type="submit" class="pri">Save to list</button><button type="button" id="wlcancel">Cancel</button></p>
+</form>
+<div class="scroll"><table id="wltab" class="stack"></table></div>
+<p class="note" id="wlempty">Your list is empty. Add a candidate, use "Save to watchlist" under any decoder result, or bring in a whole pipeline CSV.</p>
+</div></section>
 <section class="band pale" id="wait" data-tab="wait"><div class="wrap">
 <h2>How long filings take right now</h2>
 <p style="max-width:72ch">USCIS is slow in 2026. Its backlog grew to about 12 million cases, and pending STEM OPT applications more than doubled in one quarter. Below is how long USCIS took to finish 80% of cases, as of November 1, 2026. Premium processing is an extra fee for a decision within a set number of business days. It speeds up the decision, not the answer: it doesn't make approval more likely.</p>
@@ -475,6 +543,116 @@ const procRow=k=>{const r=PROC[k];return `<tr><td data-l="Filing"><b>${esc(r[0])
 $('waitt').querySelector('tbody').innerHTML=Object.keys(PROC).map(procRow).join('');
 window.procHtml=function(st){const ks=PROC_FOR[st];if(!ks)return '';return `<details class="fold"><summary>Filing waits that affect this hire</summary><div class="scroll"><table class="stack"><thead><tr><th>Filing</th><th>Normal wait</th><th>Premium</th><th>Work while waiting</th></tr></thead><tbody>${ks.map(procRow).join('')}</tbody></table></div><p class="note" style="margin-top:8px">80% of cases finished within this time at USCIS, as of November 1, 2026. <a href="#wait">All wait times</a></p></details>`};
 
+
+
+/* ---- EAD card scanner (runs fully in the browser) ---- */
+const CATMAP={C03B:'opt',C03A:'opt',C03C:'stem',C26:'h4',A18:'l2',A17:'e2s',C05:'j2',C09:'c9',C08:'c8',A12:'tps',C19:'tps',C33:'daca',C11:'c11',A03:'ref',A05:'ref'};
+let TW=null;
+function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('load '+src));document.head.appendChild(e)})}
+async function ocrCanvasOrFile(src,prog){
+  if(!window.Tesseract)await loadScript('vendor/tesseract/tesseract.min.js');
+  if(!TW){TW=await Tesseract.createWorker('eng',1,{workerPath:'vendor/tesseract/worker.min.js',corePath:'vendor/tesseract/core',langPath:'vendor/tesseract/lang',logger:m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))}})}
+  if(src instanceof Blob){const bmp=await createImageBitmap(src);const k=Math.min(3,Math.max(1,1800/bmp.width));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);const x=cv.getContext('2d');x.filter='grayscale(1) contrast(1.35)';x.drawImage(bmp,0,0,cv.width,cv.height);src=cv}
+  const r=await TW.recognize(src);window._ocr=r.data.text;return r.data.text;
+}
+async function pdfText(file,prog){
+  const pdfjs=await import('./vendor/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs';
+  const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;const pg=await doc.getPage(1);
+  const tc=await pg.getTextContent();const txt=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('');
+  if(/\d{2}\/\d{2}\/\d{2,4}/.test(txt)&&/[AC]\s?\d{2}/.test(txt))return txt;
+  const vp=pg.getViewport({scale:2.5});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  return ocrCanvasOrFile(cv,prog);
+}
+function parseEAD(t){
+  const T=t.replace(/[|]/g,' ').replace(/\r/g,'');const U=T.toUpperCase().replace(/\b([AC])\1(?=[0-9OIL]{2})/g,'$1');
+  const toISO=(m,d,y)=>{y=+y;if(y<100)y+=2000;if(y<1900||y>2050)return null;const dt=new Date(y,+m-1,+d);return isNaN(dt)||dt.getMonth()!==+m-1?null:iso(dt)};
+  const after=(re)=>{const m=U.match(re);if(!m)return null;const rest=U.slice(m.index+m[0].length,m.index+m[0].length+40).replace(/O/g,'0');const d=rest.match(/(\d{2})\s?[\/.\-]?\s?(\d{2})\s?[\/.\-]?\s?(\d{4})/)||rest.match(/(\d{1,2})\s?\/\s?(\d{1,2})\s?\/\s?(\d{2,4})/);return d?toISO(d[1],d[2],d[3]):null};
+  let ea=after(/VALID\s*FR\w*:?/)||after(/V\w{3,4}\s*FROM:?/),eb=after(/CARD\s*EXP\w*:?/)||after(/C\w{1,3}\s*EXP\w*:?/);
+  const all=[...U.matchAll(/(\d{1,2})\s?\/\s?(\d{1,2})\s?\/\s?(\d{2,4})/g)].map(m=>toISO(m[1],m[2],m[3])).filter(Boolean).filter(d=>new Date(d)>addM(today,-12*12)).sort();
+  if(!ea&&all.length>=2)ea=all[all.length-2];if(!eb&&all.length)eb=all[all.length-1];if(ea&&eb&&eb<=ea){if(all.length&&all[all.length-1]>ea)eb=all[all.length-1];else eb=null}
+  let cat=null;const toks=[...U.matchAll(/\b([AC])\s?([0-9OIL]{2})\s?([A-C])?\b/g)].map(m=>m[1]+m[2].replace(/O/g,'0').replace(/[IL]/g,'1')+(m[3]||'')).filter(x=>/^[AC]\d{2}[A-C]?$/.test(x));
+  cat=toks.find(x=>CATMAP[x])||toks.find(x=>CATMAP[x.slice(0,3)])||toks[0]||null;
+  if(cat&&!CATMAP[cat]&&CATMAP[cat.slice(0,3)])cat=cat.slice(0,3);
+  const st=cat?(CATMAP[cat]||CATMAP[cat.slice(0,3)]||'oead'):null;
+  let name=null;const sm=T.match(/Surname[^\n]*\n\s*([A-Z][A-Z' -]{1,40})/i),gm=T.match(/Given\s*Name[^\n]*\n\s*([A-Z][A-Z' -]{1,40})/i);
+  if(sm)name=[gm?gm[1].trim():'',sm[1].trim()].filter(Boolean).join(' ').replace(/\s+/g,' ');
+  return {cat,st,ea,eb,name};
+}
+window.scanEAD=async function(file,msgEl){
+  const prog=p=>{msgEl.innerHTML=`<span class="scan-bar"><i style="width:${p}%"></i></span> Reading the card... ${p}%`};
+  msgEl.className='scan-msg busy';prog(0);
+  try{const txt=/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)?await pdfText(file,prog):await ocrCanvasOrFile(file,prog);
+    const r=parseEAD(txt);msgEl.className='scan-msg';return r}
+  catch(e){msgEl.className='scan-msg err';msgEl.textContent='Could not read that file. Try a sharper, straight-on photo, or type the dates in.';return null}
+};
+const scanUse=async file=>{const r=await scanEAD(file,$('scanm'));if(!r)return;
+  if(!r.ea&&!r.eb&&!r.st){$('scanm').className='scan-msg err';$('scanm').textContent="Couldn't find the category or dates on that card. Type them in below.";return}
+  const v={};if(r.st)v.st=r.st;if(r.ea)v.ea=r.ea;if(r.eb)v.eb=r.eb;setVals(v);
+  const lab=r.st?(RULES.find(x=>x.id===r.st)||{}).label:'';
+  $('scanm').className='scan-msg ok';$('scanm').innerHTML=`Filled in from the card: <b>${esc(r.cat||'category not found')}</b>${lab?' ('+esc(lab)+')':''}${r.ea?', valid from <b>'+fmt(pd(r.ea))+'</b>':''}${r.eb?' to <b>'+fmt(pd(r.eb))+'</b>':''}.${!r.eb?' The end date was hard to read, so type it in from the card.':''}${!r.ea?' The start date was hard to read, so type it in.':''} Check these against the card before you rely on them.`;
+  window._lastScan=r;if(window.gcEvent)gcEvent('scan-card')};
+$('scanb').addEventListener('click',()=>$('scanf').click());
+$('scanf').addEventListener('change',e=>{const f=e.target.files[0];if(f)scanUse(f);e.target.value=''});
+const sz2=$('scan');['dragenter','dragover'].forEach(t=>sz2.addEventListener(t,e=>{e.preventDefault();sz2.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>sz2.addEventListener(t,e=>{e.preventDefault();sz2.classList.remove('drag')}));
+sz2.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)scanUse(f)});
+
+/* ---- watchlist ---- */
+const WLK='vd-watch';let WL=[];try{WL=JSON.parse(localStorage.getItem(WLK)||'[]')}catch(e){WL=[]}
+const wlSave=()=>{try{localStorage.setItem(WLK,JSON.stringify(WL))}catch(e){}};
+$('wlst').innerHTML=$('st').innerHTML;
+const dleft=d=>d?Math.ceil((d-today)/86400000):null;
+function wlEval(c){
+  const v={st:c.st,tc:$('tc').value,hy:'2',hi:'n',ea:c.ea||'',eb:c.eb||'',sd:c.sd||'',dg:c.dg||'u',ev:$('ev').value,sz:$('sz').value,cx:$('cx').value};
+  let d;try{d=decide(v)}catch(e){d={cls:'warn',head:'Check details',lots:[]}}
+  const R=RULES.find(r=>r.id===c.st)||{};
+  const end=pd(c.eb)||null;const dl=dleft(end);
+  const lot=d.lots&&d.lots.length?d.lots[0].y:null;
+  let act='';
+  if((c.st==='opt')&&end&&c.dg==='y'){const w=addD(end,-90);act=w<=today?'STEM OPT filing window is open now':'STEM OPT filing opens '+fmt(w)}
+  else if(c.st==='stem'||c.st==='stemp')act=$('ev').value==='y'?'Keep Form I-983 current':'Enroll in E-Verify';
+  else if(c.st==='optp')act='Waiting for EAD card';
+  else if(c.st==='h1b')act='File H-1B transfer';
+  else if(R.kind==='ead'||R.kind==='i94')act=end?'Reverify I-9 before '+fmt(end):'Add card end date';
+  else if(R.kind==='petition')act='Track petition and I-94 dates';
+  if(lot)act+=(act?'. ':'')+'Register for H-1B in March '+lot;
+  let urg=d.cls==='no'?0:dl!==null&&dl<0?0:dl!==null&&dl<=90?1:lot===today.getFullYear()+(today.getMonth()>2?1:0)?2:3;
+  const need=R.kind==='f1'||!!R.needH1b;if(c.st==='stemp'&&dl!==null&&dl<0&&dl>=-180)urg=1;
+  return {c,d,end,dl,lot,act,urg,need,label:(R.label||c.st).replace(/\s*\([^)]*\)\s*$/,'')};
+}
+function wlRender(){
+  const E=WL.map(wlEval).sort((a,b)=>a.urg-b.urg||((a.dl??1e9)-(b.dl??1e9)));
+  const nextMarch=today.getFullYear()+(today.getMonth()>2?1:0);
+  const exp90=E.filter(e=>e.dl!==null&&e.dl>=0&&e.dl<=90).length,expd=E.filter(e=>e.dl!==null&&e.dl<0&&!(e.c.st==='stemp'&&e.dl>=-180)).length,lotN=E.filter(e=>e.lot===nextMarch),stemOpen=E.filter(e=>/window is open/.test(e.act)).length;
+  $('wlempty').hidden=WL.length>0;
+  $('wlsum').innerHTML=WL.length?[[exp90,'cards end in the next 90 days','warn'],[lotN.length,'need H-1B registration in March '+nextMarch,'blue'],[stemOpen,'can file STEM OPT now','ok'],[expd,'cards already expired','no']].map(f=>`<div class="fig ${f[2]}"><b class="cnt" data-n="${f[0]}">${f[0]}</b><span>${f[1]}</span></div>`).join(''):'';
+  $('wlnext').innerHTML=lotN.length?`<div class="costbar ok wl-lot"><span class="cb-h">H-1B registration, March ${nextMarch}: ${lotN.length} ${lotN.length===1?'candidate':'candidates'}</span><span class="cb-s">${lotN.map(e=>esc(e.c.name)).join(', ')}. Registration usually opens in early March for about two weeks. Line up the job title and wage level before then.</span></div>`:'';
+  const pill=e=>e.dl===null?'':(e.c.st==='stemp'&&e.dl<0&&e.dl>=-180)?`<span class="pill warn">On 180-day extension, ${180+e.dl} days left</span>`:e.dl<0?`<span class="pill no">Expired ${-e.dl} days ago</span>`:e.dl<=30?`<span class="pill no">${e.dl} days left</span>`:e.dl<=90?`<span class="pill warn">${e.dl} days left</span>`:`<span class="pill ok">${e.dl} days left</span>`;
+  $('wltab').innerHTML=WL.length?'<thead><tr><th>Candidate</th><th>Status</th><th>Card ends</th><th>Next H-1B chance</th><th>Next step</th><th></th></tr></thead><tbody>'+E.map((e,i)=>`<tr class="wl-row" style="--i:${i}"><td data-l="Candidate"><b>${esc(e.c.name)}</b></td><td data-l="Status">${esc(e.label)}</td><td data-l="Card ends">${e.end?fmt(e.end)+'<br>':''}${pill(e)}</td><td data-l="Next H-1B">${e.lot?'March '+e.lot:(e.c.st==='h1b'?'Already counted':(e.need?'None before card ends':'Not needed'))}</td><td data-l="Next step">${esc(e.act)}</td><td data-l=""><a href="#c=${shareQ({st:e.c.st,tc:'',hy:'2',hi:'n',ea:e.c.ea||'',eb:e.c.eb||'',sd:e.c.sd||'',dg:e.c.dg||'u',ev:$('ev').value,sz:$('sz').value,cx:$('cx').value})}" class="wl-open">Open</a> <button type="button" class="wl-del" data-id="${e.c.id}" aria-label="Remove ${esc(e.c.name)}">Remove</button></td></tr>`).join('')+'</tbody>':'';
+
+}
+function wlOpenForm(pre){const f=$('wlf');f.hidden=false;$('wln').value=pre&&pre.name||'';$('wlst').value=pre&&pre.st||'opt';$('wlea').value=pre&&pre.ea||'';$('wleb').value=pre&&pre.eb||'';$('wlsd').value=pre&&pre.sd||'';$('wldg').value=pre&&pre.dg||'y';$('wln').focus()}
+$('wladd').addEventListener('click',()=>wlOpenForm());
+$('wlscanb').addEventListener('click',()=>$('wlscanf').click());
+$('wlscanf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=await scanEAD(f,$('wlscanm'));if(!r)return;if(r.st)$('wlst').value=r.st;if(r.ea)$('wlea').value=r.ea;if(r.eb)$('wleb').value=r.eb;if(r.name&&!$('wln').value)$('wln').value=r.name;$('wlscanm').className='scan-msg ok';$('wlscanm').textContent='Filled in from the card'+(r.cat?' ('+r.cat+')':'')+'. Check before saving.'});
+$('wlcancel').addEventListener('click',()=>{$('wlf').hidden=true});
+$('wlf').addEventListener('submit',e=>{e.preventDefault();WL.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:$('wln').value.trim()||'Candidate',st:$('wlst').value,ea:$('wlea').value,eb:$('wleb').value,sd:$('wlsd').value,dg:$('wldg').value});wlSave();$('wlf').hidden=true;$('wlm').textContent='Saved.';wlRender()});
+$('wltab').addEventListener('click',e=>{const b=e.target.closest('.wl-del');if(!b)return;WL=WL.filter(c=>c.id!==b.dataset.id);wlSave();wlRender()});
+$('wlclr').addEventListener('click',()=>{if(!WL.length)return;if(confirm('Remove everyone from this list? This only affects this browser.')){WL=[];wlSave();wlRender()}});
+$('wlimp').addEventListener('click',()=>{const t=$('bx').value.trim();if(!t){$('wlm').textContent='Load a CSV in the Pipeline tab first.';return}
+  const rows=csvParse(t);const h=rows[0].map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));const ix=k=>h.indexOf(k);const body=ix('status')>=0?rows.slice(1):rows;const g=(r,k,d)=>ix(k)>=0?r[ix(k)]:r[d];let n=0;
+  body.forEach((r,i)=>{const st=ns(g(r,'status',1));if(!st)return;WL.push({id:Date.now().toString(36)+i,name:(g(r,'name',0)||'Row '+(i+1)).trim(),st,ea:nd(g(r,'card_start',2)),eb:nd(g(r,'card_end',3)),sd:nd(g(r,'start_date',4)),dg:/^n/i.test(g(r,'stem_degree',5)||'')?'n':/^y/i.test(g(r,'stem_degree',5)||'')?'y':'u'});n++});
+  wlSave();$('wlm').textContent=n+' added.';wlRender()});
+$('wlcsv').addEventListener('click',async()=>{const E=WL.map(wlEval);const t='name,status,card_start,card_end,start_date,days_left,next_h1b_registration,next_step\n'+E.map(e=>[e.c.name,e.c.st,e.c.ea,e.c.eb,e.c.sd,e.dl??'',e.lot?'March '+e.lot:'',e.act].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');try{await navigator.clipboard.writeText(t);$('wlm').textContent='Copied.'}catch(e){$('wlm').textContent='Copy was blocked.'}});
+$('wlics').addEventListener('click',()=>{const E=WL.map(wlEval);const ev=[];const d8=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+  E.forEach(e=>{if(e.end){ev.push([addD(e.end,-90),'Card ends in 90 days: '+e.c.name]);ev.push([e.end,'Work card ends: '+e.c.name])}if(e.lot)ev.push([new Date(e.lot,2,1),'H-1B registration month: '+e.c.name])});
+  if(!ev.length){$('wlm').textContent='No dates to export yet.';return}
+  const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//visa decoder//EN\r\n'+ev.map((x,i)=>`BEGIN:VEVENT\r\nUID:wl${i}-${d8(x[0])}@visa-decoder\r\nDTSTAMP:${d8(today)}T000000Z\r\nDTSTART;VALUE=DATE:${d8(x[0])}\r\nSUMMARY:${x[1].replace(/[,;]/g,' ')}\r\nEND:VEVENT\r\n`).join('')+'END:VCALENDAR\r\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='visa-deadlines.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('wlm').textContent='Calendar file downloaded.'});
+document.addEventListener('click',e=>{if(e.target.id==='wlsave'){const pre={st:$('st').value,ea:$('ea').value,eb:$('eb').value,sd:$('sd').value,dg:$('dg').value};location.hash='#watch';setTimeout(()=>wlOpenForm(pre),50)}});
+['ev','sz','cx'].forEach(k=>$(k).addEventListener('change',wlRender));
+wlRender();
+
 $('myths').innerHTML=myths.map(m=>`<div class="myth"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
 
 const src=[
@@ -650,7 +828,7 @@ function run(){
   $('res').innerHTML=`<div class="verdict ${cls}"><h2>${esc(head)}</h2><p>${esc(body)}</p></div>
   ${(R.kind==='f1'||R.needH1b||v.st==='h1b')&&window.costSum?costSum(v.st==='h1b'):''}
 <div class="figs">${figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
-  <div class="acts"><button type="button" class="pri" id="hmb">Explain to my hiring manager</button><button type="button" id="shb">Copy share link</button><span id="actm" class="note"></span></div>
+  <div class="acts"><button type="button" class="pri" id="hmb">Explain to my hiring manager</button><button type="button" id="shb">Copy share link</button><button type="button" id="wlsave">Save to watchlist</button><span id="actm" class="note"></span></div>
   ${tl}
   ${lotHtml?`<details class="fold"><summary>H-1B chances while they work for you${lots.length?` (${lots.length})`:''}</summary>${lotHtml}</details>`:''}
   <details class="fold"><summary>Key dates and calendar</summary><div id="cal"></div></details>${todo.length?`<details class="fold" open><summary>Your to-do list (${todo.length})</summary><ul class="check">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}${window.procHtml?procHtml(v.st):''}`;
@@ -957,8 +1135,10 @@ ids.forEach(k=>$(k).addEventListener('input',run));
 ids.forEach(k=>$(k).addEventListener('change',run));
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('cpm').textContent='Copied.'}catch(e){$('cpm').textContent='Copy was blocked. Select the text above instead.'}});
-const shared=readShare();
+const fillShare=o=>{if(o&&o.st){if(!('ea' in o))o.ea='';if(!('eb' in o))o.eb=''}return o};
+const shared=fillShare(readShare());
 setVals(shared||saved||presets[0][1]);
+addEventListener('hashchange',()=>{const o=fillShare(readShare());if(o)setVals(o)});
 if(shared)setTimeout(()=>{const d=document.getElementById('decode');if(d)d.scrollIntoView()},300);
 }
 </script>
@@ -969,5 +1149,47 @@ document.querySelectorAll('[data-tab]').forEach(function(x){x.hidden=x.dataset.t
 document.querySelectorAll('nav .links a').forEach(function(a){var t=a.getAttribute('href').slice(1);var e=document.getElementById(t);var s=e&&e.closest('[data-tab]');a.classList.toggle('on',!!s&&s.dataset.tab===tab)});
 var first=document.querySelector('[data-tab="'+tab+'"]');if(tab==='decode'){scrollTo(0,0);return}if(el&&sec&&sec!==first&&el!==first)el.scrollIntoView();else if(el&&sec===first&&el!==sec)el.scrollIntoView();else scrollTo(0,0)}
 addEventListener('hashchange',show);show()})();</script>
+<script>(function(){var KEY='vd-tour-'+('app'),STEPS=[{"t": "#scan", "h": "Fastest way in", "b": "Drop a photo or PDF of their work permit card here. It's read in your browser and fills in the form."}, {"t": "#f", "h": "Or type it in", "b": "Pick their current status and enter the dates printed on the card."}, {"t": "#res .verdict", "h": "Your answer", "b": "Can they start, how long they can stay, and whether sponsoring them costs less than replacing them."}, {"t": "#wlsave", "h": "Keep track of them", "b": "Save the candidate to your watchlist to see expiring cards and who needs H-1B registration next March."}, {"t": "nav .links", "h": "One tool per tab", "b": "Watchlist, wait times, lottery odds, employer history, job post checks and more. Press ? any time to see this again."}];
+var ring,tip,i=0,on=false;
+function el(s){return typeof s==='string'?document.querySelector(s):s}
+function place(){if(!on)return;var st=STEPS[i],t=el(st.t);if(!t){return}var r=t.getBoundingClientRect(),p=8;
+ring.style.left=(r.left-p)+'px';ring.style.top=(r.top-p)+'px';ring.style.width=(r.width+p*2)+'px';ring.style.height=(r.height+p*2)+'px';
+var tw=tip.offsetWidth,th=tip.offsetHeight,x=Math.min(Math.max(12,r.left+r.width/2-tw/2),innerWidth-tw-12),y=r.bottom+p+14;if(y+th>innerHeight-12)y=r.top-p-14-th;if(y<12)y=Math.min(innerHeight-th-12,r.bottom+p+14);
+tip.style.left=x+'px';tip.style.top=y+'px'}
+function show(){var st=STEPS[i],t=el(st.t);if(st.before)try{st.before()}catch(e){}t=el(st.t);if(!t||!t.getClientRects().length){next();return}
+t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+tip.innerHTML='<b>'+st.h+'</b>'+st.b+'<div class="tt-f"><span class="tt-n">'+(i+1)+' of '+STEPS.length+'</span><button type="button" class="sk">'+(i===STEPS.length-1?'Close':'Skip tour')+'</button>'+(i<STEPS.length-1?'<button type="button" class="go">Next</button>':'<button type="button" class="go">Got it</button>')+'</div>';
+tip.querySelector('.sk').onclick=end;tip.querySelector('.go').onclick=next;setTimeout(place,30);setTimeout(place,450);tip.querySelector('.go').focus({preventScroll:true})}
+function next(){i++;if(i>=STEPS.length)end();else show()}
+function end(){on=false;if(ring)ring.remove();if(tip)tip.remove();ring=tip=null;try{localStorage.setItem(KEY,'1')}catch(e){}removeEventListener('scroll',place);removeEventListener('resize',place);removeEventListener('keydown',kd)}
+function kd(e){if(e.key==='Escape')end();if(e.key==='ArrowRight')next()}
+function start(){if(on)return;on=true;i=0;ring=document.createElement('div');ring.className='tour-ring';tip=document.createElement('div');tip.className='tour-tip';tip.setAttribute('role','dialog');tip.setAttribute('aria-label','Quick guide');document.body.append(ring,tip);addEventListener('scroll',place,{passive:true});addEventListener('resize',place);addEventListener('keydown',kd);show()}
+var hb=document.createElement('button');hb.type='button';hb.className='tour-help';hb.textContent='?';hb.title='Quick guide';hb.setAttribute('aria-label','Show the quick guide');hb.onclick=start;document.body.appendChild(hb);
+window.startTour=start;var seen=null;try{seen=localStorage.getItem(KEY)}catch(e){}if(!seen&&!/^#c=/.test(location.hash))setTimeout(start,900)})();</script>
+<script>(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+function fmtN(n,comma){return comma?Math.round(n).toLocaleString('en-US'):String(Math.round(n))}
+window.countUp=function(root){if(RM.matches||!root)return;root.querySelectorAll('.fig b').forEach(function(b){
+  var m=b.textContent.match(/^(\$?)(\d[\d,]*)(\D*)$/);if(!m)return;var n=+m[2].replace(/,/g,'');if(n<2)return;
+  var comma=m[2].indexOf(',')>-1,t0=0,d=Math.min(900,350+n*25);
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);b.textContent=m[1]+fmtN(n*k,comma)+m[3];if(k<1)requestAnimationFrame(f)}
+  b.textContent=m[1]+'0'+m[3];requestAnimationFrame(f)})};
+function sig(el){var h=el.querySelector(':scope>.verdict h2'),f=el.querySelectorAll(':scope>.figs .fig b,:scope>.fig b');var s=h?h.textContent:'';f.forEach(function(x){s+='|'+x.textContent});return s}
+function play(el,el0){var v=el.querySelector(':scope>.verdict'),tl=el.querySelector(':scope>.tl'),ms=(el0||0)+'ms';
+  if(v){v.classList.remove('pop');void v.offsetWidth;v.style.animationDelay=el0?'-'+ms:'';v.classList.add('pop')}
+  if(tl){tl.style.setProperty('--el',ms);tl.classList.add('grow')}if(!el0)countUp(el)}
+var seen=new WeakMap(),last=new WeakMap(),sent={};
+function track(p,t){if(sent[p]||!window.goatcounter||!goatcounter.count)return;sent[p]=1;try{goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+window.vdTrack=track;var touched=0;addEventListener('input',function(){touched=1},true);addEventListener('change',function(){touched=1},true);
+new MutationObserver(function(ms){var done=[];ms.forEach(function(m){var el=m.target;if(m.type!=='childList'||done.indexOf(el)>-1)return;
+  if(!el.querySelector||!el.querySelector(':scope>.verdict,:scope>.figs,:scope>.fig'))return;done.push(el);
+  var s=sig(el),now=performance.now(),t=last.get(el)||-1e9;if(!el.offsetParent){seen.set(el,s);return}
+  if(now-t<1000){play(el,Math.round(now-t));seen.set(el,s);return}
+  if(seen.get(el)===s)return;seen.set(el,s);last.set(el,now);play(el,0);if(el.id==='res'&&touched)track('decode','Decoded a candidate')})}).observe(document.body,{childList:true,subtree:true});
+var orig=window.scanEAD;if(orig)window.scanEAD=async function(file,msg){var r=await orig(file,msg);if(r){track('scan','Scanned a card');setTimeout(function(){var ids=msg.id==='wlscanm'?['wlst','wlea','wleb','wln']:['st','ea','eb'];ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.value&&e.offsetParent){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}})},30)}return r};
+})();</script>
+<script>/* Lets the Chrome side panel add-on fill the employer or job-posting box with text the recruiter selected. Only fills a box; never reads anything back. */
+addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='vd-fill'||typeof d.text!=='string')return;var id={emp:'eq',jd:'jdx'}[d.tab];if(!id)return;
+  if(location.hash!=='#'+d.tab)location.hash=d.tab;var el=document.getElementById(id);if(!el)return;el.value=d.text.slice(0,20000);el.dispatchEvent(new Event('input',{bubbles:true}))});</script>
 </body>
 </html>

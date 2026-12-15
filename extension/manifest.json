@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Recruiter's visa decoder",
-  "version": "0.1.0",
-  "description": "Right-click any work permit type or company name to open the Recruiter's visa decoder.",
-  "permissions": ["contextMenus"],
+  "version": "0.2.0",
+  "description": "Keep the visa decoder open beside your ATS. Select a candidate's visa line, a company name or a job posting and check it in the side panel.",
+  "permissions": ["contextMenus", "sidePanel", "storage"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_popup": "popup.html", "default_title": "Recruiter's visa decoder" }
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Open the visa decoder side panel" }
 }

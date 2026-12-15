@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Visa decoder</title>
+<style>
+html,body{margin:0;height:100%;font:13px/1.4 Sora,system-ui,sans-serif;color:#1d1b3a;background:#f6f7fb}
+@media(prefers-color-scheme:dark){html,body{background:#0f0e1f;color:#e9e8f5}nav a{color:#b9b7d6}nav a.on{background:#24223f;color:#fff}}
+body{display:flex;flex-direction:column}
+nav{display:flex;gap:2px;padding:6px;border-bottom:1px solid rgba(127,127,160,.25);overflow-x:auto}
+nav a{flex:none;padding:6px 10px;border-radius:8px;text-decoration:none;color:#55537a;font-weight:600;cursor:pointer}
+nav a.on{background:#fff;color:#1d1b3a;box-shadow:0 1px 2px rgba(29,27,58,.12)}
+iframe{flex:1;border:0;width:100%}
+p{margin:0;padding:6px 10px;font-size:11.5px;color:#77759a}
+</style></head>
+<body>
+<nav><a data-h="decode" class="on">Decode</a><a data-h="watch">Watchlist</a><a data-h="emp">Employer</a><a data-h="jd">Job post</a><a data-h="wait">Wait times</a></nav>
+<iframe id="f" title="Visa decoder" allow="clipboard-write"></iframe>
+<p>Tip: select a candidate's visa line in your ATS, right-click, and pick "Decode this candidate's work permit".</p>
+<script src="config.js"></script><script src="panel.js"></script></body></html>
