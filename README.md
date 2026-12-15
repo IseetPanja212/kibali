@@ -19,7 +19,7 @@ A free, browser-only tool that tells recruiters in plain English whether a candi
 ## Embedding on another site
 Once hosted on GitHub Pages:
 ```html
-<iframe src="https://YOUR-USERNAME.github.io/visa-decoder/" width="100%" height="900" style="border:0" title="Recruiter's visa decoder"></iframe>
+<iframe src="https://iseetpanja212.github.io/visa-decoder/" width="100%" height="900" style="border:0" title="Recruiter's visa decoder"></iframe>
 ```
 
 ## Updating the data
