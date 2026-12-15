@@ -196,6 +196,12 @@ details.fold .note{margin-top:8px}
 main-tab-gap{}
 [data-tab]:not([hidden])+[data-tab]{}
 .band[data-tab]:not(.first){border-top:0}
+.costbar{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.costbar.ok{border-color:color-mix(in srgb,var(--green) 40%,var(--line));background:var(--green-bg)}
+.costbar.warn{border-color:color-mix(in srgb,var(--amber) 40%,var(--line));background:var(--amber-bg)}
+.costbar .cb-h{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.costbar .cb-s{color:var(--mute);font-size:14px}
+.costbar:hover .cb-s{color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -642,7 +648,8 @@ function run(){
     tl=timeline(tsegs,marks,from,to);
   }
   $('res').innerHTML=`<div class="verdict ${cls}"><h2>${esc(head)}</h2><p>${esc(body)}</p></div>
-  <div class="figs">${figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+  ${(R.kind==='f1'||R.needH1b||v.st==='h1b')&&window.costSum?costSum(v.st==='h1b'):''}
+<div class="figs">${figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
   <div class="acts"><button type="button" class="pri" id="hmb">Explain to my hiring manager</button><button type="button" id="shb">Copy share link</button><span id="actm" class="note"></span></div>
   ${tl}
   ${lotHtml?`<details class="fold"><summary>H-1B chances while they work for you${lots.length?` (${lots.length})`:''}</summary>${lotHtml}</details>`:''}
@@ -862,6 +869,13 @@ function optRun(){
 ['onat','oo1','oaff','oabr'].forEach(k=>$(k).addEventListener('change',optRun));
 
 /* ---- cost of sponsoring vs replacing ---- */
+function costSum(transfer){
+  const sal=+$('csal').value||0,att=+$('catt').value||0,cph=+$('cph').value||0,wk=+$('cwk').value||0,ramp=+$('cramp').value||0;
+  const gov=fees($('sz').value,$('cx').value,!!transfer);const sp=gov+att,rep=Math.round(cph+sal/52*wk+sal/12*ramp*0.5);
+  const cheaper=rep>sp;
+  return `<a class="costbar ${cheaper?'ok':'warn'}" href="#cost"><span class="cb-h">${cheaper?'Sponsoring is cheaper by '+money(rep-sp):'Replacing is cheaper by '+money(sp-rep)}</span><span class="cb-s">Sponsoring ${transfer?'a transfer ':'an H-1B '}costs about ${money(sp)}. Replacing them costs about ${money(rep)} in hiring, empty-seat and ramp-up time. Change the numbers</span></a>`;
+}
+window.costSum=costSum;
 function costRun(){
   const sal=+$('csal').value||0,att=+$('catt').value||0,cph=+$('cph').value||0,wk=+$('cwk').value||0,ramp=+$('cramp').value||0;
   const gov=fees($('sz').value,$('cx').value,false);
@@ -871,7 +885,7 @@ function costRun(){
   <div class="tl">${[['Sponsor',sp,'var(--green)'],['Replace',rep,'var(--red)']].map(r=>`<div class="row"><div class="lab">${r[0]}</div><div class="trk"><div class="seg" style="left:0;width:${Math.max(3,r[1]/mx*100)}%;background:${r[2]}">${money(r[1])}</div></div></div>`).join('')}</div>
   <p class="note">Estimates only. The $4,700 default is SHRM's 2022 average cost per hire; empty-seat and ramp-up costs use salary as a simple stand-in for the value of the work.</p>`;
 }
-['csal','catt','cph','cwk','cramp'].forEach(k=>$(k).addEventListener('input',costRun));
+['csal','catt','cph','cwk','cramp'].forEach(k=>$(k).addEventListener('input',()=>{costRun();run()}));
 
 /* ---- green card estimator ---- */
 const VB={asof:'December 2026 Visa Bulletin',prev:'November 2025',
