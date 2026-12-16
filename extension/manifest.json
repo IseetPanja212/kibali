@@ -5,6 +5,7 @@
   "description": "Keep Kibali open beside your ATS. Select a candidate's visa line, a company name or a job posting and check it in the side panel.",
   "permissions": ["contextMenus", "sidePanel", "storage"],
   "background": { "service_worker": "background.js" },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "side_panel": { "default_path": "panel.html" },
-  "action": { "default_title": "Open Kibali" }
+  "action": { "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }, "default_title": "Open Kibali" }
 }
