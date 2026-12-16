@@ -286,7 +286,7 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 <label for="ev">Is your company enrolled in E-Verify?
 <select id="ev"><option value="y">Yes</option><option value="n">No</option><option value="u">Not sure</option></select></label>
 <div class="two">
-<label for="sz">Company size<select id="sz"><option value="l">26+ employees</option><option value="s">1 to 25</option></select></label>
+<label for="sz">Company size<small>US full-time employees. 25 or fewer pays lower USCIS fees.</small><select id="sz"><option value="s">1 to 25 employees</option><option value="l">26 to 50</option><option value="m1">51 to 100</option><option value="m2" selected>101 to 250</option><option value="m3">251 to 500</option><option value="m4">501 to 1,000</option><option value="m5">1,001 to 5,000</option><option value="m6">More than 5,000</option></select></label>
 <label for="cx">H-1B cap-exempt?<small>Universities, some research orgs</small><select id="cx"><option value="n">No</option><option value="y">Yes</option></select></label>
 </div>
 </form>
@@ -416,12 +416,13 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 </div></section>
 
 <section class="band pale" id="insights" data-tab="insights"><div class="wrap">
-<h2>Who sponsors analysts in New York and New Jersey?</h2>
-<p id="inote" style="max-width:70ch"></p>
+<h2>Who sponsors H-1Bs in your state?</h2>
+<label for="ist" style="max-width:320px">State<select id="ist"></select></label>
+<p id="inote" class="note" style="max-width:70ch"></p>
 <div class="figs" id="ifigs"></div>
 <div class="cols">
-<div><h3>Top 25 employers</h3><div class="scroll"><table id="itop" class="stack"></table></div></div>
-<div><h3>By occupation</h3><div class="scroll"><table id="isoc" class="stack"></table></div></div>
+<div><h3>Top 10 employers</h3><div class="scroll"><table id="itop" class="stack"></table></div></div>
+<div><h3>Top 10 jobs</h3><div class="scroll"><table id="isoc" class="stack"></table></div></div>
 </div>
 </div></section>
 <section class="band" id="rules" data-tab="rules"><div class="wrap">
@@ -865,7 +866,7 @@ const wsel=(id,opts,val)=>{$(id).innerHTML=opts.map(o=>`<option value="${esc(o[0
 function wageInit(){
   wsel('wj',WD.socs.map((x,i)=>[String(i),x[1]+' ('+x[0]+')']),String(WD.socs.findIndex(x=>x[0]==='13-1111')));
   const st=[...new Set(WD.counties.map(c=>c[0]))].sort();
-  wsel('ws',st.map(x=>[x,x]),'NJ');
+  let wsd='CA';try{const v=localStorage.getItem('vd-ist');if(v&&st.includes(v))wsd=v}catch(e){}wsel('ws',st.map(x=>[x,x]),wsd);
   let sv=null;try{sv=JSON.parse(localStorage.getItem('visadecoder-w')||'null')}catch(e){}
   if(sv){if(sv.j)$('wj').value=sv.j;if(sv.s)$('ws').value=sv.s;if(sv.y)$('wy').value=sv.y}
   areaOpts(sv&&sv.a);
@@ -877,7 +878,7 @@ function wageInit(){
 function areaOpts(val){
   const s=$('ws').value;
   const rows=WD.counties.filter(c=>c[0]===s).map(c=>[c[2]+'|'+c[1],c[1]+' ('+WD.areas[c[2]]+')']).sort((x,y)=>x[1].localeCompare(y[1]));
-  wsel('wa',rows,val||(s==='NJ'?rows.find(r=>r[1].startsWith('Hudson'))?.[0]:null));
+  wsel('wa',rows,val||null);
 }
 function wageRun(){
   if(!WD)return;
@@ -1013,7 +1014,7 @@ const JD=[
  ['ok',/\b(?:will\s+not|won'?t|unable\s+to|cannot|can'?t|do(?:es)?\s+not)\s+(?:provide\s+|offer\s+)?sponsor(?:ship)?\b|\bnot\s+eligible\s+for\s+(?:visa\s+)?sponsorship\b|\bno\s+(?:visa\s+)?sponsorship\b/gi,'Says the company won\'t sponsor','Generally fine. Apply it the same way to every candidate.',''],
  ['ok',/\bauthori[sz]ed\s+to\s+work\s+in\s+the\s+(?:u\.?s\.?|united states)\b/gi,'Asks for work authorization','Fine. This is the recommended phrasing.','']
 ];
-const sampleJD='Business Analyst (Hybrid, Jersey City)\nWe are looking for a Business Analyst to support our PMO. 2+ years of experience with SQL and Tableau.\nUS Citizens and Green Card holders only. No OPT/CPT. Native English speaker preferred.\nPlease upload a copy of your green card with your application.';
+const sampleJD='Business Analyst (Hybrid)\nWe are looking for a Business Analyst to support our PMO. 2+ years of experience with SQL and Tableau.\nUS Citizens and Green Card holders only. No OPT/CPT. Native English speaker preferred.\nPlease upload a copy of your green card with your application.';
 function jdRun(){
   const t=$('jdx').value;if(!t.trim()){$('jdr').innerHTML='';return}
   const hits=[];for(const [lv,re,title,why,fix] of JD){re.lastIndex=0;const m=[...t.matchAll(re)].map(x=>x[0]);if(m.length)hits.push({lv,title,why,fix,m:[...new Set(m)]})}
@@ -1030,9 +1031,9 @@ function optRun(){
   const n=$('onat').value,o1=$('oo1').value==='y',aff=$('oaff').value==='y',abr=$('oabr').value==='y';
   const lot=lotteries(today,addM(today,36),'n');const next=lot.length?'Oct 1, '+lot[0].y:'next October';
   const rows=[
-   ['H-1B lottery (try again)','yes','Registration each March; start '+next,'About $3,600 in government fees (26+ employees)','Odds depend on wage level. Needs valid status in between (OPT/STEM OPT, cap-gap).'],
+   ['H-1B lottery (try again)','yes','Registration each March; start '+next,'About $3,600 in government fees (26 or more employees)','Odds depend on wage level. Needs valid status in between (OPT/STEM OPT, cap-gap).'],
    ['H-1B at a cap-exempt employer',aff?'maybe':'no','Any time of year, about 2 to 4 months','Same fees, no lottery',aff?'Only if the job is actually at, or primarily for, the university or nonprofit research affiliate.':'Needs a university, affiliated nonprofit or nonprofit research employer.'],
-   ['O-1 extraordinary ability',o1?'maybe':'no','2 to 4 months with premium processing','$1,055 filing fee + $600 asylum fee (26+), optional $2,965 premium','High bar: awards, publications, press, judging, high pay. Attorney costs are usually higher than H-1B.'],
+   ['O-1 extraordinary ability',o1?'maybe':'no','2 to 4 months with premium processing','$1,055 filing fee + $600 asylum fee (26 or more employees), optional $2,965 premium','High bar: awards, publications, press, judging, high pay. Attorney costs are usually higher than H-1B.'],
    ['TN (USMCA)',(n==='Canada'||n==='Mexico')?'yes':'no','Days (Canadians at the border) to weeks','Small fees; no lottery','Only for Canadian and Mexican citizens in listed professions (e.g. Management Consultant, Computer Systems Analyst, Engineer).'],
    ['E-3',n==='Australia'?'yes':'no','A few weeks','Visa fee; no lottery','Only for Australian citizens in specialty occupations.'],
    ['H-1B1',(n==='Chile'||n==='Singapore')?'yes':'no','A few weeks','Visa fee; separate quota','Only for citizens of Chile or Singapore.'],
@@ -1108,11 +1109,18 @@ function meRun(){
 $('mcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mout').textContent);$('mcm').textContent='Copied.'}catch(e){$('mcm').textContent='Copy was blocked. Select the text instead.'}});
 
 /* ---- insights ---- */
+const STN={US:'All of the US',AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',GU:'Guam',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',MP:'Northern Mariana Islands',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',PR:'Puerto Rico',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VI:'US Virgin Islands',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
 fetch('insights.json').then(r=>r.json()).then(d=>{
-  $('inote').textContent=d.note;
-  $('ifigs').innerHTML=d.figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-  $('itop').innerHTML='<thead><tr><th>Employer</th><th>LCAs</th><th>Median pay</th><th>Main occupation</th></tr></thead><tbody>'+d.top.map(e=>`<tr><td>${esc(e[0])}</td><td>${e[1]}</td><td>${e[2]?'$'+e[2]+'K':''}</td><td>${esc(e[3])}</td></tr>`).join('')+'</tbody>';
-  $('isoc').innerHTML='<thead><tr><th>Occupation</th><th>LCAs</th><th>Median pay</th><th>Level I share</th></tr></thead><tbody>'+d.soc.map(e=>`<tr><td>${esc(e[0])}</td><td>${e[1].toLocaleString()}</td><td>$${e[2]}K</td><td>${e[3]}%</td></tr>`).join('')+'</tbody>';
+  const S=d.states,keys=Object.keys(S).filter(k=>k!=='US').sort((a,b)=>(STN[a]||a).localeCompare(STN[b]||b));
+  $('ist').innerHTML='<option value="US">All of the US</option>'+keys.map(k=>`<option value="${k}">${esc(STN[k]||k)}</option>`).join('');
+  try{const sv=localStorage.getItem('vd-ist');if(sv&&S[sv])$('ist').value=sv}catch(e){}
+  const cut=(t,n)=>t.length>=n?t.replace(/[ ,]+$/,'')+'…':t;
+  const show=()=>{const k=$('ist').value,x=S[k],where=k==='US'?'the US':(STN[k]||k);try{localStorage.setItem('vd-ist',k)}catch(e){}
+    $('inote').textContent=d.src;
+    $('ifigs').innerHTML=[[x.n.toLocaleString('en-US'),'certified H-1B filings in '+where],[x.e.toLocaleString('en-US'),'different employers filed them'],['$'+x.m+'K','median offered pay'],[x.lv[0]+'%','at wage Level I (1 lottery entry)']].map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+    $('itop').innerHTML='<thead><tr><th>Employer</th><th>Filings</th><th>Median pay</th><th>Main job</th></tr></thead><tbody>'+x.top.map(e=>`<tr><td data-l="Employer">${esc(cut(e[0],44))}</td><td data-l="Filings">${e[1].toLocaleString('en-US')}</td><td data-l="Median pay">${e[2]?'$'+e[2]+'K':''}</td><td data-l="Main job">${esc(cut(e[3],36))}</td></tr>`).join('')+'</tbody>';
+    $('isoc').innerHTML='<thead><tr><th>Job</th><th>Filings</th><th>Median pay</th><th>Level I share</th></tr></thead><tbody>'+x.soc.map(e=>`<tr><td data-l="Job">${esc(cut(e[0],44))}</td><td data-l="Filings">${e[1].toLocaleString('en-US')}</td><td data-l="Median pay">$${e[2]}K</td><td data-l="Level I share">${e[3]}%</td></tr>`).join('')+'</tbody>';};
+  $('ist').addEventListener('change',show);show();
 }).catch(()=>{$('inote').textContent='Insights could not load. Refresh to try again.'});
 
 /* ---- changelog ---- */
@@ -1120,7 +1128,7 @@ const LOG=[
  ['Dec 15, 2026','Simpler decoder: one tool at a time, long lists fold away. 3D card on the home page.'],
  ['Dec 15, 2026','Added USCIS wait times and premium processing for every filing, shown with each result. Night and day mode.'],
  ['Dec 15, 2026','New landing page and timeline-style design. Added share links (visa type and dates only, no names), a one-click summary for hiring managers, and a link preview image.'],
- ['Dec 15, 2026','Added: job posting checker, deadline calendar, route comparison, sponsor-vs-replace calculator, green card estimator, candidate one-pager, NY/NJ analyst insights.'],
+ ['Dec 15, 2026','Added: job posting checker, deadline calendar, route comparison, sponsor-vs-replace calculator, green card estimator, candidate one-pager, state-by-state H-1B sponsor insights.'],
  ['Dec 15, 2026','Added 28 statuses, employer H-1B history (DOL FY2026 LCAs), job title matching, and the October 2025 end of automatic EAD extensions.'],
  ['Dec 15, 2026','Added lottery entries by wage level (DOL wage year 7/2026 to 6/2027) and the private bulk CSV check.'],
  ['Dec 15, 2026','First version: OPT, STEM OPT and H-1B decoder with costs and myths.'],

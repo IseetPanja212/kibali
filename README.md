@@ -11,7 +11,7 @@ A free, browser-only tool that tells recruiters in plain English whether a candi
 - `wages.json`: DOL OFLC prevailing wages, wage year 7/2026 to 6/2027 (43 occupations, all areas).
 - `employers.json`: DOL LCA disclosure data FY2026, certified H-1B LCAs aggregated by employer.
 - `titles.json`: job title to SOC code mapping, from the same LCA data.
-- `insights.json`: NY/NJ analyst-occupation sponsor summary.
+- `insights.json`: H-1B sponsor summary for every state (top employers, top jobs, pay), from the same LCA data.
 - `extension/`: Chrome side panel add-on (Manifest V3) for use beside an ATS. Load unpacked from chrome://extensions with Developer mode on.
 
 ## Chrome side panel add-on
