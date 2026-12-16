@@ -297,7 +297,7 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 
 <section class="band" id="watch" data-tab="watch"><div class="wrap">
 <div class="sec-h"><h2>Your candidates on visas</h2><span class="note">Saved only in this browser. Nothing is uploaded.</span></div>
-<p style="max-width:72ch">Keep everyone you're hiring or employing on a visa in one list. See whose card runs out soon, who needs an H-1B registration next March, and what to do next for each person.</p>
+<p style="max-width:72ch">Everyone you're hiring or employing on a visa, in one list. See whose card runs out soon, who needs an H-1B registration next March, and what to do next. Basically a calendar that worries for you.</p>
 <div class="figs wl-sum" id="wlsum"></div>
 <div id="wlnext"></div>
 <div class="acts"><button type="button" class="pri" id="wladd">Add a candidate</button><button type="button" id="wlimp">Add everyone from the pipeline check</button><button type="button" id="wlics">Download all deadlines (.ics)</button><button type="button" id="wlcsv">Copy as CSV</button><button type="button" id="wlclr">Clear list</button><span id="wlm" class="note"></span></div>
@@ -310,11 +310,11 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 <p style="display:flex;gap:8px;margin:0"><button type="submit" class="pri">Save to list</button><button type="button" id="wlcancel">Cancel</button></p>
 </form>
 <div class="scroll"><table id="wltab" class="stack"></table></div>
-<p class="note" id="wlempty">Your list is empty. Add a candidate, use "Save to watchlist" under any decoder result, or bring in a whole pipeline CSV.</p>
+<p class="note" id="wlempty">Nobody here yet. Suspiciously calm. Add a candidate, use "Save to watchlist" under any decoder result, or bring in a whole pipeline CSV.</p>
 </div></section>
 <section class="band pale" id="wait" data-tab="wait"><div class="wrap">
-<h2>How long filings take right now</h2>
-<p style="max-width:72ch">USCIS is slow in 2026. Its backlog grew to about 12 million cases, and pending STEM OPT applications more than doubled in one quarter. Below is how long USCIS took to finish 80% of cases, as of November 1, 2026. Premium processing is an extra fee for a decision within a set number of business days. It speeds up the decision, not the answer: it doesn't make approval more likely.</p>
+<h2>How long filings take right now (sit down first)</h2>
+<p style="max-width:72ch">USCIS is slow in 2026. Like, really slow. Its backlog grew to about 12 million cases, and pending STEM OPT applications more than doubled in one quarter. Below is how long USCIS took to finish 80% of cases, as of November 1, 2026. Premium processing is an extra fee for a decision within a set number of business days. It speeds up the decision, not the answer: it doesn't make approval more likely.</p>
 <div class="scroll"><table class="stack" id="waitt"><thead><tr><th>Filing</th><th>Normal wait</th><th>Premium processing</th><th>Can they work while it waits?</th></tr></thead><tbody></tbody></table></div>
 <p class="note" style="margin-top:12px">USCIS clocks stop if it sends a request for evidence and restart when it gets the answer. Add 1 to 3 weeks after an EAD approval for the card to be printed and mailed. Times move every month, so check the USCIS processing times page before you promise a start date.</p>
 </div></section>
@@ -359,7 +359,7 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 <p class="note">Sample rows are made up for illustration.</p>
 </div></section>
 <section class="band" id="jd" data-tab="jd"><div class="wrap">
-<h2>Check a job posting for risky wording</h2>
+<h2>Check your job post before the Justice Department does</h2>
 <p style="max-width:70ch">Paste a job description. The checker flags citizenship and visa wording that the Justice Department has penalized employers for, and suggests safer phrasing. Saying you won't sponsor is generally fine; limiting a job to citizens or green card holders usually isn't, unless a law, regulation, executive order or government contract requires it.</p>
 <label for="jdx">Job description<textarea id="jdx" rows="7"></textarea></label>
 <p><button type="button" id="jds">Load a sample posting</button></p>
@@ -379,7 +379,7 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 </div></section>
 
 <section class="band" id="cost" data-tab="cost"><div class="wrap">
-<h2>Sponsoring vs replacing: the business case</h2>
+<h2>Sponsoring vs replacing: the math your CFO will ask for</h2>
 <p style="max-width:70ch">What it costs to sponsor this person's H-1B, compared with losing them and hiring again. Change any number to match your company.</p>
 <div class="tool">
 <form id="cf">
@@ -440,7 +440,7 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 </div></section>
 
 <section class="band" data-tab="rules"><div class="wrap">
-<h2>Five things recruiters get wrong</h2>
+<h2>Five things recruiters get wrong (not you, obviously)</h2>
 <div class="cols" id="myths" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
 </div></section>
 
@@ -469,7 +469,7 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 </div>
 <div>
 <h2>Tell me what's missing</h2>
-<p>This tool is built and maintained by Iseet Panja. If a rule looks wrong or you want a feature, message me on LinkedIn. Every message gets read.</p>
+<p>This tool is built and maintained by Iseet Panja. If a rule looks wrong or you want a feature, message me on LinkedIn. Every message gets read, even the angry ones.</p>
 <p><a class="btn" href="https://www.linkedin.com/in/iseetpanja/">Message me on LinkedIn</a></p>
 <p class="note">linkedin.com/in/iseetpanja</p>
 </div>
@@ -579,11 +579,11 @@ function parseEAD(t){
   return {cat,st,ea,eb,name};
 }
 window.scanEAD=async function(file,msgEl){
-  const prog=p=>{msgEl.innerHTML=`<span class="scan-bar"><i style="width:${p}%"></i></span> Reading the card... ${p}%`};
+  const prog=p=>{msgEl.innerHTML=`<span class="scan-bar"><i style="width:${p}%"></i></span> Squinting at the card... ${p}%`};
   msgEl.className='scan-msg busy';prog(0);
   try{const txt=/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)?await pdfText(file,prog):await ocrCanvasOrFile(file,prog);
     const r=parseEAD(txt);msgEl.className='scan-msg';return r}
-  catch(e){msgEl.className='scan-msg err';msgEl.textContent='Could not read that file. Try a sharper, straight-on photo, or type the dates in.';return null}
+  catch(e){msgEl.className='scan-msg err';msgEl.textContent='Couldn't read that one. Try a sharper, straight-on photo, or type the dates in the old-fashioned way.';return null}
 };
 const scanUse=async file=>{const r=await scanEAD(file,$('scanm'));if(!r)return;
   if(!r.ea&&!r.eb&&!r.st){$('scanm').className='scan-msg err';$('scanm').textContent="Couldn't find the category or dates on that card. Type them in below.";return}
@@ -1149,7 +1149,7 @@ document.querySelectorAll('[data-tab]').forEach(function(x){x.hidden=x.dataset.t
 document.querySelectorAll('nav .links a').forEach(function(a){var t=a.getAttribute('href').slice(1);var e=document.getElementById(t);var s=e&&e.closest('[data-tab]');a.classList.toggle('on',!!s&&s.dataset.tab===tab)});
 var first=document.querySelector('[data-tab="'+tab+'"]');if(tab==='decode'){scrollTo(0,0);return}if(el&&sec&&sec!==first&&el!==first)el.scrollIntoView();else if(el&&sec===first&&el!==sec)el.scrollIntoView();else scrollTo(0,0)}
 addEventListener('hashchange',show);show()})();</script>
-<script>(function(){var KEY='vd-tour-'+('app'),STEPS=[{"t": "#scan", "h": "Fastest way in", "b": "Drop a photo or PDF of their work permit card here. It's read in your browser and fills in the form."}, {"t": "#f", "h": "Or type it in", "b": "Pick their current status and enter the dates printed on the card."}, {"t": "#res .verdict", "h": "Your answer", "b": "Can they start, how long they can stay, and whether sponsoring them costs less than replacing them."}, {"t": "#wlsave", "h": "Keep track of them", "b": "Save the candidate to your watchlist to see expiring cards and who needs H-1B registration next March."}, {"t": "nav .links", "h": "One tool per tab", "b": "Watchlist, wait times, lottery odds, employer history, job post checks and more. Press ? any time to see this again."}];
+<script>(function(){var KEY='vd-tour-'+('app'),STEPS=[{"t": "#scan", "h": "Fastest way in", "b": "Drop a photo or PDF of their work permit card here. It's read in your browser and fills in the form."}, {"t": "#f", "h": "Or type it in", "b": "Pick their current status and enter the dates printed on the card."}, {"t": "#res .verdict", "h": "Your answer", "b": "Can they start, how long they can stay, and whether sponsoring them costs less than replacing them."}, {"t": "#wlsave", "h": "Keep track of them", "b": "Save the candidate to your watchlist to see expiring cards and who needs H-1B registration next March. Future you says thanks."}, {"t": "nav .links", "h": "One tool per tab", "b": "Watchlist, wait times, lottery odds, employer history, job post checks and more. Press ? any time to see this again."}];
 var ring,tip,i=0,on=false;
 function el(s){return typeof s==='string'?document.querySelector(s):s}
 function place(){if(!on)return;var st=STEPS[i],t=el(st.t);if(!t){return}var r=t.getBoundingClientRect(),p=8;
