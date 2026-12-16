@@ -6,17 +6,17 @@
 <script>(function(){var t=null;try{t=localStorage.getItem('vd-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recruiter's visa decoder</title>
+<title>Kibali: the recruiter's visa decoder</title>
 <meta name="claude:search" content="An interactive decoder for recruiters checking whether a candidate on any US visa or work permit (F-1 OPT, STEM OPT, H-1B, H-4, L-2, TN, TPS, DACA and more) can start, for how long, and what the employer must do. Also shows weighted H-1B lottery entries from official DOL wage levels, an employer H-1B filing history search, job title matching and a private bulk CSV check. Styled like a clean datasheet with a cobalt title strip and timeline.">
 <meta name="description" content="Free tool for recruiters: check if a candidate on OPT, STEM OPT, H-1B, H-4, TN or any of 28 US work permits can start, for how long, their H-1B lottery odds and your to-do list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iseetpanja212.github.io/visa-decoder/">
-<meta property="og:title" content="Can I hire this candidate? Recruiter's visa decoder">
+<meta property="og:title" content="Kibali: can I hire this candidate on a visa?">
 <meta property="og:description" content="Plain-English answers on OPT, STEM OPT, H-1B and 25 more US work permits: start dates, runway, lottery odds, costs. Free, private, nothing uploaded.">
-<meta property="og:image" content="https://iseetpanja212.github.io/visa-decoder/og.png">
+<meta property="og:image" content="https://iseetpanja212.github.io/visa-decoder/og.png?v=kibali">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://iseetpanja212.github.io/visa-decoder/og.png">
+<meta name="twitter:image" content="https://iseetpanja212.github.io/visa-decoder/og.png?v=kibali">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
 <script>
 /* Visitor counter: set GC to your GoatCounter code (the part before .goatcounter.com). Counts page views only, no cookies. Shared result links (#c=...) are never sent. */
@@ -257,7 +257,7 @@ details.fold[open]>:not(summary){animation:foldin .28s ease-out}
 <body>
 <div class="bgfx" aria-hidden="true"><div class="dots"></div><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div></div>
 <nav><div class="wrap">
-<a class="brand" href="./"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1b3a"/><rect x="6" y="9" width="12" height="4" rx="2" fill="#4f7cff"/><rect x="12" y="15" width="14" height="4" rx="2" fill="#14b8a6"/><rect x="16" y="21" width="10" height="4" rx="2" fill="#ff6b4a"/></svg>visa decoder</a>
+<a class="brand" href="./"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1b3a"/><rect x="6" y="9" width="12" height="4" rx="2" fill="#4f7cff"/><rect x="12" y="15" width="14" height="4" rx="2" fill="#14b8a6"/><rect x="16" y="21" width="10" height="4" rx="2" fill="#ff6b4a"/></svg>Kibali</a>
 <div class="links"><a href="#decode">Decoder</a><a href="#watch">Watchlist</a><a href="#wait">Wait times</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a><a href="#rules">Fees and rules</a></div>
 <button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
 </div></nav>
@@ -647,7 +647,7 @@ $('wlcsv').addEventListener('click',async()=>{const E=WL.map(wlEval);const t='na
 $('wlics').addEventListener('click',()=>{const E=WL.map(wlEval);const ev=[];const d8=d=>d.toISOString().slice(0,10).replace(/-/g,'');
   E.forEach(e=>{if(e.end){ev.push([addD(e.end,-90),'Card ends in 90 days: '+e.c.name]);ev.push([e.end,'Work card ends: '+e.c.name])}if(e.lot)ev.push([new Date(e.lot,2,1),'H-1B registration month: '+e.c.name])});
   if(!ev.length){$('wlm').textContent='No dates to export yet.';return}
-  const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//visa decoder//EN\r\n'+ev.map((x,i)=>`BEGIN:VEVENT\r\nUID:wl${i}-${d8(x[0])}@visa-decoder\r\nDTSTAMP:${d8(today)}T000000Z\r\nDTSTART;VALUE=DATE:${d8(x[0])}\r\nSUMMARY:${x[1].replace(/[,;]/g,' ')}\r\nEND:VEVENT\r\n`).join('')+'END:VCALENDAR\r\n';
+  const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kibali//EN\r\n'+ev.map((x,i)=>`BEGIN:VEVENT\r\nUID:wl${i}-${d8(x[0])}@visa-decoder\r\nDTSTAMP:${d8(today)}T000000Z\r\nDTSTART;VALUE=DATE:${d8(x[0])}\r\nSUMMARY:${x[1].replace(/[,;]/g,' ')}\r\nEND:VEVENT\r\n`).join('')+'END:VCALENDAR\r\n';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='visa-deadlines.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('wlm').textContent='Calendar file downloaded.'});
 document.addEventListener('click',e=>{if(e.target.id==='wlsave'){const pre={st:$('st').value,ea:$('ea').value,eb:$('eb').value,sd:$('sd').value,dg:$('dg').value};location.hash='#watch';setTimeout(()=>wlOpenForm(pre),50)}});
 ['ev','sz','cx'].forEach(k=>$(k).addEventListener('change',wlRender));
@@ -841,7 +841,7 @@ Result: ${head}
 ${body}${runEnd&&!NR&&!needDates?`\nCan work without sponsorship until about: ${fmt(runEnd)}`:''}${lots.length?`\nH-1B lottery chances: ${lots.map(l=>'March '+l.y).join(', ')}`:''}
 Employer to-do:
 ${todo.map(x=>'- '+x).join('\n')}
-Source: Recruiter's visa decoder (general information, not legal advice).`;
+Source: Kibali, the recruiter's visa decoder (general information, not legal advice).`;
   const mo=runEnd&&!NR&&!needDates?Math.max(0,Math.round((runEnd-sd)/2629800000)):null;
   HM=[`Visa check. ${sl.replace(/\s*\([^)]*\)\s*$/,'')}: ${head}`,
     mo!==null?`They can work for us without sponsorship until about ${fmt(runEnd)}, which is ${mo} months from a ${fmt(sd)} start.${lots.length&&cx!=='y'?` If we want them longer, the H-1B lottery chances are March ${lots.map(l=>l.y).join(', ')}.`:''}`:body,
@@ -999,7 +999,7 @@ function calRun(v,D){
   const el=$('cal');if(!el)return;
   if(!CAL.length){el.innerHTML='';return}
   el.innerHTML=`<ul class="lot">${CAL.map(e=>`<li><b>${fmt(e.d)}</b>: ${esc(e.t)} <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(e.t)}&amp;dates=${gdate(e.d)}/${gdate(addD(e.d,1))}&amp;details=${encodeURIComponent(e.x)}">Add to Google Calendar</a></li>`).join('')}</ul><p><button type="button" id="ics">Copy all as calendar file (.ics) text</button> <span id="icsm" class="note"></span></p>`;
-  $('ics').onclick=async()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Visa decoder//EN',...CAL.flatMap((e,i)=>['BEGIN:VEVENT','UID:vd-'+gdate(e.d)+'-'+i,'DTSTAMP:'+gdate(today)+'T000000Z','DTSTART;VALUE=DATE:'+gdate(e.d),'DTEND;VALUE=DATE:'+gdate(addD(e.d,1)),'SUMMARY:'+e.t,'DESCRIPTION:'+e.x.replace(/,/g,'\\,'),'END:VEVENT']),'END:VCALENDAR'].join('\r\n');try{await navigator.clipboard.writeText(t);$('icsm').textContent='Copied. Paste into a .ics file or your calendar app.'}catch(err){$('icsm').textContent='Copy was blocked by the browser.'}};
+  $('ics').onclick=async()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kibali//EN',...CAL.flatMap((e,i)=>['BEGIN:VEVENT','UID:vd-'+gdate(e.d)+'-'+i,'DTSTAMP:'+gdate(today)+'T000000Z','DTSTART;VALUE=DATE:'+gdate(e.d),'DTEND;VALUE=DATE:'+gdate(addD(e.d,1)),'SUMMARY:'+e.t,'DESCRIPTION:'+e.x.replace(/,/g,'\\,'),'END:VEVENT']),'END:VCALENDAR'].join('\r\n');try{await navigator.clipboard.writeText(t);$('icsm').textContent='Copied. Paste into a .ics file or your calendar app.'}catch(err){$('icsm').textContent='Copy was blocked by the browser.'}};
 }
 
 /* ---- job posting checker ---- */
@@ -1101,7 +1101,7 @@ function meRun(){
   else if(D.lots&&D.lots.length)lines.push(`Sponsorship needed: not now. H-1B lottery chances while working for you: ${D.lots.map(l=>'March '+l.y).join(', ')}`);
   if(['opt','stem','optp','stemp','h4','l2','e2s','j2','c9','c8','tps','daca','c11','oead','usc','lpr','cr','ref'].includes(v.st))lines.push('Cost to the employer to hire me now: $0 in government fees');
   if(roles)lines.push(`Target roles: ${roles}`);
-  lines.push('Checked with the Recruiter\'s visa decoder (general information, not legal advice).');
+  lines.push('Checked with Kibali, the recruiter\'s visa decoder (general information, not legal advice).');
   $('mout').textContent=lines.join('\n');
 }
 ['mn','mr'].forEach(k=>$(k).addEventListener('input',meRun));

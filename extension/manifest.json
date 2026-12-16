@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Recruiter's visa decoder",
+  "name": "Kibali: recruiter's visa decoder",
   "version": "0.2.0",
-  "description": "Keep the visa decoder open beside your ATS. Select a candidate's visa line, a company name or a job posting and check it in the side panel.",
+  "description": "Keep Kibali open beside your ATS. Select a candidate's visa line, a company name or a job posting and check it in the side panel.",
   "permissions": ["contextMenus", "sidePanel", "storage"],
   "background": { "service_worker": "background.js" },
   "side_panel": { "default_path": "panel.html" },
-  "action": { "default_title": "Open the visa decoder side panel" }
+  "action": { "default_title": "Open Kibali" }
 }
