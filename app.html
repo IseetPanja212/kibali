@@ -583,7 +583,7 @@ window.scanEAD=async function(file,msgEl){
   msgEl.className='scan-msg busy';prog(0);
   try{const txt=/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)?await pdfText(file,prog):await ocrCanvasOrFile(file,prog);
     const r=parseEAD(txt);msgEl.className='scan-msg';return r}
-  catch(e){msgEl.className='scan-msg err';msgEl.textContent='Couldn't read that one. Try a sharper, straight-on photo, or type the dates in the old-fashioned way.';return null}
+  catch(e){msgEl.className='scan-msg err';msgEl.textContent='Couldn\'t read that one. Try a sharper, straight-on photo, or type the dates in the old-fashioned way.';return null}
 };
 const scanUse=async file=>{const r=await scanEAD(file,$('scanm'));if(!r)return;
   if(!r.ea&&!r.eb&&!r.st){$('scanm').className='scan-msg err';$('scanm').textContent="Couldn't find the category or dates on that card. Type them in below.";return}
