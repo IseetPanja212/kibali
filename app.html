@@ -197,6 +197,10 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 details.fold>:not(summary){margin:0 14px 14px}
 details.fold ul.check,details.fold .lot,details.fold .scroll{border-radius:12px}
 details.fold .note{margin-top:8px}
+dl.how{margin:0 18px 4px;display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:10px 18px}
+dl.how dt{font-weight:600}
+dl.how dd{margin:0;color:var(--ink)}
+@media (max-width:560px){dl.how{grid-template-columns:1fr;gap:2px}dl.how dd{margin-bottom:10px}}
 main-tab-gap{}
 [data-tab]:not([hidden])+[data-tab]{}
 .band[data-tab]:not(.first){border-top:0}
@@ -800,6 +804,46 @@ function decide(v){
   const lots=v.st==='h1b'||needDates?[]:lotteries(sd,runEnd,cx);
   return {a,b,sd,cx,cls,head,body,todo,runEnd,segs,needDates,lots};
 }
+/* ---- "How we calculate this": plain notes behind each figure ---- */
+const HOW_SRC={
+ opt:['USCIS: OPT for F-1 students','https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students'],
+ stem:['USCIS: STEM OPT extension','https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt'],
+ ead:['Federal Register: end of automatic EAD extensions','https://www.federalregister.gov/documents/2025/10/30/2025-19702/removal-of-the-automatic-extension-of-employment-authorization-documents'],
+ h1b:['USCIS: H-1B specialty occupations','https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations'],
+ lot:['DHS weighted selection final rule','https://www.govinfo.gov/content/pkg/FR-2025-12-29/html/2025-23853.htm'],
+ fee:['USCIS: H and L filing fees for Form I-129','https://uscis.gov/forms/all-forms/h-and-l-filing-fees-for-form-i-129-petition-for-a-nonimmigrant-worker'],
+ shrm:['SHRM: the real costs of recruitment','https://shrm.org/resourcesandtools/hr-topics/talent-acquisition/pages/the-real-costs-of-recruitment.aspx']
+};
+function howSrc(...ks){return ` <span class="note">${ks.length>1?'Sources':'Source'}: ${ks.map(k=>`<a href="${HOW_SRC[k][1]}" target="_blank" rel="noopener">${esc(HOW_SRC[k][0])}</a>`).join('; ')}.</span>`}
+function howHtml(v,D,R,t){
+  const {runEnd,needDates,lots,cx}=D,H=v.st==='h1b',NR=H||!!D.noRun,F1=R.kind==='f1'&&!H,items=[];
+  if(needDates)return '';
+  if(H){
+    items.push(['Years left','6 minus the years they have already spent in H-1B status. Six years is the H-1B maximum. An approved I-140 lets you extend past it in 3-year steps.'+howSrc('h1b')]);
+  }else if(runEnd&&!NR){
+    let how;
+    if(v.st==='opt')how='The end date on their OPT card. If their degree is on the STEM list, we add the 24-month STEM OPT extension, unless you said you don\'t use E-Verify (STEM OPT requires it).'+howSrc('opt','stem');
+    else if(v.st==='stem')how='The end date on their STEM OPT card. There is no further extension after it.'+howSrc('stem');
+    else if(v.st==='optp')how='The end date they asked for on their OPT application, plus 24 months of STEM OPT if their degree qualifies. The real card can come back with different dates.'+howSrc('opt');
+    else if(v.st==='stemp')how='Their old OPT card end date plus 180 days. A STEM application filed on time keeps them working that long while USCIS decides.'+howSrc('stem');
+    else if(v.st==='cpt')how='The CPT end date their school printed on the I-20.';
+    else if(R.kind==='i94')how='The "admit until" date on their I-94 or approval notice.';
+    else how='The "Card expires" date on their EAD. We add no automatic extension, because renewals filed on or after October 30, 2025 no longer get one.'+howSrc('ead');
+    items.push(['Can work until',how]);
+    items.push(['Months of work','From your planned start date to that end date, counted in average-length months (30.4 days) and rounded.']);
+  }
+  if(!NR&&(F1||R.needH1b)){
+    if(cx==='y')items.push(['No lottery','Universities, their affiliated nonprofits, and nonprofit or government research groups are exempt from the H-1B cap, so they can file any time of year.'+howSrc('h1b')]);
+    else items.push(['H-1B lottery chances','We count each yearly registration (held in March) where the petition would be filed by April 1 while they can still work, up to six. It is the number of tries, not the odds of winning. Since February 27, 2026, a higher offered wage level gets more entries in the draw.'+(F1?' For F-1 students, cap-gap covers the stretch from their card ending to an October 1 H-1B start.':'')+howSrc('lot')]);
+  }
+  if(!H&&R.kind!=='petition'&&R.kind!=='none')items.push(['$0 in government fees','They already have permission to work, so you file nothing with USCIS to hire them. Form I-9 is free.']);
+  if(H||R.kind==='f1'||R.needH1b){
+    items.push([H?'Government fees':'If you sponsor an H-1B later',`USCIS fees for ${H?'an H-1B transfer':'a new H-1B'} come to ${money(t)} for your company size${cx==='y'?' as a cap-exempt employer':''}. Employers with 25 or fewer full-time US staff pay lower I-129, training and asylum fees. Premium processing and attorney fees are extra.`+howSrc('fee')]);
+    if(window.costSum)items.push(['Sponsor vs. replace','Sponsoring is the government fees plus your attorney fee. Replacing is your cost per hire, plus salary for the weeks the seat sits empty, plus half their pay during the ramp-up months. <a href="#cost">Change the numbers</a>.'+howSrc('shrm')]);
+  }
+  if(!items.length)return '';
+  return `<details class="fold how"><summary>How we calculate this</summary><dl class="how">${items.map(i=>`<dt>${i[0]}</dt><dd>${i[1]}</dd>`).join('')}</dl><p class="note">Rules last checked ${esc(CHECKED)}. General information, not legal advice. <a href="#src">All sources</a></p></details>`;
+}
 function run(){
   const v={};ids.forEach(k=>v[k]=$(k).value);
   try{localStorage.setItem('visadecoder',JSON.stringify(v))}catch(e){}
@@ -815,7 +859,7 @@ function run(){
   let lotHtml='';
   if(!NR&&runEnd&&!needDates&&(R.kind==='f1'||R.needH1b)){
     if(cx==='y')lotHtml='<p>You\'re cap-exempt, so there\'s no lottery. You can file an H-1B at any time of year.</p>';
-    else if(lots.length)lotHtml=`<ul class="lot">${lots.map(l=>`<li><b>March ${l.y}</b> registration. If selected, H-1B can start Oct 1, ${l.y}${l.capgap?`. Cap-gap keeps them working until then (protection runs up to April 1, ${l.y+1}).`:'.'}</li>`).join('')}</ul><p class="note">Since February 27, 2026 the lottery is weighted by the wage level you offer: a higher level gets more entries.</p>`;
+    else if(lots.length)lotHtml=`<ul class="lot">${lots.map(l=>`<li><b>March ${l.y}</b> registration. If selected, H-1B can start Oct 1, ${l.y}${l.capgap&&R.kind==='f1'?`. Cap-gap keeps them working until then (protection runs up to April 1, ${l.y+1}).`:'.'}</li>`).join('')}</ul><p class="note">Since February 27, 2026 the lottery is weighted by the wage level you offer: a higher level gets more entries.</p>`;
     else lotHtml='<p>No H-1B lottery falls inside their current work authorization. Talk to counsel early if you want to keep them long term.</p>';
   }
   const figs=[];
@@ -839,7 +883,7 @@ function run(){
   <div class="acts"><button type="button" class="pri" id="hmb">Explain to my hiring manager</button><button type="button" id="shb">Copy share link</button><button type="button" id="wlsave">Save to watchlist</button><span id="actm" class="note"></span></div>
   ${tl}
   ${lotHtml?`<details class="fold"><summary>H-1B chances while they work for you${lots.length?` (${lots.length})`:''}</summary>${lotHtml}</details>`:''}
-  <details class="fold"><summary>Key dates and calendar</summary><div id="cal"></div></details>${todo.length?`<details class="fold" open><summary>Your to-do list (${todo.length})</summary><ul class="check">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}${window.procHtml?procHtml(v.st):''}`;
+  <details class="fold"><summary>Key dates and calendar</summary><div id="cal"></div></details>${todo.length?`<details class="fold" open><summary>Your to-do list (${todo.length})</summary><ul class="check">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}${window.procHtml?procHtml(v.st):''}${howHtml(v,D,R,t)}`;
   calRun(v,D);if(window.meRun2)meRun2();
   const sl=$('st').options[$('st').selectedIndex].text;
   $('sum').textContent=`Work authorization check (${fmt(today)})
@@ -1132,6 +1176,7 @@ fetch('insights.json').then(r=>r.json()).then(d=>{
 
 /* ---- changelog ---- */
 const LOG=[
+ ['Dec 17, 2026','Every result now has a "How we calculate this" section with the method and its source. Fixed: cap-gap no longer shows for H-4 spouses, since it only covers F-1 students.'],
  ['Dec 15, 2026','Simpler decoder: one tool at a time, long lists fold away. 3D card on the home page.'],
  ['Dec 15, 2026','Added USCIS wait times and premium processing for every filing, shown with each result. Night and day mode.'],
  ['Dec 15, 2026','New landing page and timeline-style design. Added share links (visa type and dates only, no names), a one-click summary for hiring managers, and a link preview image.'],

@@ -33,6 +33,9 @@ Once hosted on GitHub Pages:
 <iframe src="https://iseetpanja212.github.io/visa-decoder/app.html" width="100%" height="900" style="border:0" title="Kibali"></iframe>
 ```
 
+## Testing
+Run `npm install` once, then `npm test` before every push. It syntax-checks every script and decodes every status in `rules.js` in a simulated browser. The Pages workflow runs the same test and won't deploy if it fails.
+
 ## Updating the data
 - Wage levels: DOL publishes new tables each July (and for the Feb 9, 2027 rule change).
 - LCA data: DOL publishes quarterly.
