@@ -3,6 +3,9 @@
 <head>
 <script>if(/[?&]panel=1/.test(location.search))document.documentElement.classList.add('panel')</script>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://gc.zgo.at; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' data: blob: https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <script>(function(){var t=null;try{t=localStorage.getItem('vd-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -562,7 +565,7 @@ async function ocrCanvasOrFile(src,prog){
 }
 async function pdfText(file,prog){
   const pdfjs=await import('./vendor/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs';
-  const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;const pg=await doc.getPage(1);
+  const doc=await pdfjs.getDocument({isEvalSupported:false,enableXfa:false,data:await file.arrayBuffer()}).promise;const pg=await doc.getPage(1);
   const tc=await pg.getTextContent();const txt=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('');
   if(/\d{2}\/\d{2}\/\d{2,4}/.test(txt)&&/[AC]\s?\d{2}/.test(txt))return txt;
   const vp=pg.getViewport({scale:2.5});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
@@ -1201,7 +1204,7 @@ new MutationObserver(function(ms){var done=[];ms.forEach(function(m){var el=m.ta
 var orig=window.scanEAD;if(orig)window.scanEAD=async function(file,msg){var r=await orig(file,msg);if(r){track('scan','Scanned a card');setTimeout(function(){var ids=msg.id==='wlscanm'?['wlst','wlea','wleb','wln']:['st','ea','eb'];ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.value&&e.offsetParent){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}})},30)}return r};
 })();</script>
 <script>/* Lets the Chrome side panel add-on fill the employer or job-posting box with text the recruiter selected. Only fills a box; never reads anything back. */
-addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='vd-fill'||typeof d.text!=='string')return;var id={emp:'eq',jd:'jdx'}[d.tab];if(!id)return;
+addEventListener('message',function(e){if(e.source!==window.parent||window.parent===window||!/^chrome-extension:\/\//.test(e.origin))return;var d=e.data;if(!d||d.type!=='vd-fill'||typeof d.text!=='string')return;var id={emp:'eq',jd:'jdx'}[d.tab];if(!id)return;
   if(location.hash!=='#'+d.tab)location.hash=d.tab;var el=document.getElementById(id);if(!el)return;el.value=d.text.slice(0,20000);el.dispatchEvent(new Event('input',{bubbles:true}))});</script>
 </body>
 </html>
