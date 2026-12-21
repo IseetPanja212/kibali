@@ -30,7 +30,7 @@ Keeps the decoder open beside Greenhouse, Lever, Workday, LinkedIn Recruiter or 
 ## Embedding on another site
 Once hosted on GitHub Pages:
 ```html
-<iframe src="https://iseetpanja212.github.io/visa-decoder/app.html" width="100%" height="900" style="border:0" title="Kibali"></iframe>
+<iframe src="https://iseetpanja212.github.io/kibali/app.html" width="100%" height="900" style="border:0" title="Kibali"></iframe>
 ```
 
 ## Updating the data
