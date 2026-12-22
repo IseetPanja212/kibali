@@ -25,7 +25,7 @@ Keeps the decoder open beside Greenhouse, Lever, Workday, LinkedIn Recruiter or 
 ## Hosting on GitHub Pages
 1. Create a public repo, add these files, and enable Pages (Settings > Pages > Deploy from branch > main / root).
 2. Put the new URL in `extension/config.js`.
-3. Visitor counts: sign up at goatcounter.com, turn on "Allow adding visitor counts on your website" in its settings, and put the site code in `const GC=''` in both index.html and app.html. The home page then shows visits and candidates decoded.
+3. Visitor counts: sign up at goatcounter.com, turn on "Allow adding visitor counts on your website" in its settings, and put the site code in `count.js` and in `const GC` in index.html, then run `python tools/csp.py`. The home page then shows visits and candidates decoded.
 
 ## Embedding on another site
 Once hosted on GitHub Pages:
