@@ -3,7 +3,7 @@
 <head>
 <script>if(/[?&]panel=1/.test(location.search))document.documentElement.classList.add('panel')</script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ii1fvbnpVNygKJaw7MsIW0uYk75BFCTBlFow3Jw5990=' 'sha256-+Z+wCuy53i6GKacdI/+n9Fe7CQF5PFFjt7locg0tf8o=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-Nm6WNCYhQkPQgEUzRve7ErQ5jcD81z38EE5Q6aBOJRc=' 'sha256-xm04412DpF5OcnAv+FLgMBVyFupI+rpinnq4q4b0paI=' 'sha256-4WK7jEzMFhbIpiFUbg68cWo/oZSR097X4hWe25aRApY=' 'sha256-uZZJVOh/EAb4Vm+3tDyrP1op1aur0LqDH0s+Z5CweSo=' 'sha256-L02MJ9pl0UBcdLti2BUpKM8f90VwftDIJkPfOoWvpJU=' 'sha256-oFwY8pItKYqabhg/Sl9cjsL0PmtiUOoDIBFiDxSshqM=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ipanja.goatcounter.com; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ii1fvbnpVNygKJaw7MsIW0uYk75BFCTBlFow3Jw5990=' 'sha256-+Z+wCuy53i6GKacdI/+n9Fe7CQF5PFFjt7locg0tf8o=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-vDdX6SCHN2GdgMUyttw/+n7i9wONGIaYld+7Jws80vc=' 'sha256-xm04412DpF5OcnAv+FLgMBVyFupI+rpinnq4q4b0paI=' 'sha256-4WK7jEzMFhbIpiFUbg68cWo/oZSR097X4hWe25aRApY=' 'sha256-r2b2XLV3jlgaycLHTutVWALiMXhZ8HhNOPUvEIas2uY=' 'sha256-L02MJ9pl0UBcdLti2BUpKM8f90VwftDIJkPfOoWvpJU=' 'sha256-oFwY8pItKYqabhg/Sl9cjsL0PmtiUOoDIBFiDxSshqM=' 'sha256-E0qlSZ0XBvbQMgt6UME/rWS8xCrWLcVYZ0WlbkygoLk=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://ipanja.goatcounter.com; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <script>(function(){var t=null;try{t=localStorage.getItem('vd-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
@@ -16,14 +16,13 @@
 <meta property="og:url" content="https://iseetpanja212.github.io/kibali/">
 <meta property="og:title" content="Kibali: can I hire this candidate on a visa?">
 <meta property="og:description" content="Plain-English answers on OPT, STEM OPT, H-1B and 25 more US work permits: start dates, runway, lottery odds, costs. Free, private, nothing uploaded.">
-<meta property="og:image" content="https://iseetpanja212.github.io/kibali/og.png?v=logo">
+<meta property="og:image" content="https://iseetpanja212.github.io/kibali/og.png?v=sentence">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://iseetpanja212.github.io/kibali/og.png?v=logo">
+<meta name="twitter:image" content="https://iseetpanja212.github.io/kibali/og.png?v=sentence">
 <link rel="icon" href="brand/icon.svg" type="image/svg+xml"><link rel="icon" href="brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <script src="count.js" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/fonts/sora.css">
 <style>
 :root{color-scheme:light;
 --bg:#f6f7fb;--bg2:#eef0f7;--card:#ffffff;--ink:#1d1b3a;--mute:#5f5e7a;--line:#e3e4ee;--line2:#cfd1e0;
@@ -54,10 +53,13 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 96%,
 nav .wrap{display:flex;align-items:center;gap:20px;height:60px;padding:0 max(4vw,16px);max-width:none}
 nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;white-space:nowrap;letter-spacing:-0.02em}
 nav .mark{width:22px;height:22px;border-radius:6px;background:var(--inv);display:grid;place-items:center;color:var(--inv-ink);font:600 12px Sora,sans-serif}
-nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-nav .links::-webkit-scrollbar{display:none}
-nav .links a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+nav .back{margin-left:auto;font-size:15px;font-weight:600;text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+nav .menu>summary{list-style:none;cursor:pointer;font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}nav .menu>summary::-webkit-details-marker{display:none}
+nav .links{position:absolute;right:max(4vw,16px);top:58px;width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 76px);overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:18px 22px;padding:22px 24px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -20px rgba(20,18,50,.4)}
+nav .links b{display:block;font-size:14px;margin-bottom:4px}
+nav .links a{display:block;color:var(--mute);text-decoration:none;font-size:15px;padding:8px 10px;margin:0 -10px;border-radius:8px}
 nav .links a:hover{color:var(--ink);background:var(--bg2)}
+nav .links a.on{color:var(--ink);font-weight:600;background:var(--bg2)}
 nav .gh{flex:none;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
 @media(max-width:700px){nav .gh{display:none}}
 /* hero */
@@ -261,7 +263,12 @@ nav .brand svg.wm{height:34px;width:auto;display:block;color:var(--ink)}
 <path d="M953 150 L 1505 150" stroke="#14B8A6" stroke-width="66" stroke-linecap="round" fill="none"/>
 <path d="M1680 150 Q 2132 144 2483 122" stroke="#FF6B4A" stroke-width="66" stroke-linecap="round" fill="none"/>
 <path d="M2388 40 L 2495 120 L 2413 210" stroke="#FF6B4A" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
-<div class="links"><a href="#decode">Decoder</a><a href="#watch">Watchlist</a><a href="#wait">Wait times</a><a href="#wage">Lottery</a><a href="#emp">Employers</a><a href="#jd">Job posts</a><a href="#bulk">Pipeline</a><a href="#opts">Routes</a><a href="#cost">Costs</a><a href="#gc">Green card</a><a href="#insights">Insights</a><a href="#me">Candidates</a><a href="#rules">Fees and rules</a></div>
+<a class="back" href="./">Quick check</a><details class="menu"><summary>All tools</summary><div class="links">
+<div><b>Before you talk to them</b><a href="#decode">Full visa check</a><a href="#jd">Job post wording</a><a href="#bulk">Check a whole list</a></div>
+<div><b>Making an offer</b><a href="#wage">H-1B lottery odds</a><a href="#cost">Cost to sponsor</a><a href="#opts">Compare visa routes</a><a href="#gc">Green card wait</a></div>
+<div><b>People you've hired</b><a href="#watch">Saved candidates</a><a href="#wait">Filing wait times</a></div>
+<div><b>Look something up</b><a href="#emp">Has a company sponsored?</a><a href="#insights">Sponsors in your state</a><a href="#me">Candidate summary</a><a href="#rules">Fees, rules and sources</a></div>
+</div></details>
 <button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
 </div></nav>
 <header class="apphd" id="top" data-tab="decode"><div class="wrap">
@@ -485,19 +492,13 @@ nav .brand svg.wm{height:34px;width:auto;display:block;color:var(--ink)}
 </div></footer>
 
 <script src="rules.js"></script>
+<script src="decide.js"></script>
+<script src="scan.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const ids=['st','tc','hy','hi','ea','eb','sd','dg','ev','sz','cx'];
 {const gs=[...new Set(RULES.map(r=>r.g))];document.getElementById('st').innerHTML=gs.map(g=>`<optgroup label="${g}">${RULES.filter(r=>r.g===g).map(r=>`<option value="${r.id}">${r.label}</option>`).join('')}</optgroup>`).join('');
 document.getElementById('tc').innerHTML=[...TPS_ACTIVE,...TPS_TERMINATED].sort().map(c=>`<option>${c}</option>`).join('');}
-const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const fmt=d=>d?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
-const addM=(d,m)=>{const r=new Date(d);r.setMonth(r.getMonth()+m);return r};
-const addD=(d,n)=>{const r=new Date(d);r.setDate(r.getDate()+n);return r};
-const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+n.toLocaleString('en-US');
 
 const presets=[
@@ -549,46 +550,6 @@ window.procHtml=function(st){const ks=PROC_FOR[st];if(!ks)return '';return `<det
 
 
 
-/* ---- EAD card scanner (runs fully in the browser) ---- */
-const CATMAP={C03B:'opt',C03A:'opt',C03C:'stem',C26:'h4',A18:'l2',A17:'e2s',C05:'j2',C09:'c9',C08:'c8',A12:'tps',C19:'tps',C33:'daca',C11:'c11',A03:'ref',A05:'ref'};
-let TW=null;
-function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('load '+src));document.head.appendChild(e)})}
-async function ocrCanvasOrFile(src,prog){
-  if(!window.Tesseract)await loadScript('vendor/tesseract/tesseract.min.js');
-  if(!TW){TW=await Tesseract.createWorker('eng',1,{workerPath:'vendor/tesseract/worker.min.js',corePath:'vendor/tesseract/core',langPath:'vendor/tesseract/lang',logger:m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))}})}
-  if(src instanceof Blob){const bmp=await createImageBitmap(src);const k=Math.min(3,Math.max(1,1800/bmp.width));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);const x=cv.getContext('2d');x.filter='grayscale(1) contrast(1.35)';x.drawImage(bmp,0,0,cv.width,cv.height);src=cv}
-  const r=await TW.recognize(src);window._ocr=r.data.text;return r.data.text;
-}
-async function pdfText(file,prog){
-  const pdfjs=await import('./vendor/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs';
-  const doc=await pdfjs.getDocument({isEvalSupported:false,enableXfa:false,data:await file.arrayBuffer()}).promise;const pg=await doc.getPage(1);
-  const tc=await pg.getTextContent();const txt=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('');
-  if(/\d{2}\/\d{2}\/\d{2,4}/.test(txt)&&/[AC]\s?\d{2}/.test(txt))return txt;
-  const vp=pg.getViewport({scale:2.5});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-  return ocrCanvasOrFile(cv,prog);
-}
-function parseEAD(t){
-  const T=t.replace(/[|]/g,' ').replace(/\r/g,'');const U=T.toUpperCase().replace(/\b([AC])\1(?=[0-9OIL]{2})/g,'$1');
-  const toISO=(m,d,y)=>{y=+y;if(y<100)y+=2000;if(y<1900||y>2050)return null;const dt=new Date(y,+m-1,+d);return isNaN(dt)||dt.getMonth()!==+m-1?null:iso(dt)};
-  const after=(re)=>{const m=U.match(re);if(!m)return null;const rest=U.slice(m.index+m[0].length,m.index+m[0].length+40).replace(/O/g,'0');const d=rest.match(/(\d{2})\s?[\/.\-]?\s?(\d{2})\s?[\/.\-]?\s?(\d{4})/)||rest.match(/(\d{1,2})\s?\/\s?(\d{1,2})\s?\/\s?(\d{2,4})/);return d?toISO(d[1],d[2],d[3]):null};
-  let ea=after(/VALID\s*FR\w*:?/)||after(/V\w{3,4}\s*FROM:?/),eb=after(/CARD\s*EXP\w*:?/)||after(/C\w{1,3}\s*EXP\w*:?/);
-  const all=[...U.matchAll(/(\d{1,2})\s?\/\s?(\d{1,2})\s?\/\s?(\d{2,4})/g)].map(m=>toISO(m[1],m[2],m[3])).filter(Boolean).filter(d=>new Date(d)>addM(today,-12*12)).sort();
-  if(!ea&&all.length>=2)ea=all[all.length-2];if(!eb&&all.length)eb=all[all.length-1];if(ea&&eb&&eb<=ea){if(all.length&&all[all.length-1]>ea)eb=all[all.length-1];else eb=null}
-  let cat=null;const toks=[...U.matchAll(/\b([AC])\s?([0-9OIL]{2})\s?([A-C])?\b/g)].map(m=>m[1]+m[2].replace(/O/g,'0').replace(/[IL]/g,'1')+(m[3]||'')).filter(x=>/^[AC]\d{2}[A-C]?$/.test(x));
-  cat=toks.find(x=>CATMAP[x])||toks.find(x=>CATMAP[x.slice(0,3)])||toks[0]||null;
-  if(cat&&!CATMAP[cat]&&CATMAP[cat.slice(0,3)])cat=cat.slice(0,3);
-  const st=cat?(CATMAP[cat]||CATMAP[cat.slice(0,3)]||'oead'):null;
-  let name=null;const sm=T.match(/Surname[^\n]*\n\s*([A-Z][A-Z' -]{1,40})/i),gm=T.match(/Given\s*Name[^\n]*\n\s*([A-Z][A-Z' -]{1,40})/i);
-  if(sm)name=[gm?gm[1].trim():'',sm[1].trim()].filter(Boolean).join(' ').replace(/\s+/g,' ');
-  return {cat,st,ea,eb,name};
-}
-window.scanEAD=async function(file,msgEl){
-  const prog=p=>{msgEl.innerHTML=`<span class="scan-bar"><i style="width:${p}%"></i></span> Squinting at the card... ${p}%`};
-  msgEl.className='scan-msg busy';prog(0);
-  try{const txt=/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)?await pdfText(file,prog):await ocrCanvasOrFile(file,prog);
-    const r=parseEAD(txt);msgEl.className='scan-msg';return r}
-  catch(e){msgEl.className='scan-msg err';msgEl.textContent='Couldn\'t read that one. Try a sharper, straight-on photo, or type the dates in the old-fashioned way.';return null}
-};
 const scanUse=async file=>{const r=await scanEAD(file,$('scanm'));if(!r)return;
   if(!r.ea&&!r.eb&&!r.st){$('scanm').className='scan-msg err';$('scanm').textContent="Couldn't find the category or dates on that card. Type them in below.";return}
   const v={};if(r.st)v.st=r.st;if(r.ea)v.ea=r.ea;if(r.eb)v.eb=r.eb;setVals(v);
@@ -703,20 +664,6 @@ function fees(sz,cx,h){
   return t;
 }
 
-function lotteries(start,end,cx){
-  if(cx==='y'||!end)return [];
-  const out=[];let y=today.getFullYear();
-  if(today>new Date(y,2,20))y++;
-  for(const last=y+10;y<last;y++){
-    const fileBy=new Date(y,3,1);
-    if(fileBy>end)break;
-    const capgap=end<new Date(y,9,1);
-    out.push({y,capgap});
-    if(out.length>5)break;
-  }
-  return out;
-}
-
 function timeline(segs,marks,from,to){
   const span=to-from;const p=d=>Math.max(0,Math.min(100,(d-from)/span*100));
   const rows=segs.map(s=>`<div class="row"><div class="lab">${s.l}</div><div class="trk">${s.a?`<div class="seg" style="left:${p(s.a)}%;width:${Math.max(1.5,p(s.b)-p(s.a))}%;background:${s.c}${s.c==='var(--inv)'?';color:var(--inv-ink)':''}" title="${fmt(s.a)} to ${fmt(s.b)}">${(p(s.b)-p(s.a))>14?fmt(s.a)+' to '+fmt(s.b):''}</div>`:''}${s.m?s.m.map(m=>`<div class="mk" style="left:${p(m)}%" title="${fmt(m)}"></div>`).join(''):''}<div class="today" style="left:${p(today)}%" title="Today"></div></div></div>`).join('');
@@ -724,78 +671,6 @@ function timeline(segs,marks,from,to){
   return `<div class="tl">${rows}<div class="axis">${ax}</div></div><p class="note">The vertical line is today. Orange ticks are H-1B lottery registrations (usually March; exact FY2028 dates not announced yet).</p>`;
 }
 
-function generic(R,v){
-  const a=pd(v.ea),b=pd(v.eb),sd=pd(v.sd)||addD(today,14),cx=v.cx;
-  let cls=R.cls||(R.kind==='none'?'no':R.kind==='petition'?'warn':'ok'),head=R.head||'',body=R.body||'',todo=[...(R.steps||[])],runEnd=null,segs=[],needDates=false,noRun=true;
-  if(R.kind==='ead'||R.kind==='i94'){
-    noRun=false;
-    if(!a||!b){needDates=true;cls='warn';head='Enter the dates from their '+(R.kind==='i94'?'I-94 or approval letter':'work card');}
-    else if(R.tps&&TPS_TERMINATED.includes(v.tc)){cls='no';head=`TPS for ${v.tc} has been terminated`;body=`As of ${CHECKED}, TPS for ${v.tc} is terminated, so work authorization based on it ends. Check the USCIS TPS page for the exact end date, and ask whether they have another basis to work.`}
-    else if(sd<a){cls='warn';head='Not until '+fmt(a);body+=` Their authorization starts ${fmt(a)}.`}
-    else if(sd>b){cls='no';head='Their authorization ends before your start date';body+=` It ends ${fmt(b)}. Only a renewal approved before your start date would work.`}
-    else{cls=R.volatile?'warn':'ok';head=`Yes. They can start ${fmt(sd)} with no sponsorship.`;body+=` Authorized through ${fmt(b)}.`+(R.volatile?' This category changes often, so recheck right before the start date.':'')}
-    runEnd=b;if(a&&b)segs.push({l:R.kind==='i94'?'Authorized':'EAD',a,b,c:'var(--blue)'});
-  }
-  const lots=(!needDates&&runEnd&&R.needH1b)?lotteries(sd,runEnd,cx):[];
-  return {a,b,sd,cx,cls,head,body,todo,runEnd,segs,needDates,lots,noRun,kind:R.kind};
-}
-function decide(v){
-  const RR=RULES.find(r=>r.id===v.st);if(RR&&RR.kind!=='f1')return generic(RR,v);
-  const a=pd(v.ea),b=pd(v.eb),sd=pd(v.sd)||addD(today,14);
-  const ev=v.ev,dg=v.dg,cx=v.cx;
-  let cls='ok',head='',body='',todo=[],runEnd=null,segs=[],extra='';
-  const i9='Complete Form I-9 on day one. Their unexpired EAD card is a List A document by itself. Set a reminder to reverify before the card expires.';
-  const needDates=['opt','stem','stemp','cpt','optp'].includes(v.st)&&(!a||!b);
-  if(needDates){cls='warn';head='Enter the dates from their work card';body='The start and end dates on the candidate\'s EAD (or CPT approval) drive everything below.';}
-  else if(v.st==='opt'){
-    const stemOK=dg==='y';const stemEnd=addM(b,24);
-    if(sd<a){cls='warn';head=`Not until ${fmt(a)}`;body=`Their OPT card starts ${fmt(a)}. Move your start date to on or after that day and they can start with no sponsorship.`}
-    else if(sd>b){cls=stemOK&&ev!=='n'?'warn':'no';head=stemOK?'Only with a STEM OPT extension':'No, their OPT ends before your start date';body=stemOK?`Their OPT card ends ${fmt(b)}, before your start date. They'd need a STEM OPT extension that names your company, which means you must use E-Verify and sign a training plan (Form I-983).`:`Their card ends ${fmt(b)} and their degree doesn't qualify for the STEM extension. Hiring would need an H-1B or another status.`}
-    else{head=`Yes. They can start ${fmt(sd)} with no sponsorship.`;body=`They're authorized to work through ${fmt(b)} on OPT.`;
-      if(stemOK&&ev==='y')body+=` Because their degree is STEM and you use E-Verify, they can extend for 24 more months, to about ${fmt(stemEnd)}.`;
-      else if(stemOK&&ev==='n')body+=` Their degree qualifies for 24 more months on STEM OPT, but only with an E-Verify employer. Enrolling is free and would extend them to about ${fmt(stemEnd)}.`;
-      else if(stemOK)body+=` If you're in E-Verify, a STEM extension could take them to about ${fmt(stemEnd)}. Check with HR.`;}
-    runEnd=stemOK&&ev!=='n'?stemEnd:b;
-    segs.push({l:'OPT',a,b,c:'var(--blue)'});
-    if(stemOK)segs.push({l:'STEM OPT'+(ev==='y'?'':' (if E-Verify)'),a:addD(b,1),b:stemEnd,c:ev==='y'?'var(--green)':'var(--gray)'});
-    todo=[i9,'No E-Verify or extra forms are needed for regular OPT. The role should relate to their degree, and they report you as their employer to their school.'];
-    if(stemOK)todo.push(`Before ${fmt(b)}: if you want to keep them, they apply for STEM OPT (up to 90 days early). You sign Form I-983, a training plan with goals and supervision, and must be in E-Verify.`);
-  }
-  else if(v.st==='stem'){
-    runEnd=b;
-    if(sd<a||sd>b){cls='no';head='Dates don\'t line up';body=`Their STEM OPT card runs ${fmt(a)} to ${fmt(b)}. Your start date falls outside it.`}
-    else if(ev==='n'){cls='no';head='Not until you enroll in E-Verify';body=`STEM OPT employers must use E-Verify. Enrollment is free and online. Once you're in, they can work for you through ${fmt(b)}.`}
-    else{cls=ev==='y'?'ok':'warn';head=ev==='y'?`Yes. They can start ${fmt(sd)} with no sponsorship.`:'Yes, if your company uses E-Verify';body=`They're authorized through ${fmt(b)}. For STEM OPT the job must be paid, at least 20 hours a week, related to their degree, and paid like comparable US workers.`}
-    segs.push({l:'STEM OPT',a,b,c:'var(--green)'});
-    todo=[i9,'Be enrolled in E-Verify and in good standing.','Sign a new Form I-983 training plan. The candidate must send it to their school within 10 days of starting with you.','Tell their school within 5 business days if they leave or are let go. Complete I-983 self-evaluations at 12 months and at the end.','DHS may schedule a site visit, usually with 48 hours\' notice.'];
-  }
-  else if(v.st==='optp'){
-    cls='warn';head='Not yet. Wait for the card.';body=`They can't work until the EAD arrives and its start date is reached. If approved as requested, they'd be authorized ${fmt(a)} to ${fmt(b)}. You can still make the offer now.`;
-    runEnd=dg==='y'&&ev!=='n'?addM(b,24):b;
-    segs.push({l:'OPT (requested)',a,b,c:'var(--gray)'});
-    if(dg==='y')segs.push({l:'STEM OPT',a:addD(b,1),b:addM(b,24),c:'var(--gray)'});
-    todo=['Make the offer contingent on work authorization, the same as for anyone.',i9+' Do this once the card is in hand.','Students graduating after the new F-1 rule (effective Sept 15, 2026) may also need a Form I-539 approved first, which can push start dates. Build in buffer.'];
-  }
-  else if(v.st==='stemp'){
-    cls='warn';const ext=addD(b,180);runEnd=ext;
-    head='Likely yes, if you\'re the employer on their pending STEM application';
-    body=`A STEM OPT extension filed on time lets them keep working up to 180 days past ${fmt(b)}, to ${fmt(ext)}, for the employer named on that application. If you're a new employer, have them confirm with their school official before they start.`;
-    segs.push({l:'Old OPT card',a,b,c:'var(--blue)'},{l:'180-day bridge',a:addD(b,1),b:ext,c:'var(--amber)'});
-    todo=[i9+' During the 180 days they show the expired card plus the I-797 receipt for the STEM application.','Be enrolled in E-Verify and sign Form I-983.'];
-  }
-  else if(v.st==='cpt'){
-    cls='warn';head='Only on the terms their school approved';body=`CPT is authorized by the school for a specific employer, dates and hours. It's printed on their I-20, not an EAD card. After they graduate they can apply for OPT${dg==='y'?' and later the STEM extension':''}.`;
-    runEnd=b;segs.push({l:'CPT',a,b,c:'var(--gray)'});
-    todo=['Ask to see page 2 of their I-20 showing CPT for your company and these dates.','Keep the role within the approved dates and hours.'];
-  }
-  else if(v.st==='h1b'){
-    const used=Math.min(6,Math.max(0,+v.hy||0)),left=6-used;
-    head='Yes, after you file an H-1B transfer';body=`They already counted against the cap, so there's no lottery. Once USCIS receives your petition they can start with you while it's pending (H-1B portability). With about ${left} of their 6 H-1B years left, `+(v.hi==='y'?'their approved I-140 lets you extend past 6 years in 3-year steps, as long as the green card petition stays approved (your company may need to restart PERM to own it).':(left<2?'time is short: a green card process (PERM) would need to start soon to extend past 6 years.':'you\'d need to start a green card process (PERM) at least a year before they hit 6 years to extend beyond it.'));
-    todo=['File a new H-1B petition (Form I-129) with a certified Labor Condition Application for your role.','They can start after USCIS receives it. Complete Form I-9 with their I-94 and your receipt notice.'];
-  }
-  const lots=v.st==='h1b'||needDates?[]:lotteries(sd,runEnd,cx);
-  return {a,b,sd,cx,cls,head,body,todo,runEnd,segs,needDates,lots};
-}
 function run(){
   const v={};ids.forEach(k=>v[k]=$(k).value);
   try{localStorage.setItem('visadecoder',JSON.stringify(v))}catch(e){}
@@ -854,7 +729,6 @@ Source: Kibali, the recruiter's visa decoder (general information, not legal adv
   SHARE=location.origin+location.pathname+'#c='+shareQ(v);
 }
 let HM='',SHARE='';
-function shareQ(v){const R=RULES.find(r=>r.id===v.st)||{};return ids.filter(k=>!(k==='tc'&&!R.tps)&&!((k==='hy'||k==='hi')&&v.st!=='h1b')&&v[k]!=='').map(k=>k+'.'+encodeURIComponent(v[k])).join('_')}
 function readShare(){const m=location.hash.match(/^#c=(.+)$/);if(!m)return null;const o={};m[1].split('_').forEach(p=>{const i=p.indexOf('.');if(i>0){const k=p.slice(0,i);if(ids.includes(k))try{o[k]=decodeURIComponent(p.slice(i+1))}catch(e){return}const el=$(k);if(el.tagName==='SELECT'?![...el.options].some(x=>x.value===o[k]):el.type==='date'?!/^(\d{4}-\d\d-\d\d)?$/.test(o[k]):!/^[\d.]{0,6}$/.test(o[k]))delete o[k]}});return Object.keys(o).length?o:null}
 function gcEvent(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,event:true})}catch(e){}}
 async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);$('actm').textContent=msg}catch(e){prompt('Copy this:',t)}}
@@ -1129,6 +1003,7 @@ fetch('insights.json').then(r=>r.json()).then(d=>{
 
 /* ---- changelog ---- */
 const LOG=[
+ ['Dec 22, 2026','New home page: fill in one sentence and get one answer. The other tools moved into one menu, and the site no longer loads fonts from Google.'],
  ['Dec 15, 2026','Simpler decoder: one tool at a time, long lists fold away. 3D card on the home page.'],
  ['Dec 15, 2026','Added USCIS wait times and premium processing for every filing, shown with each result. Night and day mode.'],
  ['Dec 15, 2026','New landing page and timeline-style design. Added share links (visa type and dates only, no names), a one-click summary for hiring managers, and a link preview image.'],
@@ -1161,7 +1036,7 @@ document.querySelectorAll('[data-tab]').forEach(function(x){x.hidden=x.dataset.t
 document.querySelectorAll('nav .links a').forEach(function(a){var t=a.getAttribute('href').slice(1);var e=document.getElementById(t);var s=e&&e.closest('[data-tab]');a.classList.toggle('on',!!s&&s.dataset.tab===tab)});
 var first=document.querySelector('[data-tab="'+tab+'"]');if(tab==='decode'){scrollTo(0,0);return}if(el&&sec&&sec!==first&&el!==first)el.scrollIntoView();else if(el&&sec===first&&el!==sec)el.scrollIntoView();else scrollTo(0,0)}
 addEventListener('hashchange',show);show()})();</script>
-<script>(function(){var KEY='vd-tour-'+('app'),STEPS=[{"t": "#scan", "h": "Fastest way in", "b": "Drop a photo or PDF of their work permit card here. It's read in your browser and fills in the form."}, {"t": "#f", "h": "Or type it in", "b": "Pick their current status and enter the dates printed on the card."}, {"t": "#res .verdict", "h": "Your answer", "b": "Can they start, how long they can stay, and whether sponsoring them costs less than replacing them."}, {"t": "#wlsave", "h": "Keep track of them", "b": "Save the candidate to your watchlist to see expiring cards and who needs H-1B registration next March. Future you says thanks."}, {"t": "nav .links", "h": "One tool per tab", "b": "Watchlist, wait times, lottery odds, employer history, job post checks and more. Press ? any time to see this again."}];
+<script>(function(){var KEY='vd-tour-'+('app'),STEPS=[{"t": "#scan", "h": "Fastest way in", "b": "Drop a photo or PDF of their work permit card here. It's read in your browser and fills in the form."}, {"t": "#f", "h": "Or type it in", "b": "Pick their current status and enter the dates printed on the card."}, {"t": "#res .verdict", "h": "Your answer", "b": "Can they start, how long they can stay, and whether sponsoring them costs less than replacing them."}, {"t": "#wlsave", "h": "Keep track of them", "b": "Save the candidate to your watchlist to see expiring cards and who needs H-1B registration next March. Future you says thanks."}, {"t": "nav .menu", "h": "The other tools", "b": "Watchlist, wait times, lottery odds, employer history, job post checks and more. Press ? any time to see this again."}];
 var ring,tip,i=0,on=false;
 function el(s){return typeof s==='string'?document.querySelector(s):s}
 function place(){if(!on)return;var st=STEPS[i],t=el(st.t);if(!t){return}var r=t.getBoundingClientRect(),p=8;
@@ -1177,7 +1052,7 @@ function end(){on=false;if(ring)ring.remove();if(tip)tip.remove();ring=tip=null;
 function kd(e){if(e.key==='Escape')end();if(e.key==='ArrowRight')next()}
 function start(){if(on)return;on=true;i=0;ring=document.createElement('div');ring.className='tour-ring';tip=document.createElement('div');tip.className='tour-tip';tip.setAttribute('role','dialog');tip.setAttribute('aria-label','Quick guide');document.body.append(ring,tip);addEventListener('scroll',place,{passive:true});addEventListener('resize',place);addEventListener('keydown',kd);show()}
 var hb=document.createElement('button');hb.type='button';hb.className='tour-help';hb.textContent='?';hb.title='Quick guide';hb.setAttribute('aria-label','Show the quick guide');hb.onclick=start;document.body.appendChild(hb);
-window.startTour=start;var seen=null;try{seen=localStorage.getItem(KEY)}catch(e){}if(!seen&&!/^#c=/.test(location.hash))setTimeout(start,900)})();</script>
+window.startTour=start;})();</script>
 <script>(function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)');
 function fmtN(n,comma){return comma?Math.round(n).toLocaleString('en-US'):String(Math.round(n))}
@@ -1203,5 +1078,6 @@ var orig=window.scanEAD;if(orig)window.scanEAD=async function(file,msg){var r=aw
 <script>/* Lets the Chrome side panel add-on fill the employer or job-posting box with text the recruiter selected. Only fills a box; never reads anything back. */
 addEventListener('message',function(e){if(e.source!==window.parent||window.parent===window||!/^chrome-extension:\/\//.test(e.origin))return;var d=e.data;if(!d||d.type!=='vd-fill'||typeof d.text!=='string')return;var id={emp:'eq',jd:'jdx'}[d.tab];if(!id)return;
   if(location.hash!=='#'+d.tab)location.hash=d.tab;var el=document.getElementById(id);if(!el)return;el.value=d.text.slice(0,20000);el.dispatchEvent(new Event('input',{bubbles:true}))});</script>
+<script>(function(){var m=document.querySelector('nav .menu');addEventListener('hashchange',function(){m.open=false});document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('.links a')))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
 </body>
 </html>

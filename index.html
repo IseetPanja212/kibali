@@ -2,328 +2,110 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+Z+wCuy53i6GKacdI/+n9Fe7CQF5PFFjt7locg0tf8o=' 'sha256-Q2GG5mJ3RD4aLa0ygnzRSxOqiy3xm3Qguz6GTrn2ugA=' 'sha256-xm04412DpF5OcnAv+FLgMBVyFupI+rpinnq4q4b0paI=' 'sha256-4XfNKGEAZwU19k0XqtuRro4G12nqARTc6c25MHNCgdM=' 'sha256-fNKWMsxHkB+V53HLImLOdJx0jl5K+fqDhSUnmdrldls=' 'sha256-0iM2mMZ3I8Nue5OVDvxcTKcHGE7nv+eD51qxDz/SOy0=' 'sha256-6rY7zmx62QqAC5KQBP9mimEeF3o0OnmZSlAKns9K3N0=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ipanja.goatcounter.com; connect-src 'self' data: blob: https://ipanja.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+Z+wCuy53i6GKacdI/+n9Fe7CQF5PFFjt7locg0tf8o=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://ipanja.goatcounter.com; connect-src 'self' data: blob: https://ipanja.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-
 <script>(function(){var t=null;try{t=localStorage.getItem('vd-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kibali: can I hire this candidate on a visa?</title>
-<meta name="description" content="Free tool for recruiters: check if a candidate on OPT, STEM OPT, H-1B, H-4, TN or any of 28 US work permits can start, for how long, their H-1B lottery odds and your to-do list.">
+<meta name="description" content="Free tool for recruiters. Fill in one sentence about a candidate on OPT, STEM OPT, H-1B, H-4, TN or any other US status and see if they can start, and until when.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iseetpanja212.github.io/kibali/">
 <meta property="og:title" content="Kibali: can I hire this candidate on a visa?">
-<meta property="og:description" content="See a candidate's whole work-permit timeline before you hire: start date, runway, H-1B lottery chances, costs. Free, private, nothing uploaded.">
-<meta property="og:image" content="https://iseetpanja212.github.io/kibali/og.png?v=logo">
+<meta property="og:description" content="Fill in one sentence. Get a yes or no, how long they can stay, and what you need to do. Free, and nothing is uploaded.">
+<meta property="og:image" content="https://iseetpanja212.github.io/kibali/og.png?v=sentence">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://iseetpanja212.github.io/kibali/og.png?v=logo">
+<meta name="twitter:image" content="https://iseetpanja212.github.io/kibali/og.png?v=sentence">
 <link rel="icon" href="brand/icon.svg" type="image/svg+xml"><link rel="icon" href="brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
-<script>if(/^#c=/.test(location.hash))location.replace('app.html'+location.hash);
-const GC='ipanja';</script>
+<link rel="preload" href="vendor/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/fonts/sora.css">
 <script src="count.js" defer></script>
 <style>
-:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--soft:#f6f7fb;--ink:#1d1b3a;--mute:#5f5e7a;--line:#e3e4ee;--hov:#c9cbdc;--opt:#4f7cff;--stem:#0e9f8f;--h1b:#f2603f;--gc:#8b5cf6;--btn:#1d1b3a;--btn-ink:#fff;--end:#1d1b3a;--fx1:#4f7cff;--fx2:#14b8a6;--fx3:#ff6b4a;--fx4:#8b5cf6;--fxo:.22;--dot:rgba(29,27,58,.13)}
-[data-theme=dark]{color-scheme:dark;--bg:#0f0e1f;--card:#18172d;--soft:#211f3a;--ink:#ecebf7;--mute:#a3a2bd;--line:#2c2a48;--hov:#47456b;--btn:#ecebf7;--btn-ink:#0f0e1f;--end:#211f3a;--fxo:.30;--dot:rgba(236,235,247,.10)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-html{background:var(--bg)}body{font:16px/1.65 Sora,system-ui,sans-serif;color:var(--ink);background:transparent;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.w{max-width:1240px;margin-left:auto;margin-right:auto;padding:0 clamp(20px,4vw,64px)}
-nav .w{display:flex;gap:28px;align-items:center;height:76px;font-size:15px}
-nav .brand{font-weight:700;margin-right:auto;text-decoration:none;display:flex;gap:10px;align-items:center}
-nav .brand svg{width:26px;height:26px}
-nav a.l{color:var(--mute);text-decoration:none}nav a.l:hover{color:var(--ink)}
-.b{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-.b.p{background:var(--btn);color:var(--btn-ink)}.b.p:hover{opacity:.88}
-.b.s{background:var(--card);border:1px solid var(--line)}.b.s:hover{border-color:var(--hov)}
-nav .b{height:42px;padding:0 18px}
-a:focus-visible{outline:3px solid var(--opt);outline-offset:3px}
-h1{font-weight:300;font-size:clamp(44px,6.6vw,88px);line-height:1.02;letter-spacing:-.045em;max-width:13ch;margin-top:clamp(32px,6vw,72px)}
-h1 strong{font-weight:700}
-.sub{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:28px;flex-wrap:wrap}
-.sub p{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:40ch}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-/* timeline */
-.tl{position:relative;margin-top:clamp(48px,6vw,72px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) 24px}
-.tl .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}.tl .hd b{font-size:clamp(16px,1.6vw,20px);font-weight:600}.tl .hd span{color:var(--mute);font-size:14px}
-.plot{position:relative;margin-top:44px}
-.lane{position:relative;height:64px;margin-bottom:12px}
-.seg{position:absolute;z-index:1;top:0;bottom:0;border-radius:16px;color:#fff;padding:10px 16px;font-size:14px;line-height:1.3;overflow:hidden;white-space:nowrap;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
-.seg b{display:block;font-size:16px;font-weight:600}.seg i{font-style:normal}.legend{display:none;font-size:13px;color:var(--mute);margin-top:4px}
-.lane:nth-child(2) .seg{animation-delay:.25s}.lane:nth-child(3) .seg{animation-delay:.5s}.lane:nth-child(3) .seg+.seg{animation-delay:.65s}.lane:nth-child(4) .seg{animation-delay:.8s}
-@keyframes grow{from{clip-path:inset(0 100% 0 0 round 16px)}to{clip-path:inset(0 0 0 0 round 16px)}}
-.yrs{position:relative;height:30px;border-top:1px solid var(--line);margin-top:6px;color:var(--mute);font-size:13px}
-.yrs span{position:absolute;top:8px;transform:translateX(-50%)}.yrs span:first-child{transform:none}.yrs span:last-child{transform:translateX(-100%)}
-.now{position:absolute;z-index:0;top:-12px;bottom:-2px;width:2px;background:var(--ink);border-radius:2px}
-.now span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.read div{background:var(--soft);border-radius:16px;padding:16px 18px}.read b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}.read span{font-size:14px;color:var(--mute)}
-@media(max-width:760px){.seg i{display:none}.seg.lot b{display:none}.legend{display:block}.lane{height:40px!important}.seg{padding:9px 10px;font-size:12px}.seg b{font-size:13px}.lane{height:52px}.read{grid-template-columns:1fr}.yrs span:nth-child(even){display:none}}
-@media(prefers-reduced-motion:reduce){.seg{animation:none}html{scroll-behavior:auto}}
-/* sections */
-section{margin-top:clamp(80px,10vw,140px)}
-h2{font-size:clamp(30px,3.6vw,46px);font-weight:300;letter-spacing:-.035em;line-height:1.1;max-width:22ch}
-h2 strong{font-weight:700}
-.lede{color:var(--mute);font-size:18px;max-width:52ch;margin-top:14px}
-.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px}
-.stage h3{font-size:20px;font-weight:600;padding-top:18px;border-top:4px solid;margin-bottom:6px}
-.stage>p{color:var(--mute);font-size:15px;margin-bottom:18px}
-.stage ul{list-style:none;padding:0;display:grid;gap:10px}
-.stage li a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.stage li a:hover{border-color:var(--hov)}
-.stage li b{display:block;font-weight:600}.stage li span{font-size:14px;color:var(--mute)}
-@media(max-width:900px){.stages{grid-template-columns:1fr}}
-.facts{margin-bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-top:48px}
-.facts div{background:var(--card);padding:24px}.facts b{display:block;font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1.1}.facts span{color:var(--mute);font-size:14px}
-@media(max-width:760px){.facts{margin-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
-.priv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
-.priv ul{list-style:none;padding:0;display:grid;gap:18px;margin-top:6px}
-.priv li{padding-left:28px;position:relative}.priv li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:4px;background:var(--stem)}
-.priv li b{display:block}.priv li span{color:var(--mute);font-size:15px}
-@media(max-width:800px){.priv{grid-template-columns:1fr}}
-.end{margin:clamp(72px,9vw,120px) 0 0;background:var(--end);border:1px solid var(--line);color:#fff;border-radius:32px;padding:clamp(36px,6vw,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
-.end h2{color:#fff}.end .b.p{background:#fff;color:var(--ink)}.end .b.p:hover{background:#e9e9f3}
-footer{padding:40px 0 56px;color:var(--mute);font-size:14px}
-footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:700px){nav a.l{display:none}}
-.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bgfx .dots{position:absolute;inset:-26px 0 0 0;will-change:transform;background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 80%)}
-.bgfx .orbs{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;will-change:transform}
-.bgfx .orbs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;opacity:var(--fxo)}
-.bgfx .o1{left:18%;top:20%;background:radial-gradient(closest-side,var(--fx1),transparent)}
-.bgfx .o2{right:16%;top:34%;background:radial-gradient(closest-side,var(--fx2),transparent)}
-.bgfx .o3{left:36%;bottom:14%;background:radial-gradient(closest-side,var(--fx4),transparent)}
-
-.thm{display:inline-grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
-.thm:hover{border-color:var(--mute)}.thm .sun{display:none}
-[data-theme=dark] .thm .sun{display:block}[data-theme=dark] .thm .moon{display:none}
-nav .w{position:relative}
-
-/* exploding EAD (3D) */
-.ex{position:relative;height:300vh;margin-top:clamp(80px,10vw,140px)}
-.ex .stick{position:sticky;top:0;height:100vh;overflow:hidden}
-.ex .hd2{position:absolute;left:0;right:0;top:clamp(20px,5vh,56px);z-index:3}
-.ex h2{max-width:none}
-.ex .lede{margin-top:8px}
-.scene{position:absolute;left:50%;top:62%;width:0;height:0;transform:scale(var(--k2,1))}
-.scene{perspective:1800px}
+:root{color-scheme:light;--bg:#fff;--soft:#eef0f7;--ink:#1d1b3a;--mute:#5f5e7a;--line:#d5d7e4;--blue:#2f5be0;--box:#eef3ff;--boxline:#b9c8f7;--ok:#0b7568;--okbg:#dff4f0;--wait:#8a5200;--waitbg:#fdf0d5;--no:#b0361a;--nobg:#ffe9e1;--btn:#1d1b3a;--btnink:#fff;--c0:#fff;--c1:#4f7cff;--c2:#c9d6f5;--c3:#f7fbff;--c4:#e3eef9;--c5:#dff3ee;--c6:#4a5878;--c7:#2f5be0;--c8:#fff;}
+[data-theme=dark]{color-scheme:dark;--bg:#0f0e1f;--soft:#1b1933;--ink:#ecebf7;--mute:#a9a8c2;--line:#35335a;--blue:#8aa8ff;--box:#1b2246;--boxline:#3a4a8c;--ok:#3fd3bf;--okbg:#0f2f2e;--wait:#f5bf5c;--waitbg:#33270f;--no:#ff9276;--nobg:#3a1d18;--btn:#ecebf7;--btnink:#0f0e1f;--c0:#211f3e;--c1:#7096ff;--c2:#2a3566;--c3:#252a50;--c4:#1d2a48;--c5:#173a3a;--c6:#aab5d6;--c7:#8aa8ff;--c8:#0f0e1f;}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}a{color:inherit}button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.head{max-width:1000px;margin:auto;padding:18px 16px;display:flex;align-items:center;gap:8px}.brand{margin-right:auto;display:block}.brand svg{height:36px;width:auto;display:block}
+.more{border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
+.thm{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}.thm:hover{background:var(--soft)}.thm .sun,[data-theme=dark] .thm .moon{display:none}[data-theme=dark] .thm .sun{display:block}
+main{max-width:1000px;margin:auto;padding:clamp(16px,5vw,48px) 16px clamp(40px,7vw,72px)}
+h1{font-size:17px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.say{font-size:clamp(20px,3vw,30px);line-height:2.15;letter-spacing:-.02em;font-weight:600;max-width:31em}.say .k{white-space:nowrap}
+.say select,.say input{appearance:none;-webkit-appearance:none;field-sizing:content;max-width:100%;vertical-align:middle;height:1.72em;margin:0 .04em 0 .12em;padding:0 .55em;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--ink);background:var(--box) no-repeat;border:2px solid var(--boxline);border-radius:12px;cursor:pointer;transition:border-color .15s}
+.say select{padding-right:1.5em;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--blue) 50%),linear-gradient(-45deg,transparent 50%,var(--blue) 50%);background-size:.28em .28em;background-position:right .82em top 53%,right .55em top 53%}
+.say input[type=date]{font-variant-numeric:tabular-nums;width:8.7em}.say input[type=number]{width:4.2em}.say input::-webkit-calendar-picker-indicator{width:.72em;height:.72em;margin:0;opacity:.6;cursor:pointer}
+.say select:hover,.say input:hover{border-color:var(--blue)}.say option,.say optgroup{font-size:16px;letter-spacing:0;color:var(--ink);background:var(--bg)}.say option{font-weight:400}
+@media(max-width:600px){.say{line-height:2.75}.say select,.say input{height:2.2em}.say input[type=date]{width:9.4em}}
+.help{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:12px}.link{border:0;background:none;padding:0;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;text-align:left}
+.scan-msg:not(:empty){margin-top:8px;font-size:15px;color:var(--mute);max-width:62ch}.scan-msg b{color:var(--ink)}.scan-msg.err{color:var(--no)}.scan-bar{display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;vertical-align:middle;margin-right:6px}.scan-bar i{display:block;height:100%;background:var(--blue)}
+.ans{--c:var(--ok);margin-top:clamp(22px,4vw,40px);background:var(--okbg);border-radius:20px;padding:clamp(22px,4vw,38px)}.ans.warn{--c:var(--wait);background:var(--waitbg)}.ans.no{--c:var(--no);background:var(--nobg)}
+.ans h2{font-size:clamp(26px,4vw,40px);line-height:1.14;letter-spacing:-.03em;color:var(--c)}.ans p{margin-top:12px;font-size:17px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}.go,.quiet{border-radius:12px;padding:12px 20px;font-weight:600;min-height:48px;border:1px solid transparent}.go{background:var(--btn);color:var(--btnink)}.quiet{border-color:color-mix(in srgb,var(--ink) 28%,transparent);background:none}.quiet:hover{border-color:var(--ink)}
+.save{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}.save label{font-size:14px;font-weight:600}.save input{display:block;margin-top:4px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:var(--bg);width:min(260px,70vw)}
+.said{font-size:15px;min-height:0;margin-top:10px}.said:empty{display:none}
+details{margin-top:22px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}details ul{margin-top:10px;padding-left:20px;font-size:15px}details li{margin-bottom:8px;max-width:70ch}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:70ch}
+.where{--p:0;--card:var(--c0);--bp:var(--c1);--bp2:var(--c2);max-width:1100px;margin:auto;padding:0 16px 72px;position:relative;overflow:clip}
+.where h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.03em}.where .in{max-width:968px;margin:auto}.where .in>p{color:var(--mute);margin-top:8px;max-width:56ch}
+.rig{position:relative;height:calc(600px*var(--k,1));margin-top:10px}
+.scene{position:absolute;left:50%;top:60%;width:0;height:0;transform:scale(var(--k,1));perspective:1800px}
 .iso{position:absolute;left:-280px;top:-175px;width:560px;height:350px;transform-style:preserve-3d;transform:rotateX(calc(34deg + var(--p)*4deg)) rotateY(calc(-8deg + var(--p)*3deg)) rotateZ(calc(-16deg + var(--p)*2deg)) translate3d(0,calc(var(--p)*-10px),0)}
 .lay{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(calc(var(--p)*var(--lx,0)*1px),calc(var(--p)*var(--ly,0)*1px),calc(var(--p)*var(--lz)*1px))}
-.base{position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,#f7fbff,#e3eef9 50%,#dff3ee);border:1.5px solid var(--bp);overflow:hidden}
-.base::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 85% 20%,transparent 0 9px,rgba(79,124,255,.08) 9px 10px)}
 .edge{position:absolute;inset:0;border-radius:20px;background:var(--bp2);border:1.5px solid var(--bp)}
-[data-theme=dark] .base{background:linear-gradient(135deg,#252a50,#1d2a48 50%,#173a3a)}
-.base .t1{position:absolute;left:24px;top:18px;font:600 11px Sora;color:#4a5878;letter-spacing:.04em}
-.base .t2{position:absolute;right:24px;top:16px;font:700 14px Sora;color:#1d2b55}
-[data-theme=dark] .base .t1{color:#aab5d6}[data-theme=dark] .base .t2{color:#e6ebff}
-.base .fx{position:absolute;font:500 10px Sora;color:#6b7894}.base .fx b{display:block;font:600 12px Sora;color:#2a3760}
-[data-theme=dark] .base .fx b{color:#d6dcf5}
-.base .ft{position:absolute;left:24px;bottom:14px;font:600 10px Sora;color:#7a86a3}
-.base .smp{position:absolute;right:18px;bottom:26px;font:700 30px Sora;color:rgba(242,96,63,.25);letter-spacing:.12em;transform:rotate(-10deg)}
+.base{position:absolute;inset:0;border-radius:20px;border:1.5px solid var(--bp);overflow:hidden;background:linear-gradient(135deg,var(--c3),var(--c4) 50%,var(--c5))}
+.base span{position:absolute;color:var(--c6)}.base .t1{left:24px;top:18px;font-size:11px;font-weight:600}.base .t2{right:24px;top:16px;font-size:14px;font-weight:700;color:var(--ink)}.base .fx{font-size:10px}.base .fx b{display:block;font-size:12px;color:var(--ink)}.base .ft{left:24px;bottom:14px;font-size:10px;font-weight:600}.base .smp{right:18px;bottom:26px;font-size:30px;font-weight:700;color:rgba(242,96,63,.3);transform:rotate(-10deg)}
 .slot{position:absolute;border:1.5px dashed var(--bp);border-radius:10px;opacity:calc(var(--p)*1.6)}
-.pc3{position:absolute;border-radius:10px;background:var(--card);border:1.5px solid transparent;padding:6px 10px;color:var(--ink)}
-.pc3::after{content:"";position:absolute;inset:-1.5px;border:1.5px solid var(--bp);border-radius:inherit;opacity:var(--p);pointer-events:none}
-.lay{will-change:transform}
-.pc3 small{display:block;font:500 10px Sora;color:var(--mute)}.pc3 b{display:block;font:600 15px Sora;letter-spacing:.01em}
-.pc3.ph{padding:0;overflow:hidden;background:#dfe8f6}
-.pc3.ph svg{display:block;width:100%;height:100%}
-.mk{position:absolute;width:1px;height:1px}
-.mk.mtl{left:0;top:0}.mk.mbr{right:0;bottom:0}.mk.mr{right:0;top:50%}.mk.ml{left:0;top:50%}
-.ovl{position:absolute;inset:0;pointer-events:none;z-index:2}
-.ovl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ovl line.g{stroke:var(--bp);stroke-width:1.2;stroke-dasharray:6 6;opacity:.8}
-.ovl path.a{stroke:var(--bp);stroke-width:1.4;fill:none}
-.lb{position:absolute;width:240px;font-size:13px;line-height:1.45;color:var(--mute);transform:translateY(-50%)}
-.lb b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
-.lb.L{text-align:right}
-:root{--bp:#4f7cff;--bp2:#c9d6f5}[data-theme=dark]{--bp:#7096ff;--bp2:#2a3566}
-.exlist{display:none}
-@media(max-width:900px),(prefers-reduced-motion:reduce){
- .ex{height:auto}.ex .stick{position:relative;height:auto;overflow:visible;padding-bottom:20px}
- .ex .hd2{position:static}
- .scene{position:relative;left:50%;top:0;height:calc(300px*var(--k2,1));margin-top:calc(330px*var(--k2,1))}
- .ovl .lb{display:none}
- .exlist{display:grid;gap:12px;list-style:none;padding:0;margin:0 auto;max-width:560px}
- .exlist li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:4px solid var(--bp)}
- .exlist b{display:block}.exlist span{color:var(--mute);font-size:14px}
-}
-/* centered lower page */
-#inside,#private{text-align:center}
-#inside h2,#private h2,.ex h2{margin-left:auto;margin-right:auto}
-#inside .lede,#private .lede,.ex .lede{margin-left:auto;margin-right:auto}
-.ex .hd2{text-align:center}
-.stage{text-align:center}
-.facts div{text-align:center}
-.priv{grid-template-columns:1fr;justify-items:center}
-.priv ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;max-width:820px;margin-top:20px}
-.priv li{padding-left:0;text-align:center}.priv li::before{position:static;display:block;margin:0 auto 10px}
-@media(max-width:640px){.priv ul{grid-template-columns:1fr}}
-.end{flex-direction:column;align-items:center;text-align:center}
-.end h2{margin:0 auto}
-.end .b.p{background:#fff;color:#1d1b3a}.end .b.p:hover{background:#e9e9f3;opacity:1}
-footer .w{flex-direction:column;align-items:center;text-align:center;gap:8px}
-.tour-ring{position:fixed;z-index:60;border-radius:14px;box-shadow:0 0 0 3px var(--tour,#4f7cff),0 0 0 9999px rgba(15,14,31,.55);pointer-events:none;transition:all .35s cubic-bezier(.2,.7,.2,1)}
-.tour-tip{position:fixed;z-index:61;width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);transition:top .35s cubic-bezier(.2,.7,.2,1),left .35s cubic-bezier(.2,.7,.2,1);font-size:14.5px;line-height:1.5}
-.tour-tip b{display:block;font-size:15.5px;margin-bottom:4px}
-.tour-tip .tt-f{display:flex;align-items:center;gap:8px;margin-top:12px}
-.tour-tip .tt-n{font-size:12.5px;color:var(--mute);margin-right:auto}
-.tour-tip button{font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;min-height:0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.tour-tip button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tour-help{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px Sora,sans-serif;cursor:pointer;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
-.tour-help:hover{transform:translateY(-1px)}
-@media(prefers-reduced-motion:reduce){.tour-ring,.tour-tip{transition:none}}
-
-/* one-time reveal of the tool stages and facts */
-.js-rv .stage li{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.js-rv .stage.in li{opacity:1;transform:none}
-.js-rv .stage.in li:nth-child(2){transition-delay:.08s}.js-rv .stage.in li:nth-child(3){transition-delay:.16s}.js-rv .stage.in li:nth-child(4){transition-delay:.24s}
-.js-rv .stage:nth-child(2).in li{transition-delay:.12s}.js-rv .stage:nth-child(2).in li:nth-child(2){transition-delay:.2s}.js-rv .stage:nth-child(2).in li:nth-child(3){transition-delay:.28s}.js-rv .stage:nth-child(2).in li:nth-child(4){transition-delay:.36s}
-.js-rv .stage:nth-child(3).in li{transition-delay:.24s}.js-rv .stage:nth-child(3).in li:nth-child(2){transition-delay:.32s}.js-rv .stage:nth-child(3).in li:nth-child(3){transition-delay:.4s}.js-rv .stage:nth-child(3).in li:nth-child(4){transition-delay:.48s}
-.stage h3{transition:border-color .3s}.stage li a{transition:border-color .2s,transform .2s}.stage li a:hover{transform:translateY(-2px)}
-.facts b{font-variant-numeric:tabular-nums}
-.usage{margin:18px auto 0;text-align:center;color:var(--mute);font-size:15px}.usage b{color:var(--ink);font-variant-numeric:tabular-nums}
-@media(max-width:480px){nav .w{gap:10px}nav .b{padding:0 14px}}
-nav .brand svg.wm{height:34px;width:auto;display:block;color:var(--ink)}
+.pc3{position:absolute;border-radius:10px;background:var(--card);padding:6px 10px;line-height:1.3;box-shadow:inset 0 0 0 1.5px var(--bp2);transition:box-shadow .2s,background .2s}.pc3 small{display:block;font-size:10px;color:var(--mute)}.pc3 b{display:block;font-size:15px}.pc3.ph{padding:0;overflow:hidden}.pc3 svg{display:block;width:100%;height:100%}
+.pc3.key{box-shadow:inset 0 0 0 2.5px var(--bp)}.pc3.hot{background:var(--c7);color:var(--c8)}.pc3.hot small{color:inherit}
+.mk{position:absolute;width:1px;height:1px}.mk.mtl{left:0;top:0}.mk.mbr{right:0;bottom:0}.mk.mr{right:0;top:50%}.mk.ml{left:0;top:50%}
+#wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#wires path{stroke:var(--bp);stroke-width:1.6;fill:none}
+.lb{position:absolute;width:210px;font-size:14px;line-height:1.45;color:var(--mute)}.lb b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:940px){.rig{height:auto;padding-top:calc(620px*var(--k,1))}.scene{top:calc(400px*var(--k,1));left:56%}.lb{position:static;width:auto}#wires{display:none}.labels{display:grid;gap:14px;margin-top:8px!important}}
+#where{scroll-margin-top:40px}
+.tools{background:var(--soft)}.tools>div{max-width:1000px;margin:auto;padding:clamp(40px,6vw,64px) 16px}.tools h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.03em;line-height:1.15}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin-top:26px}.groups h3{font-size:16px;margin-bottom:4px}.groups ul{list-style:none;padding:0}.groups a{display:block;padding:9px 0;font-size:15px;line-height:1.4;color:var(--mute);text-decoration-color:color-mix(in srgb,var(--mute) 45%,transparent);text-underline-offset:3px}.groups a:hover{color:var(--ink)}
+footer{max-width:1000px;margin:auto;padding:28px 16px 48px;font-size:14px;color:var(--mute);display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><div class="dots"></div><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div></div>
-<nav><div class="w">
-<a class="brand" href="./"><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -745 2628 1005" role="img" aria-label="kibali"><title>kibali</title><g fill="currentColor"><path d="M140.4095458984375 9.277099609375Q97.6385498046875 9.277099609375 74.614501953125 -13.92767333984375Q51.5904541015625 -37.1324462890625 51.5904541015625 -80.9034423828125V-624.4580078125Q51.5904541015625 -668.22900390625 74.614501953125 -691.2530517578125Q97.6385498046875 -714.277099609375 140.4095458984375 -714.277099609375Q183.1805419921875 -714.277099609375 206.38531494140625 -691.2530517578125Q229.590087890625 -668.22900390625 229.590087890625 -624.4580078125V-294.4095458984375H231.590087890625L354.44580078125 -442.22900390625Q378.9156494140625 -472.44580078125 400.62042236328125 -486.95782470703125Q422.3251953125 -501.4698486328125 459.1805419921875 -501.4698486328125Q496.035888671875 -501.4698486328125 515.92138671875 -483.18072509765625Q535.806884765625 -464.8916015625 536.7647094726562 -437.90972900390625Q537.7225341796875 -410.9278564453125 515.252685546875 -383.626708984375L383.39697265625 -227.722900390625V-289.939697265625L530.9755859375 -103.7347412109375Q552.806884765625 -75.7950439453125 549.0719604492188 -49.59027099609375Q545.3370361328125 -23.385498046875 523.6322631835938 -7.05419921875Q501.927490234375 9.277099609375 468.710693359375 9.277099609375Q428.5782470703125 9.277099609375 404.73492431640625 -5.23492431640625Q380.8916015625 -19.7469482421875 357.060302734375 -51.3251953125L231.590087890625 -205.22900390625H229.590087890625V-80.9034423828125Q229.590087890625 9.277099609375 140.4095458984375 9.277099609375Z"/><path d="M686.4095458984375 8.9156494140625Q643.6385498046875 8.9156494140625 620.614501953125 -16.1083984375Q597.5904541015625 -41.1324462890625 597.5904541015625 -87.819091796875V-404.3736572265625Q597.5904541015625 -451.4217529296875 620.614501953125 -476.26507568359375Q643.6385498046875 -501.1083984375 686.4095458984375 -501.1083984375Q729.1805419921875 -501.1083984375 752.3853149414062 -476.26507568359375Q775.590087890625 -451.4217529296875 775.590087890625 -404.3736572265625V-87.819091796875Q775.590087890625 -41.1324462890625 752.8853149414062 -16.1083984375Q730.1805419921875 8.9156494140625 686.4095458984375 8.9156494140625Z"/><path d="M1169.373291015625 11.277099609375Q1112.481689453125 11.277099609375 1067.8973388671875 -16.5301513671875Q1023.31298828125 -44.33740234375 1008.9515380859375 -89.3133544921875L1019.9515380859375 -130.277099609375V-80.9034423828125Q1019.9515380859375 -37.1324462890625 997.5660400390625 -13.92767333984375Q975.1805419921875 9.277099609375 932.77099609375 9.277099609375Q890.0 9.277099609375 867.2952270507812 -13.92767333984375Q844.5904541015625 -37.1324462890625 844.5904541015625 -80.9034423828125V-624.4580078125Q844.5904541015625 -668.22900390625 867.614501953125 -691.2530517578125Q890.6385498046875 -714.277099609375 933.4095458984375 -714.277099609375Q976.1805419921875 -714.277099609375 999.3853149414062 -691.2530517578125Q1022.590087890625 -668.22900390625 1022.590087890625 -624.4580078125V-409.7950439453125H1010.590087890625Q1025.9515380859375 -451.1324462890625 1070.035888671875 -477.3011474609375Q1114.1202392578125 -503.4698486328125 1169.373291015625 -503.4698486328125Q1233.09619140625 -503.4698486328125 1281.4154663085938 -472.4698486328125Q1329.7347412109375 -441.4698486328125 1357.0540161132812 -384.01202392578125Q1384.373291015625 -326.55419921875 1384.373291015625 -246.277099609375Q1384.373291015625 -167.0 1357.0540161132812 -108.8614501953125Q1329.7347412109375 -50.722900390625 1281.2347412109375 -19.722900390625Q1232.7347412109375 11.277099609375 1169.373291015625 11.277099609375ZM1112.66259765625 -120.1202392578125Q1140.0843505859375 -120.1202392578125 1160.7410278320312 -133.33111572265625Q1181.397705078125 -146.5419921875 1193.3856811523438 -174.37939453125Q1205.3736572265625 -202.216796875 1205.3736572265625 -246.277099609375Q1205.3736572265625 -312.8675537109375 1179.3555297851562 -342.47003173828125Q1153.33740234375 -372.072509765625 1112.66259765625 -372.072509765625Q1085.87939453125 -372.072509765625 1064.9034423828125 -359.0423583984375Q1043.927490234375 -346.01220703125 1031.9395141601562 -318.49407958984375Q1019.9515380859375 -290.9759521484375 1019.9515380859375 -246.277099609375Q1019.9515380859375 -180.048095703125 1045.9696655273438 -150.08416748046875Q1071.98779296875 -120.1202392578125 1112.66259765625 -120.1202392578125Z"/><path d="M1601.8072509765625 11.277099609375Q1544.9759521484375 11.277099609375 1501.2410278320312 -9.8614501953125Q1457.506103515625 -31.0 1433.0482788085938 -67.59637451171875Q1408.5904541015625 -104.1927490234375 1408.5904541015625 -150.7469482421875Q1408.5904541015625 -204.7469482421875 1436.5904541015625 -235.92767333984375Q1464.5904541015625 -267.1083984375 1526.951904296875 -280.78912353515625Q1589.3133544921875 -294.4698486328125 1692.12060546875 -294.4698486328125H1747.22900390625V-210.33740234375H1691.843505859375Q1652.831298828125 -210.33740234375 1627.6444702148438 -204.65667724609375Q1602.4576416015625 -198.9759521484375 1590.4696655273438 -187.668701171875Q1578.481689453125 -176.3614501953125 1578.481689453125 -158.0240478515625Q1578.481689453125 -134.602294921875 1594.7769165039062 -119.66851806640625Q1611.0721435546875 -104.7347412109375 1642.493896484375 -104.7347412109375Q1667.1927490234375 -104.7347412109375 1686.6265258789062 -115.764892578125Q1706.060302734375 -126.7950439453125 1717.8675537109375 -146.45172119140625Q1729.6748046875 -166.1083984375 1729.6748046875 -192.168701171875V-307.8072509765625Q1729.6748046875 -344.397705078125 1711.506103515625 -359.05438232421875Q1693.33740234375 -373.7110595703125 1648.3614501953125 -373.7110595703125Q1623.831298828125 -373.7110595703125 1594.16259765625 -368.30743408203125Q1564.493896484375 -362.90380859375 1526.8553466796875 -349.0965576171875Q1500.1927490234375 -339.4580078125 1480.9036254882812 -346.33148193359375Q1461.614501953125 -353.2049560546875 1451.3795776367188 -369.85552978515625Q1441.1446533203125 -386.506103515625 1441.4639282226562 -406.614501953125Q1441.783203125 -426.722900390625 1454.2530517578125 -445.05419921875Q1466.722900390625 -463.385498046875 1493.385498046875 -472.939697265625Q1540.66259765625 -490.66259765625 1581.5662231445312 -497.06622314453125Q1622.4698486328125 -503.4698486328125 1656.1927490234375 -503.4698486328125Q1738.4095458984375 -503.4698486328125 1791.6143188476562 -479.87347412109375Q1844.819091796875 -456.277099609375 1871.3311157226562 -407.62652587890625Q1897.8431396484375 -358.9759521484375 1897.8431396484375 -283.22900390625V-80.9034423828125Q1897.8431396484375 -37.1324462890625 1876.7769165039062 -13.92767333984375Q1855.710693359375 9.277099609375 1815.5782470703125 9.277099609375Q1775.44580078125 9.277099609375 1753.8795776367188 -13.92767333984375Q1732.3133544921875 -37.1324462890625 1732.3133544921875 -80.9034423828125V-106.55419921875L1738.397705078125 -93.1446533203125Q1733.3133544921875 -61.33740234375 1715.0482788085938 -38.07232666015625Q1696.783203125 -14.8072509765625 1668.0181274414062 -1.76507568359375Q1639.2530517578125 11.277099609375 1601.8072509765625 11.277099609375Z"/><path d="M2152.0240478515625 11.277099609375Q2055.614501953125 11.277099609375 2010.1024780273438 -40.37347412109375Q1964.5904541015625 -92.0240478515625 1964.5904541015625 -196.156494140625V-624.4580078125Q1964.5904541015625 -668.22900390625 1987.614501953125 -691.2530517578125Q2010.6385498046875 -714.277099609375 2053.4095458984375 -714.277099609375Q2096.1805419921875 -714.277099609375 2119.3853149414062 -691.2530517578125Q2142.590087890625 -668.22900390625 2142.590087890625 -624.4580078125V-201.5179443359375Q2142.590087890625 -165.09619140625 2157.3009643554688 -148.20458984375Q2172.0118408203125 -131.31298828125 2194.602294921875 -131.31298828125Q2201.9637451171875 -131.31298828125 2209.602294921875 -132.77081298828125Q2217.2408447265625 -134.2286376953125 2225.5179443359375 -134.590087890625Q2243.3492431640625 -135.31298828125 2251.5419921875 -122.30096435546875Q2259.7347412109375 -109.2889404296875 2259.7347412109375 -68.7950439453125Q2259.7347412109375 -34.216796875 2245.9034423828125 -16.70477294921875Q2232.0721435546875 0.8072509765625 2203.3251953125 6.3614501953125Q2195.2408447265625 7.3614501953125 2180.0902709960938 9.31927490234375Q2164.939697265625 11.277099609375 2152.0240478515625 11.277099609375Z"/><path d="M2367.4095458984375 8.9156494140625Q2324.6385498046875 8.9156494140625 2301.614501953125 -16.1083984375Q2278.5904541015625 -41.1324462890625 2278.5904541015625 -87.819091796875V-404.3736572265625Q2278.5904541015625 -451.4217529296875 2301.614501953125 -476.26507568359375Q2324.6385498046875 -501.1083984375 2367.4095458984375 -501.1083984375Q2410.1805419921875 -501.1083984375 2433.3853149414062 -476.26507568359375Q2456.590087890625 -451.4217529296875 2456.590087890625 -404.3736572265625V-87.819091796875Q2456.590087890625 -41.1324462890625 2433.8853149414062 -16.1083984375Q2411.1805419921875 8.9156494140625 2367.4095458984375 8.9156494140625Z"/></g><circle cx="687" cy="-633" r="62" fill="#4F7CFF"/><circle cx="2368" cy="-633" r="62" fill="#FF6B4A"/><path d="M30 190 Q 401 142 777 150" stroke="#4F7CFF" stroke-width="66" stroke-linecap="round" fill="none"/>
+<header class="head"><a class="brand" href="./" aria-label="Kibali home"><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -745 2628 1005" role="img" aria-label="kibali"><title>kibali</title><g fill="currentColor"><path d="M140.4095458984375 9.277099609375Q97.6385498046875 9.277099609375 74.614501953125 -13.92767333984375Q51.5904541015625 -37.1324462890625 51.5904541015625 -80.9034423828125V-624.4580078125Q51.5904541015625 -668.22900390625 74.614501953125 -691.2530517578125Q97.6385498046875 -714.277099609375 140.4095458984375 -714.277099609375Q183.1805419921875 -714.277099609375 206.38531494140625 -691.2530517578125Q229.590087890625 -668.22900390625 229.590087890625 -624.4580078125V-294.4095458984375H231.590087890625L354.44580078125 -442.22900390625Q378.9156494140625 -472.44580078125 400.62042236328125 -486.95782470703125Q422.3251953125 -501.4698486328125 459.1805419921875 -501.4698486328125Q496.035888671875 -501.4698486328125 515.92138671875 -483.18072509765625Q535.806884765625 -464.8916015625 536.7647094726562 -437.90972900390625Q537.7225341796875 -410.9278564453125 515.252685546875 -383.626708984375L383.39697265625 -227.722900390625V-289.939697265625L530.9755859375 -103.7347412109375Q552.806884765625 -75.7950439453125 549.0719604492188 -49.59027099609375Q545.3370361328125 -23.385498046875 523.6322631835938 -7.05419921875Q501.927490234375 9.277099609375 468.710693359375 9.277099609375Q428.5782470703125 9.277099609375 404.73492431640625 -5.23492431640625Q380.8916015625 -19.7469482421875 357.060302734375 -51.3251953125L231.590087890625 -205.22900390625H229.590087890625V-80.9034423828125Q229.590087890625 9.277099609375 140.4095458984375 9.277099609375Z"/><path d="M686.4095458984375 8.9156494140625Q643.6385498046875 8.9156494140625 620.614501953125 -16.1083984375Q597.5904541015625 -41.1324462890625 597.5904541015625 -87.819091796875V-404.3736572265625Q597.5904541015625 -451.4217529296875 620.614501953125 -476.26507568359375Q643.6385498046875 -501.1083984375 686.4095458984375 -501.1083984375Q729.1805419921875 -501.1083984375 752.3853149414062 -476.26507568359375Q775.590087890625 -451.4217529296875 775.590087890625 -404.3736572265625V-87.819091796875Q775.590087890625 -41.1324462890625 752.8853149414062 -16.1083984375Q730.1805419921875 8.9156494140625 686.4095458984375 8.9156494140625Z"/><path d="M1169.373291015625 11.277099609375Q1112.481689453125 11.277099609375 1067.8973388671875 -16.5301513671875Q1023.31298828125 -44.33740234375 1008.9515380859375 -89.3133544921875L1019.9515380859375 -130.277099609375V-80.9034423828125Q1019.9515380859375 -37.1324462890625 997.5660400390625 -13.92767333984375Q975.1805419921875 9.277099609375 932.77099609375 9.277099609375Q890.0 9.277099609375 867.2952270507812 -13.92767333984375Q844.5904541015625 -37.1324462890625 844.5904541015625 -80.9034423828125V-624.4580078125Q844.5904541015625 -668.22900390625 867.614501953125 -691.2530517578125Q890.6385498046875 -714.277099609375 933.4095458984375 -714.277099609375Q976.1805419921875 -714.277099609375 999.3853149414062 -691.2530517578125Q1022.590087890625 -668.22900390625 1022.590087890625 -624.4580078125V-409.7950439453125H1010.590087890625Q1025.9515380859375 -451.1324462890625 1070.035888671875 -477.3011474609375Q1114.1202392578125 -503.4698486328125 1169.373291015625 -503.4698486328125Q1233.09619140625 -503.4698486328125 1281.4154663085938 -472.4698486328125Q1329.7347412109375 -441.4698486328125 1357.0540161132812 -384.01202392578125Q1384.373291015625 -326.55419921875 1384.373291015625 -246.277099609375Q1384.373291015625 -167.0 1357.0540161132812 -108.8614501953125Q1329.7347412109375 -50.722900390625 1281.2347412109375 -19.722900390625Q1232.7347412109375 11.277099609375 1169.373291015625 11.277099609375ZM1112.66259765625 -120.1202392578125Q1140.0843505859375 -120.1202392578125 1160.7410278320312 -133.33111572265625Q1181.397705078125 -146.5419921875 1193.3856811523438 -174.37939453125Q1205.3736572265625 -202.216796875 1205.3736572265625 -246.277099609375Q1205.3736572265625 -312.8675537109375 1179.3555297851562 -342.47003173828125Q1153.33740234375 -372.072509765625 1112.66259765625 -372.072509765625Q1085.87939453125 -372.072509765625 1064.9034423828125 -359.0423583984375Q1043.927490234375 -346.01220703125 1031.9395141601562 -318.49407958984375Q1019.9515380859375 -290.9759521484375 1019.9515380859375 -246.277099609375Q1019.9515380859375 -180.048095703125 1045.9696655273438 -150.08416748046875Q1071.98779296875 -120.1202392578125 1112.66259765625 -120.1202392578125Z"/><path d="M1601.8072509765625 11.277099609375Q1544.9759521484375 11.277099609375 1501.2410278320312 -9.8614501953125Q1457.506103515625 -31.0 1433.0482788085938 -67.59637451171875Q1408.5904541015625 -104.1927490234375 1408.5904541015625 -150.7469482421875Q1408.5904541015625 -204.7469482421875 1436.5904541015625 -235.92767333984375Q1464.5904541015625 -267.1083984375 1526.951904296875 -280.78912353515625Q1589.3133544921875 -294.4698486328125 1692.12060546875 -294.4698486328125H1747.22900390625V-210.33740234375H1691.843505859375Q1652.831298828125 -210.33740234375 1627.6444702148438 -204.65667724609375Q1602.4576416015625 -198.9759521484375 1590.4696655273438 -187.668701171875Q1578.481689453125 -176.3614501953125 1578.481689453125 -158.0240478515625Q1578.481689453125 -134.602294921875 1594.7769165039062 -119.66851806640625Q1611.0721435546875 -104.7347412109375 1642.493896484375 -104.7347412109375Q1667.1927490234375 -104.7347412109375 1686.6265258789062 -115.764892578125Q1706.060302734375 -126.7950439453125 1717.8675537109375 -146.45172119140625Q1729.6748046875 -166.1083984375 1729.6748046875 -192.168701171875V-307.8072509765625Q1729.6748046875 -344.397705078125 1711.506103515625 -359.05438232421875Q1693.33740234375 -373.7110595703125 1648.3614501953125 -373.7110595703125Q1623.831298828125 -373.7110595703125 1594.16259765625 -368.30743408203125Q1564.493896484375 -362.90380859375 1526.8553466796875 -349.0965576171875Q1500.1927490234375 -339.4580078125 1480.9036254882812 -346.33148193359375Q1461.614501953125 -353.2049560546875 1451.3795776367188 -369.85552978515625Q1441.1446533203125 -386.506103515625 1441.4639282226562 -406.614501953125Q1441.783203125 -426.722900390625 1454.2530517578125 -445.05419921875Q1466.722900390625 -463.385498046875 1493.385498046875 -472.939697265625Q1540.66259765625 -490.66259765625 1581.5662231445312 -497.06622314453125Q1622.4698486328125 -503.4698486328125 1656.1927490234375 -503.4698486328125Q1738.4095458984375 -503.4698486328125 1791.6143188476562 -479.87347412109375Q1844.819091796875 -456.277099609375 1871.3311157226562 -407.62652587890625Q1897.8431396484375 -358.9759521484375 1897.8431396484375 -283.22900390625V-80.9034423828125Q1897.8431396484375 -37.1324462890625 1876.7769165039062 -13.92767333984375Q1855.710693359375 9.277099609375 1815.5782470703125 9.277099609375Q1775.44580078125 9.277099609375 1753.8795776367188 -13.92767333984375Q1732.3133544921875 -37.1324462890625 1732.3133544921875 -80.9034423828125V-106.55419921875L1738.397705078125 -93.1446533203125Q1733.3133544921875 -61.33740234375 1715.0482788085938 -38.07232666015625Q1696.783203125 -14.8072509765625 1668.0181274414062 -1.76507568359375Q1639.2530517578125 11.277099609375 1601.8072509765625 11.277099609375Z"/><path d="M2152.0240478515625 11.277099609375Q2055.614501953125 11.277099609375 2010.1024780273438 -40.37347412109375Q1964.5904541015625 -92.0240478515625 1964.5904541015625 -196.156494140625V-624.4580078125Q1964.5904541015625 -668.22900390625 1987.614501953125 -691.2530517578125Q2010.6385498046875 -714.277099609375 2053.4095458984375 -714.277099609375Q2096.1805419921875 -714.277099609375 2119.3853149414062 -691.2530517578125Q2142.590087890625 -668.22900390625 2142.590087890625 -624.4580078125V-201.5179443359375Q2142.590087890625 -165.09619140625 2157.3009643554688 -148.20458984375Q2172.0118408203125 -131.31298828125 2194.602294921875 -131.31298828125Q2201.9637451171875 -131.31298828125 2209.602294921875 -132.77081298828125Q2217.2408447265625 -134.2286376953125 2225.5179443359375 -134.590087890625Q2243.3492431640625 -135.31298828125 2251.5419921875 -122.30096435546875Q2259.7347412109375 -109.2889404296875 2259.7347412109375 -68.7950439453125Q2259.7347412109375 -34.216796875 2245.9034423828125 -16.70477294921875Q2232.0721435546875 0.8072509765625 2203.3251953125 6.3614501953125Q2195.2408447265625 7.3614501953125 2180.0902709960938 9.31927490234375Q2164.939697265625 11.277099609375 2152.0240478515625 11.277099609375Z"/><path d="M2367.4095458984375 8.9156494140625Q2324.6385498046875 8.9156494140625 2301.614501953125 -16.1083984375Q2278.5904541015625 -41.1324462890625 2278.5904541015625 -87.819091796875V-404.3736572265625Q2278.5904541015625 -451.4217529296875 2301.614501953125 -476.26507568359375Q2324.6385498046875 -501.1083984375 2367.4095458984375 -501.1083984375Q2410.1805419921875 -501.1083984375 2433.3853149414062 -476.26507568359375Q2456.590087890625 -451.4217529296875 2456.590087890625 -404.3736572265625V-87.819091796875Q2456.590087890625 -41.1324462890625 2433.8853149414062 -16.1083984375Q2411.1805419921875 8.9156494140625 2367.4095458984375 8.9156494140625Z"/></g><circle cx="687" cy="-633" r="62" fill="#4F7CFF"/><circle cx="2368" cy="-633" r="62" fill="#FF6B4A"/><path d="M30 190 Q 401 142 777 150" stroke="#4F7CFF" stroke-width="66" stroke-linecap="round" fill="none"/>
 <path d="M953 150 L 1505 150" stroke="#14B8A6" stroke-width="66" stroke-linecap="round" fill="none"/>
 <path d="M1680 150 Q 2132 144 2483 122" stroke="#FF6B4A" stroke-width="66" stroke-linecap="round" fill="none"/>
-<path d="M2388 40 L 2495 120 L 2413 210" stroke="#FF6B4A" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
-<a class="l" href="#card">Read a card</a><a class="l" href="#inside">What's inside</a><a class="l" href="#private">Privacy</a><a class="l" href="https://github.com/IseetPanja212/kibali">GitHub</a>
-<a class="b p" href="app.html">Open the decoder</a><button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
-</div></nav>
-
-<header class="w">
-<h1>Visa questions, answered <strong>before legal replies to your email.</strong></h1>
-<div class="sub"><p>Enter their visa and card dates. Get the start date, how long they can stay and every H-1B chance, without reading a single page of the Federal Register.</p>
-<div class="cta"><a class="b p" href="app.html">Decode a candidate</a><a class="b s" href="app.html#jd">Check a job post</a></div></div>
-
-<div class="tl" role="img" aria-label="Sample timeline: OPT until June 2026, STEM OPT from June 2026 to June 2028, H-1B lottery chances in March 2027 and March 2028, H-1B from October 2027 if selected. Start date February 1, 2027.">
-<div class="hd"><b>Sample candidate on STEM OPT, starting Feb 1, 2027</b><span>Rules checked December 15, 2026</span></div>
-<div class="plot">
-<div class="lane"><div class="seg" style="left:8.3%;width:20%;background:var(--opt)"><b>OPT</b><i>Jun 2025 to Jun 2026</i></div></div>
-<div class="lane"><div class="seg" style="left:28.3%;width:40%;background:var(--stem)"><b>STEM OPT</b><i>Jun 2026 to Jun 2028</i></div></div>
-<div class="lane"><div class="seg lot" style="left:42%;width:12%;background:var(--h1b)"><b>Lottery</b><i>Mar 2027</i></div><div class="seg lot" style="left:62%;width:12%;background:var(--h1b)"><b>Lottery</b><i>Mar 2028</i></div></div>
-<div class="lane"><div class="seg" style="left:55%;width:45%;background:var(--gc)"><b>H-1B if selected</b><i>from Oct 2027, up to 6 years</i></div></div>
-<div class="now" style="left:41.7%"><span>Your start</span></div>
-</div>
-<div class="yrs"><span style="left:0">2025</span><span style="left:20%">2026</span><span style="left:40%">2027</span><span style="left:60%">2028</span><span style="left:80%">2029</span><span style="left:100%">2030</span></div>
-<p class="legend">Orange: H-1B lottery chances in March 2027 and March 2028.</p>
-<div class="read"><div><b>Yes, no sponsorship</b><span>They can start Feb 1, 2027</span></div><div><b>16 months</b><span>of work before STEM OPT ends</span></div><div><b>2 lottery chances</b><span>If picked, cap-gap bridges them to October</span></div></div>
-</div>
-</header>
-
-<section class="ex" id="card"><div class="stick">
-<div class="hd2 w"><h2>Read a work permit card <strong>like you've done it before.</strong></h2><p class="lede">Scroll to take a sample card apart. Every tiny code on it means something, which nobody ever tells you.</p></div>
-<div class="scene" id="scene" role="img" aria-label="Sample Employment Authorization Document for a fictional person, category C03C, valid 03/01/2026 to 02/28/2028, shown taken apart with each field explained">
+<path d="M2388 40 L 2495 120 L 2413 210" stroke="#FF6B4A" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a><a class="more" href="#tools" style="display:grid;place-items:center">More tools</a><button type="button" class="thm" id="thm" aria-label="Switch to night mode" title="Night / day"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></header>
+<main>
+<h1>Can I hire this candidate?</h1>
+<div class="say" id="say"></div>
+<div class="help"><button type="button" class="link" id="show">Where is this on their card?</button><button type="button" class="link" id="scanb">Fill it in from a photo of the card</button><input type="file" id="scanf" accept="image/*,application/pdf" hidden></div>
+<div class="scan-msg" id="scanm" aria-live="polite"></div>
+<section class="ans" id="ans"><div aria-live="polite"><h2 id="head"></h2><p id="body"></p></div>
+<div class="row"><button type="button" class="go" id="copy">Copy note for the hiring manager</button><button type="button" class="quiet" id="saveb">Save this candidate</button></div>
+<form class="save" id="savef" hidden><label for="who">Name or initials<input id="who" autocomplete="off" maxlength="60"></label><button class="quiet">Save</button></form>
+<p class="said" id="said" aria-live="polite"></p>
+<details id="todo"><summary>What you need to do</summary><ul id="steps"></ul></details></section>
+<p class="note"><span id="eg">This is an example. Change the boxes to match your candidate. </span>Everything stays in your browser, including photos. <a id="full" href="app.html">See the timeline, H-1B chances and costs</a></p>
+</main>
+<section class="where" id="where" hidden><div class="in"><h2>Where to find it on their card</h2><p>This is a made-up sample. It fills in with what you typed above.</p></div>
+<div class="rig" id="rig"><div class="scene" id="scene" role="img" aria-label="Sample work permit card for a made-up person, taken apart to show the category, valid from date and card expires date">
 <div class="iso" id="iso"><div class="lay" style="--lz:0;transform:translateZ(-6px)"><div class="edge"></div></div><div class="lay" style="--lz:0;transform:translateZ(-4px)"><div class="edge"></div></div><div class="lay" style="--lz:0;transform:translateZ(-2px)"><div class="edge"></div></div>
 <div class="lay" style="--lz:0"><div class="base"><span class="t1">UNITED STATES OF AMERICA</span><span class="t2">EMPLOYMENT AUTHORIZATION</span>
 <span class="fx" style="left:392px;top:150px">Country of birth<b>Brazil</b></span><span class="fx" style="left:392px;top:196px">Date of birth<b>14 AUG 1999</b></span><span class="fx" style="left:152px;top:214px">Card#<b>IOE0918273645</b></span>
 <span class="ft">SAMPLE FOR ILLUSTRATION. FICTIONAL PERSON. NOT A REAL CARD.</span><span class="smp">SAMPLE</span><div class="slot" data-k="ph" style="left:24px;top:62px;width:110px;height:140px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="nm" style="left:152px;top:62px;width:200px;height:74px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="cat" style="left:392px;top:62px;width:140px;height:50px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="us" style="left:152px;top:150px;width:170px;height:48px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="vf" style="left:152px;top:276px;width:120px;height:48px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div><div class="slot" data-k="ce" style="left:300px;top:276px;width:130px;height:48px"><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div></div>
 <div class="lay" style="--lz:60;--lx:20;--ly:30"><div class="pc3 " data-k="ce" style="left:300px;top:276px;width:130px;height:48px"><small>Card expires</small><b>02/28/28</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:90;--lx:-10;--ly:30"><div class="pc3 " data-k="vf" style="left:152px;top:276px;width:120px;height:48px"><small>Valid from</small><b>03/01/26</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:150;--lx:-20;--ly:10"><div class="pc3 " data-k="us" style="left:152px;top:150px;width:170px;height:48px"><small>USCIS#</small><b>218-447-905</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:200;--lx:30;--ly:0"><div class="pc3 " data-k="cat" style="left:392px;top:62px;width:140px;height:50px"><small>Category</small><b>C03C</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:270;--lx:0;--ly:-30"><div class="pc3 " data-k="nm" style="left:152px;top:62px;width:200px;height:74px"><small>Surname</small><b>FERREIRA</b><small style="margin-top:3px">Given name</small><b>LUCIA M</b><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div><div class="lay" style="--lz:330;--lx:-40;--ly:-10"><div class="pc3 ph" data-k="ph" style="left:24px;top:62px;width:110px;height:140px"><svg viewBox="0 0 110 140" aria-hidden="true"><rect width="110" height="140" fill="#dce6f5"/><path d="M28 58c0-24 13-38 28-38s29 12 29 38c0 18-3 34-6 44H33c-3-10-5-26-5-44z" fill="#3b2a24"/><rect x="47" y="78" width="16" height="20" rx="6" fill="#b97c56"/><ellipse cx="55" cy="60" rx="19" ry="23" fill="#c98d66"/><path d="M36 52c2-16 12-24 22-24 9 0 17 6 19 20-8-2-17-8-21-14-3 8-11 15-20 18z" fill="#3b2a24"/><path d="M14 140c2-26 18-40 41-40s39 14 41 40z" fill="#2f6f7e"/><path d="M45 100l10 12 10-12" fill="none" stroke="#e8eef8" stroke-width="3"/></svg><i class="mk mtl"></i><i class="mk mbr"></i><i class="mk mr"></i><i class="mk ml"></i></div></div>
-</div></div>
-<div class="ovl" id="ovl"><svg id="ovs"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--bp)"/></marker></defs></svg><div class="lb L" data-k="ph"><b>Photo</b>Should match the person you are meeting. The EAD is a List A document, so it covers Form I-9 by itself.</div><div class="lb R" data-k="nm"><b>Name</b>Must match what they write on Form I-9.</div><div class="lb R" data-k="cat"><b>Category</b>The visa type. C03B is OPT, C03C is STEM OPT, C26 is H-4, C09 is a pending green card.</div><div class="lb L" data-k="us"><b>USCIS number</b>Goes on Form I-9 and into E-Verify. Same as their A-number.</div><div class="lb L" data-k="vf"><b>Valid from</b>The earliest day they can start working for you.</div><div class="lb R" data-k="ce"><b>Card expires</b>Last day this card lets them work. Set an I-9 reverification reminder. STEM OPT filers may get 180 more days.</div></div>
-<ul class="exlist w"><li><b>Photo</b><span>Should match the person you are meeting. The EAD is a List A document, so it covers Form I-9 by itself.</span></li><li><b>Name</b><span>Must match what they write on Form I-9.</span></li><li><b>Category</b><span>The visa type. C03B is OPT, C03C is STEM OPT, C26 is H-4, C09 is a pending green card.</span></li><li><b>USCIS number</b><span>Goes on Form I-9 and into E-Verify. Same as their A-number.</span></li><li><b>Valid from</b><span>The earliest day they can start working for you.</span></li><li><b>Card expires</b><span>Last day this card lets them work. Set an I-9 reverification reminder. STEM OPT filers may get 180 more days.</span></li></ul>
-</div></section>
-
-<section id="inside" class="w">
-<h2>Everything you were about to ask legal, <strong>answered first.</strong></h2>
-<p class="lede">Eleven tools that follow a hire from the first screen to the green card question. No sign-up, no demo call, no "let's circle back."</p>
-<div class="stages">
-<div class="stage"><h3 style="border-color:var(--opt)">Before you screen</h3><p>Who you can hire, and whether your job post is quietly breaking federal rules.</p><ul>
-<li><a href="app.html#decode"><b>Visa decoder</b><span>28 visa and permit types, start date, runway, to-do list</span></a></li>
-<li><a href="app.html#wait"><b>Filing wait times</b><span>USCIS waits and premium processing for OPT, STEM OPT, H-1B, H-4 and more</span></a></li>
-<li><a href="app.html#jd"><b>Job post checker</b><span>Flags lines like "US citizens only" that can break federal rules</span></a></li>
-<li><a href="app.html#bulk"><b>Pipeline check</b><span>Run a whole CSV of candidates at once, in your browser</span></a></li></ul></div>
-<div class="stage"><h3 style="border-color:var(--h1b)">Making the offer</h3><p>Where salary turns out to be an immigration decision.</p><ul>
-<li><a href="app.html#wage"><b>Lottery odds by wage</b><span>Your offer's wage level sets their H-1B lottery entries</span></a></li>
-<li><a href="app.html#emp"><b>Employer sponsorship history</b><span>61,609 employers by past H-1B filings and pay</span></a></li>
-<li><a href="app.html#cost"><b>Sponsor or replace</b><span>What sponsoring costs next to rehiring and retraining</span></a></li>
-<li><a href="app.html#opts"><b>Route comparison</b><span>H-1B, O-1, L-1, TN and others side by side</span></a></li></ul></div>
-<div class="stage"><h3 style="border-color:var(--gc)">After they join</h3><p>Because "we'll figure it out later" is not a plan.</p><ul>
-<li><a href="app.html#gc"><b>Green card wait</b><span>From this month's Visa Bulletin, by category and country</span></a></li>
-<li><a href="app.html#me"><b>Candidate one-pager</b><span>A summary the candidate can hand to any recruiter</span></a></li>
-<li><a href="app.html#insights"><b>Sponsors in your state</b><span>Who files H-1Bs in each state, for which jobs, at what pay</span></a></li></ul></div>
 </div>
-<div class="facts"><div><b>28</b><span>visa and work permit types</span></div><div><b>61,609</b><span>employers with H-1B filings</span></div><div><b>$0</b><span>in government fees to hire on OPT</span></div><div><b>0</b><span>candidate details uploaded, ever</span></div></div>
-<p class="usage" id="usage" hidden></p>
-</section>
-
-<section id="private" class="w priv">
-<div><h2>Your candidates' details <strong>never leave your laptop.</strong></h2><p class="lede">No sign-up, no server, no "we value your privacy" banner. It all runs in your browser.</p></div>
-<ul>
-<li><b>Nothing is uploaded</b><span>Dates and CSV files are read in the page and never sent anywhere.</span></li>
-<li><b>Share links carry no names</b><span>A shared result holds only the visa type and dates.</span></li>
-<li><b>Built on official data</b><span>USCIS, DOL wage and LCA files, DHS lottery estimates and the State Department Visa Bulletin.</span></li>
-<li><b>Not legal advice</b><span>It's a fast first answer, not a lawyer. Edge cases go to the candidate's school official or an immigration attorney.</span></li>
-</ul>
-</section>
-
-<div class="w"><div class="end"><h2>Got a candidate on a visa? <strong>It's fine. Breathe.</strong></h2><a class="b p" href="app.html">Open the decoder</a></div></div>
-
-<footer><div class="w"><span>Built by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>. Free and open source. Kibali is Swahili for permit.</span><span><a href="app.html#log">What's new</a> &nbsp; <a href="https://github.com/IseetPanja212/kibali">GitHub</a></span></div></footer>
-<script>(function(){var r=document.documentElement,b=document.getElementById('thm');function lab(){b.setAttribute('aria-label',r.dataset.theme==='dark'?'Switch to day mode':'Switch to night mode')}lab();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('vd-theme',r.dataset.theme)}catch(e){}lab()});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var q=0,dt=document.querySelector('.bgfx .dots'),ob=document.querySelector('.bgfx .orbs'),ly=-1;function bg(){q=0;var y=scrollY;if(y===ly)return;ly=y;dt.style.transform='translate3d(0,'+(-(y*.25%26)).toFixed(1)+'px,0)';ob.style.transform='rotate('+(y*.045).toFixed(2)+'deg)'}addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(bg)},{passive:true});bg()}})();</script>
-<script>(function(){var sec=document.getElementById('card'),stick=sec.querySelector('.stick'),sc=document.getElementById('scene'),svg=document.getElementById('ovs'),NS='http://www.w3.org/2000/svg';
-var mq=matchMedia('(max-width:900px),(prefers-reduced-motion:reduce)'),q=0;
-var keys=[].map.call(sec.querySelectorAll('.lb'),function(l){return l.dataset.k});
-var G={};keys.forEach(function(k){G[k]={g1:mkL('g'),g2:mkL('g'),a:mkP()}});
-function mkL(c){var e=document.createElementNS(NS,'line');e.setAttribute('class',c);svg.appendChild(e);return e}
-function mkP(){var e=document.createElementNS(NS,'path');e.setAttribute('class','a');e.setAttribute('marker-end','url(#ah)');svg.appendChild(e);return e}
-function c(el,o){var r=el.getBoundingClientRect();return{x:r.left+r.width/2-o.left,y:r.top+r.height/2-o.top}}
-function set(l,a,b){l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y)}
-var lastT=null,force=true;function up(){q=0;var small=mq.matches;if(!small){var rr=sec.getBoundingClientRect();if(rr.bottom<-50||rr.top>innerHeight+50){return}}var k2=small?Math.min(1,(innerWidth-24)/760):Math.min(1,(innerHeight-200)/640,(innerWidth-40)/1300);sc.style.setProperty('--k2',k2.toFixed(3));
-var t;if(small)t=.85;else{var r=sec.getBoundingClientRect(),run=r.height-innerHeight;t=Math.min(1,Math.max(0,(-r.top)/(run*.7)));t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-var ts=t.toFixed(3);if(ts===lastT&&!force)return;lastT=ts;sc.style.setProperty('--p',ts);
-var o=stick.getBoundingClientRect(),ir=document.getElementById('iso').getBoundingClientRect();var lo=Math.max(0,Math.min(1,(t-.45)*3));
-var minX=1e9,maxX=-1e9;keys.forEach(function(k){var pr=sec.querySelector('.pc3[data-k="'+k+'"]').getBoundingClientRect();minX=Math.min(minX,pr.left-o.left);maxX=Math.max(maxX,pr.right-o.left)});
-var L=[];keys.forEach(function(k){var pc=sec.querySelector('.pc3[data-k="'+k+'"]'),sl=sec.querySelector('.slot[data-k="'+k+'"]'),lb=sec.querySelector('.lb[data-k="'+k+'"]'),g=G[k];
-set(g.g1,c(pc.querySelector('.mk.mtl'),o),c(sl.querySelector('.mk.mtl'),o));set(g.g2,c(pc.querySelector('.mk.mbr'),o),c(sl.querySelector('.mk.mbr'),o));
-var gv=Math.min(1,t*2.2);g.g1.style.opacity=g.g2.style.opacity=gv*.8;
-var R=lb.classList.contains('R'),an=c(pc.querySelector(R?'.mk.mr':'.mk.ml'),o);var lx=R?maxX+60:minX-60;
-L.push({lb:lb,R:R,an:an,lx:lx,a:g.a,y:an.y,h:lb.offsetHeight||60})});
-[true,false].forEach(function(side){var arr=L.filter(function(x){return x.R===side}).sort(function(a,b){return a.an.y-b.an.y});for(var i=1;i<arr.length;i++){var pv=arr[i-1],mn=pv.y+pv.h/2+arr[i].h/2+14;if(arr[i].y<mn)arr[i].y=mn}});
-L.forEach(function(x){x.lb.style.top=x.y+'px';if(x.R){x.lb.style.left=(x.lx+10)+'px'}else{x.lb.style.left=(x.lx-10-240)+'px'}x.lb.style.opacity=small?0:lo;x.a.style.opacity=small?0:lo;
-var ex=x.an.x+(x.R?8:-8);x.a.setAttribute('d','M'+x.lx+' '+x.y+'L'+(x.lx+(x.R?-24:24))+' '+x.y+'L'+ex+' '+x.an.y)});force=false}
-addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(up)},{passive:true});addEventListener('resize',function(){force=true;up()});if(document.fonts)document.fonts.ready.then(up);up()})();</script>
-<script>(function(){var KEY='vd-tour-'+('home'),STEPS=[{"t": "header .cta .b.p", "h": "Start here", "b": "Open the decoder, enter a candidate's visa and card dates, and get a yes or no in seconds."}, {"t": "header .tl", "h": "Every answer comes with a timeline", "b": "How long they can work for you, and every H-1B lottery chance along the way."}, {"t": "#card .hd2", "h": "Learn to read a work permit card", "b": "Scroll through this part and the card comes apart, with each field explained."}, {"t": "#inside .stages", "h": "All the tools in one place", "b": "Grouped by hiring stage. Click any card to jump straight into that tool."}, {"t": "#thm", "h": "Night or day", "b": "For the 11 PM offer letters. Press the ? button in the corner to see this guide again."}];
-var ring,tip,i=0,on=false;
-function el(s){return typeof s==='string'?document.querySelector(s):s}
-function place(){if(!on)return;var st=STEPS[i],t=el(st.t);if(!t){return}var r=t.getBoundingClientRect(),p=8;
-ring.style.left=(r.left-p)+'px';ring.style.top=(r.top-p)+'px';ring.style.width=(r.width+p*2)+'px';ring.style.height=(r.height+p*2)+'px';
-var tw=tip.offsetWidth,th=tip.offsetHeight,x=Math.min(Math.max(12,r.left+r.width/2-tw/2),innerWidth-tw-12),y=r.bottom+p+14;if(y+th>innerHeight-12)y=r.top-p-14-th;if(y<12)y=Math.min(innerHeight-th-12,r.bottom+p+14);
-tip.style.left=x+'px';tip.style.top=y+'px'}
-function show(){var st=STEPS[i],t=el(st.t);if(st.before)try{st.before()}catch(e){}t=el(st.t);if(!t||!t.getClientRects().length){next();return}
-t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-tip.innerHTML='<b>'+st.h+'</b>'+st.b+'<div class="tt-f"><span class="tt-n">'+(i+1)+' of '+STEPS.length+'</span><button type="button" class="sk">'+(i===STEPS.length-1?'Close':'Skip tour')+'</button>'+(i<STEPS.length-1?'<button type="button" class="go">Next</button>':'<button type="button" class="go">Got it</button>')+'</div>';
-tip.querySelector('.sk').onclick=end;tip.querySelector('.go').onclick=next;setTimeout(place,30);setTimeout(place,450);tip.querySelector('.go').focus({preventScroll:true})}
-function next(){i++;if(i>=STEPS.length)end();else show()}
-function end(){on=false;if(ring)ring.remove();if(tip)tip.remove();ring=tip=null;try{localStorage.setItem(KEY,'1')}catch(e){}removeEventListener('scroll',place);removeEventListener('resize',place);removeEventListener('keydown',kd)}
-function kd(e){if(e.key==='Escape')end();if(e.key==='ArrowRight')next()}
-function start(){if(on)return;on=true;i=0;ring=document.createElement('div');ring.className='tour-ring';tip=document.createElement('div');tip.className='tour-tip';tip.setAttribute('role','dialog');tip.setAttribute('aria-label','Quick guide');document.body.append(ring,tip);addEventListener('scroll',place,{passive:true});addEventListener('resize',place);addEventListener('keydown',kd);show()}
-var hb=document.createElement('button');hb.type='button';hb.className='tour-help';hb.textContent='?';hb.title='Quick guide';hb.setAttribute('aria-label','Show the quick guide');hb.onclick=start;document.body.appendChild(hb);
-window.startTour=start;var seen=null;try{seen=localStorage.getItem(KEY)}catch(e){}if(!seen&&!/^#c=/.test(location.hash))setTimeout(start,900)})();</script>
-<script>(function(){
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-document.documentElement.classList.add('js-rv');
-function count(b){var m=(b.dataset.n||b.textContent).match(/^(\$?)(\d[\d,]*)$/);if(!m)return;var n=+m[2].replace(/,/g,'');if(n<2)return;var c=m[2].indexOf(',')>-1,t0=0,d=1100;
-  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);var v=Math.round(n*k);b.textContent=m[1]+(c?v.toLocaleString('en-US'):v);if(k<1)requestAnimationFrame(f)}b.textContent=m[1]+'0';requestAnimationFrame(f)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
-  if(e.target.classList.contains('facts'))e.target.querySelectorAll('b').forEach(count);else e.target.classList.add('in')})},{threshold:.25});
-document.querySelectorAll('.facts b').forEach(function(b){var m=b.textContent.match(/^(\$?)(\d[\d,]*)$/);if(m&&+m[2].replace(/,/g,'')>1){b.dataset.n=b.textContent;b.textContent=m[1]+'0'}});
-document.querySelectorAll('.stage,.facts').forEach(function(el){io.observe(el)});
-})();</script>
-<script>(function(){if(!GC)return;
-/* Live usage numbers. Needs "Allow adding visitor counts on your website" in GoatCounter settings. Hidden if either call fails. */
-function get(path){return fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json').then(function(r){return r.ok?r.json():null}).then(function(j){return j?+String(j.count).replace(/\D/g,''):0}).catch(function(){return 0})}
-Promise.all([get('TOTAL'),get('decode')]).then(function(r){if(!r[0])return;var u=document.getElementById('usage');
-  u.innerHTML='<b>'+r[0].toLocaleString('en-US')+'</b> visits'+(r[1]?' and <b>'+r[1].toLocaleString('en-US')+'</b> candidates decoded':'')+' so far.';u.hidden=false})})();</script>
+</div><svg id="wires" aria-hidden="true"></svg>
+<div class="labels in"><div class="lb" data-k="cat"><b>Category</b><span id="l-cat"></span></div><div class="lb" data-k="vf"><b>Valid from</b>The first day they can work for you.</div><div class="lb" data-k="ce"><b>Card expires</b>The last day this card lets them work.</div></div></div></section>
+<section class="tools" id="tools"><div><h2>For the harder questions</h2><div class="groups">
+<div><h3>Before you talk to them</h3><ul><li><a href="app.html#jd">Check a job post for risky visa wording</a></li><li><a href="app.html#bulk">Check a whole list of candidates</a></li></ul></div>
+<div><h3>Making an offer</h3><ul><li><a href="app.html#wage">H-1B lottery odds for your salary</a></li><li><a href="app.html#cost">Cost to sponsor, next to replacing them</a></li><li><a href="app.html#opts">Compare visa routes</a></li><li><a href="app.html#gc">Green card wait</a></li></ul></div>
+<div><h3>People you've hired</h3><ul><li><a href="app.html#watch">Your saved candidates</a></li><li><a href="app.html#wait">Government filing wait times</a></li></ul></div>
+<div><h3>Look something up</h3><ul><li><a href="app.html#emp">Has this company sponsored before?</a></li><li><a href="app.html#insights">Who sponsors in your state</a></li><li><a href="app.html#me">One-page summary for candidates</a></li><li><a href="app.html#rules">Fees, rules and sources</a></li></ul></div>
+</div></div></section>
+<footer><span>General information, not legal advice. Rules last checked <span id="checked"></span>. For anything unusual, ask an immigration attorney.</span><span>Built by <a href="https://www.linkedin.com/in/iseetpanja/" rel="noopener noreferrer">Iseet Panja</a>. Free and open source on <a href="https://github.com/IseetPanja212/kibali" rel="noopener noreferrer">GitHub</a>. Kibali is Swahili for permit.</span></footer>
+<script src="rules.js"></script>
+<script src="decide.js"></script>
+<script src="scan.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

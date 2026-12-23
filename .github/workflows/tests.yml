@@ -16,3 +16,5 @@ jobs:
       - run: pip install playwright==1.55.0 && playwright install --with-deps chromium
       - name: Try to break in through links, CSV files and exports
         run: python tests/test_safety.py
+      - name: Use the home page like a recruiter would
+        run: python tests/test_home.py

@@ -5,8 +5,11 @@ Kibali is Swahili for permit.
 A free, browser-only tool that tells recruiters in plain English whether a candidate on any US visa or work permit can start, for how long, what the employer must do, and what sponsorship would cost. Built by Iseet Panja.
 
 ## Files
-- `index.html`: the landing page. `app.html`: the decoder itself (no build step). Everything runs in the browser; no candidate data leaves the page.
-- `vendor/`: Tesseract.js 5.1.1 and pdf.js 4.10.38, served from this site so the card scanner works without any outside service.
+- `index.html` and `home.js`: the quick check. One sentence to fill in ("My candidate has OPT..."), one answer, and a sample card showing where to look.
+- `app.html`: the detailed page with the timeline and every other tool.
+- `decide.js`: the logic that turns a visa type and dates into an answer. Both pages use it, so they can't disagree. `scan.js`: reads a photo of a work permit card.
+- No build step. Everything runs in the browser; no candidate data leaves the page.
+- `vendor/`: Tesseract.js 5.1.1 and pdf.js 4.10.38, served from this site so the card scanner works without any outside service. `vendor/fonts/` is Sora, for the same reason.
 - `rules.js`: one entry per immigration status. Update here when rules change, and bump `CHECKED`.
 - `wages.json`: DOL OFLC prevailing wages, wage year 7/2026 to 6/2027 (43 occupations, all areas).
 - `employers.json`: DOL LCA disclosure data FY2026, certified H-1B LCAs aggregated by employer.
@@ -25,13 +28,18 @@ Keeps the decoder open beside Greenhouse, Lever, Workday, LinkedIn Recruiter or 
 ## Hosting on GitHub Pages
 1. Create a public repo, add these files, and enable Pages (Settings > Pages > Deploy from branch > main / root).
 2. Put the new URL in `extension/config.js`.
-3. Visitor counts: sign up at goatcounter.com, turn on "Allow adding visitor counts on your website" in its settings, and put the site code in `count.js` and in `const GC` in index.html, then run `python tools/csp.py`. The home page then shows visits and candidates decoded.
+3. Visitor counts: sign up at goatcounter.com, turn on "Allow adding visitor counts on your website" in its settings, and put the site code in `count.js`, then run `python tools/csp.py`.
 
 ## Embedding on another site
 Once hosted on GitHub Pages:
 ```html
 <iframe src="https://iseetpanja212.github.io/kibali/app.html" width="100%" height="900" style="border:0" title="Kibali"></iframe>
 ```
+
+## Tests
+`pip install playwright && playwright install chromium`, then:
+- `python tests/test_home.py` fills in the sentence for every status and checks both pages give the same answer.
+- `python tests/test_safety.py` tries to break in through links, CSV files and exports.
 
 ## Updating the data
 - Wage levels: DOL publishes new tables each July (and for the Feb 9, 2027 rule change).
